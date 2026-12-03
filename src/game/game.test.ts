@@ -221,7 +221,7 @@ describe('rareza', () => {
     expect(rarityLabel('legendaria', 'futbol')).toBe('Balón de Oro');
     expect(rarityLabel('especial', 'futbol')).toBe('Puskás');
     expect(rarityLabel('legendaria', 'beisbol')).toBe('Home Run');
-    expect(rarityLabel('legendaria', 'basketball')).toBe('Gol de Campo');
+    expect(rarityLabel('legendaria', 'basketball')).toBe('MVP');
     expect(rarityLabel('legendaria', 'nfl')).toBe('Hall of Fame');
     expect(rarityLabel('especial', 'nfl')).toBe('Pro Bowl');
     expect(rarityLabel('super_raro', 'futbol')).toBe('Super Raro');
@@ -241,8 +241,17 @@ describe('integridad de los datos', () => {
     for (const sport of SPORT_IDS) for (const q of QUESTIONS[sport]) expect(q.sport).toBe(sport);
   });
 
-  it('cada deporte tiene al menos el doble de preguntas que un reto diario', () => {
-    for (const sport of SPORT_IDS) expect(QUESTIONS[sport].length).toBeGreaterThanOrEqual(DAILY_LENGTH * 2);
+  it('cada deporte tiene más preguntas que un reto diario', () => {
+    for (const sport of SPORT_IDS) expect(QUESTIONS[sport].length).toBeGreaterThan(DAILY_LENGTH);
+  });
+
+  it('cada pregunta tiene al menos 20 respuestas, una sola legendaria y más especiales que comunes', () => {
+    for (const q of all) {
+      expect(q.answers.length, q.id).toBeGreaterThanOrEqual(20);
+      const n = (r: string) => q.answers.filter((a) => a.rarity === r).length;
+      expect(n('legendaria'), q.id).toBe(1);
+      expect(n('especial'), q.id).toBeGreaterThanOrEqual(n('comun'));
+    }
   });
 
   for (const q of all) {

@@ -60,7 +60,7 @@ export const SPORTS: Record<SportId, SportConfig> = {
     id: 'basketball',
     name: 'Basketball',
     emoji: '🏀',
-    rarityLabels: { ...BASE_LABELS, especial: 'Especial', legendaria: 'Gol de Campo' },
+    rarityLabels: { ...BASE_LABELS, especial: 'All-Star', legendaria: 'MVP' },
     track: 'distance',
     length: 100,
     restart: 10,

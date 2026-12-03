@@ -2,7 +2,468 @@
   {
     "id": "nfl-001",
     "sport": "nfl",
-    "prompt": "Nombra un equipo campeón del Super Bowl (hasta el Super Bowl LIX, 2025)",
+    "prompt": "Nombra un equipo actual de la NFL (2025)",
+    "answers": [
+      {
+        "name": "Kansas City Chiefs",
+        "aliases": [
+          "Chiefs"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "New England Patriots",
+        "aliases": [
+          "Patriots",
+          "Pats"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Dallas Cowboys",
+        "aliases": [
+          "Cowboys"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "San Francisco 49ers",
+        "aliases": [
+          "49ers",
+          "Niners"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Green Bay Packers",
+        "aliases": [
+          "Packers"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Pittsburgh Steelers",
+        "aliases": [
+          "Steelers"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Philadelphia Eagles",
+        "aliases": [
+          "Eagles"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "New York Giants",
+        "aliases": [
+          "Giants"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Buffalo Bills",
+        "aliases": [
+          "Bills"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Baltimore Ravens",
+        "aliases": [
+          "Ravens"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Denver Broncos",
+        "aliases": [
+          "Broncos"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Miami Dolphins",
+        "aliases": [
+          "Dolphins"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Chicago Bears",
+        "aliases": [
+          "Bears"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Seattle Seahawks",
+        "aliases": [
+          "Seahawks"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Las Vegas Raiders",
+        "aliases": [
+          "Raiders",
+          "Oakland Raiders",
+          "Los Angeles Raiders"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Los Angeles Rams",
+        "aliases": [
+          "Rams",
+          "St. Louis Rams"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Tampa Bay Buccaneers",
+        "aliases": [
+          "Buccaneers",
+          "Bucs"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Detroit Lions",
+        "aliases": [
+          "Lions"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Minnesota Vikings",
+        "aliases": [
+          "Vikings"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "New York Jets",
+        "aliases": [
+          "Jets"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Cincinnati Bengals",
+        "aliases": [
+          "Bengals"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "New Orleans Saints",
+        "aliases": [
+          "Saints"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Washington Commanders",
+        "aliases": [
+          "Commanders",
+          "Washington",
+          "Redskins"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Indianapolis Colts",
+        "aliases": [
+          "Colts",
+          "Baltimore Colts"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Los Angeles Chargers",
+        "aliases": [
+          "Chargers",
+          "San Diego Chargers"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Cleveland Browns",
+        "aliases": [
+          "Browns"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Atlanta Falcons",
+        "aliases": [
+          "Falcons"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Carolina Panthers",
+        "aliases": [
+          "Panthers"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Arizona Cardinals",
+        "aliases": [
+          "Cardinals",
+          "St. Louis Cardinals"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Tennessee Titans",
+        "aliases": [
+          "Titans",
+          "Houston Oilers",
+          "Oilers"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Houston Texans",
+        "aliases": [
+          "Texans"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Jacksonville Jaguars",
+        "aliases": [
+          "Jaguars",
+          "Jags"
+        ],
+        "rarity": "legendaria"
+      }
+    ]
+  },
+  {
+    "id": "nfl-002",
+    "sport": "nfl",
+    "prompt": "Nombra un equipo que haya jugado al menos un Super Bowl (hasta 2025)",
+    "answers": [
+      {
+        "name": "Kansas City Chiefs",
+        "aliases": [
+          "Chiefs"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "New England Patriots",
+        "aliases": [
+          "Patriots",
+          "Pats"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Dallas Cowboys",
+        "aliases": [
+          "Cowboys"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "San Francisco 49ers",
+        "aliases": [
+          "49ers",
+          "Niners"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Green Bay Packers",
+        "aliases": [
+          "Packers"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Pittsburgh Steelers",
+        "aliases": [
+          "Steelers"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Philadelphia Eagles",
+        "aliases": [
+          "Eagles"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "New York Giants",
+        "aliases": [
+          "Giants"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Buffalo Bills",
+        "aliases": [
+          "Bills"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Baltimore Ravens",
+        "aliases": [
+          "Ravens"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Denver Broncos",
+        "aliases": [
+          "Broncos"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Miami Dolphins",
+        "aliases": [
+          "Dolphins"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Chicago Bears",
+        "aliases": [
+          "Bears"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Seattle Seahawks",
+        "aliases": [
+          "Seahawks"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Las Vegas Raiders",
+        "aliases": [
+          "Raiders",
+          "Oakland Raiders",
+          "Los Angeles Raiders"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Los Angeles Rams",
+        "aliases": [
+          "Rams",
+          "St. Louis Rams"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Tampa Bay Buccaneers",
+        "aliases": [
+          "Buccaneers",
+          "Bucs"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Minnesota Vikings",
+        "aliases": [
+          "Vikings"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "New York Jets",
+        "aliases": [
+          "Jets"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Cincinnati Bengals",
+        "aliases": [
+          "Bengals"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "New Orleans Saints",
+        "aliases": [
+          "Saints"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Washington Commanders",
+        "aliases": [
+          "Commanders",
+          "Washington",
+          "Redskins"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Indianapolis Colts",
+        "aliases": [
+          "Colts",
+          "Baltimore Colts"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Los Angeles Chargers",
+        "aliases": [
+          "Chargers",
+          "San Diego Chargers"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Atlanta Falcons",
+        "aliases": [
+          "Falcons"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Carolina Panthers",
+        "aliases": [
+          "Panthers"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Arizona Cardinals",
+        "aliases": [
+          "Cardinals",
+          "St. Louis Cardinals"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Tennessee Titans",
+        "aliases": [
+          "Titans",
+          "Houston Oilers",
+          "Oilers"
+        ],
+        "rarity": "legendaria"
+      }
+    ]
+  },
+  {
+    "id": "nfl-003",
+    "sport": "nfl",
+    "prompt": "Nombra un equipo campeón del Super Bowl (hasta 2025)",
     "answers": [
       {
         "name": "New England Patriots",
@@ -24,7 +485,7 @@
         "aliases": [
           "Cowboys"
         ],
-        "rarity": "comun"
+        "rarity": "raro"
       },
       {
         "name": "San Francisco 49ers",
@@ -32,42 +493,42 @@
           "49ers",
           "Niners"
         ],
-        "rarity": "comun"
+        "rarity": "raro"
       },
       {
         "name": "Kansas City Chiefs",
         "aliases": [
           "Chiefs"
         ],
-        "rarity": "comun"
+        "rarity": "raro"
       },
       {
         "name": "Green Bay Packers",
         "aliases": [
           "Packers"
         ],
-        "rarity": "comun"
+        "rarity": "super_raro"
       },
       {
         "name": "New York Giants",
         "aliases": [
           "Giants"
         ],
-        "rarity": "raro"
+        "rarity": "super_raro"
       },
       {
         "name": "Philadelphia Eagles",
         "aliases": [
           "Eagles"
         ],
-        "rarity": "raro"
+        "rarity": "super_raro"
       },
       {
         "name": "Denver Broncos",
         "aliases": [
           "Broncos"
         ],
-        "rarity": "raro"
+        "rarity": "super_raro"
       },
       {
         "name": "Las Vegas Raiders",
@@ -76,14 +537,14 @@
           "Oakland Raiders",
           "Los Angeles Raiders"
         ],
-        "rarity": "raro"
+        "rarity": "super_raro"
       },
       {
         "name": "Baltimore Ravens",
         "aliases": [
           "Ravens"
         ],
-        "rarity": "raro"
+        "rarity": "super_raro"
       },
       {
         "name": "Miami Dolphins",
@@ -114,7 +575,7 @@
           "Colts",
           "Baltimore Colts"
         ],
-        "rarity": "super_raro"
+        "rarity": "especial"
       },
       {
         "name": "Washington Commanders",
@@ -123,7 +584,7 @@
           "Washington",
           "Redskins"
         ],
-        "rarity": "super_raro"
+        "rarity": "especial"
       },
       {
         "name": "Chicago Bears",
@@ -156,20 +617,29 @@
     ]
   },
   {
-    "id": "nfl-002",
+    "id": "nfl-004",
     "sport": "nfl",
-    "prompt": "Nombra un quarterback que haya sido MVP del Super Bowl (hasta 2025)",
+    "prompt": "Nombra un MVP del Super Bowl (hasta 2025)",
     "answers": [
       {
         "name": "Tom Brady",
+        "aliases": [
+          "Brady"
+        ],
         "rarity": "comun"
       },
       {
         "name": "Patrick Mahomes",
+        "aliases": [
+          "Mahomes"
+        ],
         "rarity": "comun"
       },
       {
         "name": "Joe Montana",
+        "aliases": [
+          "Montana"
+        ],
         "rarity": "comun"
       },
       {
@@ -188,34 +658,78 @@
       },
       {
         "name": "Aaron Rodgers",
+        "aliases": [
+          "Rodgers"
+        ],
         "rarity": "comun"
       },
       {
+        "name": "Jerry Rice",
+        "rarity": "raro"
+      },
+      {
         "name": "John Elway",
+        "aliases": [
+          "Elway"
+        ],
         "rarity": "raro"
       },
       {
         "name": "Drew Brees",
+        "aliases": [
+          "Brees"
+        ],
         "rarity": "raro"
       },
       {
         "name": "Terry Bradshaw",
+        "aliases": [
+          "Bradshaw"
+        ],
         "rarity": "raro"
       },
       {
         "name": "Troy Aikman",
+        "aliases": [
+          "Aikman"
+        ],
         "rarity": "raro"
       },
       {
-        "name": "Jalen Hurts",
+        "name": "Emmitt Smith",
+        "rarity": "raro"
+      },
+      {
+        "name": "Ray Lewis",
         "rarity": "raro"
       },
       {
         "name": "Steve Young",
-        "rarity": "raro"
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Jalen Hurts",
+        "aliases": [
+          "Hurts"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Von Miller",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Julian Edelman",
+        "aliases": [
+          "Edelman"
+        ],
+        "rarity": "super_raro"
       },
       {
         "name": "Joe Namath",
+        "aliases": [
+          "Namath"
+        ],
         "rarity": "super_raro"
       },
       {
@@ -224,775 +738,71 @@
       },
       {
         "name": "Kurt Warner",
+        "aliases": [
+          "Warner"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Cooper Kupp",
+        "aliases": [
+          "Kupp"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Franco Harris",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Terrell Davis",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Hines Ward",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Roger Staubach",
+        "aliases": [
+          "Staubach"
+        ],
         "rarity": "super_raro"
       },
       {
         "name": "Joe Flacco",
+        "aliases": [
+          "Flacco"
+        ],
         "rarity": "super_raro"
       },
       {
         "name": "Nick Foles",
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Roger Staubach",
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Phil Simms",
-        "rarity": "especial"
-      },
-      {
-        "name": "Jim Plunkett",
-        "rarity": "especial"
-      },
-      {
-        "name": "Len Dawson",
-        "rarity": "especial"
-      },
-      {
-        "name": "Doug Williams",
-        "rarity": "especial"
-      },
-      {
-        "name": "Mark Rypien",
-        "rarity": "legendaria"
-      }
-    ]
-  },
-  {
-    "id": "nfl-003",
-    "sport": "nfl",
-    "prompt": "Nombra un quarterback que haya ganado 2 o más Super Bowls como titular (hasta 2025)",
-    "answers": [
-      {
-        "name": "Tom Brady",
-        "rarity": "comun"
-      },
-      {
-        "name": "Patrick Mahomes",
-        "rarity": "comun"
-      },
-      {
-        "name": "Joe Montana",
-        "rarity": "comun"
-      },
-      {
-        "name": "Terry Bradshaw",
-        "rarity": "raro"
-      },
-      {
-        "name": "Peyton Manning",
         "aliases": [
-          "Peyton"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Eli Manning",
-        "aliases": [
-          "Eli"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "John Elway",
-        "rarity": "raro"
-      },
-      {
-        "name": "Troy Aikman",
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Roger Staubach",
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Bart Starr",
-        "rarity": "especial"
-      },
-      {
-        "name": "Jim Plunkett",
-        "rarity": "especial"
-      },
-      {
-        "name": "Bob Griese",
-        "rarity": "legendaria"
-      }
-    ]
-  },
-  {
-    "id": "nfl-004",
-    "sport": "nfl",
-    "prompt": "Nombra un MVP de la temporada de la NFL (AP), de 2000 a 2024",
-    "answers": [
-      {
-        "name": "Tom Brady",
-        "rarity": "comun"
-      },
-      {
-        "name": "Patrick Mahomes",
-        "rarity": "comun"
-      },
-      {
-        "name": "Aaron Rodgers",
-        "rarity": "comun"
-      },
-      {
-        "name": "Peyton Manning",
-        "aliases": [
-          "Peyton"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Lamar Jackson",
-        "aliases": [
-          "Lamar"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Josh Allen",
-        "rarity": "raro"
-      },
-      {
-        "name": "Cam Newton",
-        "rarity": "raro"
-      },
-      {
-        "name": "Adrian Peterson",
-        "aliases": [
-          "AD"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "LaDainian Tomlinson",
-        "aliases": [
-          "LT"
+          "Foles"
         ],
         "rarity": "super_raro"
-      },
-      {
-        "name": "Matt Ryan",
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Kurt Warner",
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Shaun Alexander",
-        "rarity": "especial"
-      },
-      {
-        "name": "Marshall Faulk",
-        "rarity": "especial"
-      },
-      {
-        "name": "Rich Gannon",
-        "rarity": "especial"
-      },
-      {
-        "name": "Steve McNair",
-        "rarity": "legendaria"
-      }
-    ]
-  },
-  {
-    "id": "nfl-005",
-    "sport": "nfl",
-    "prompt": "Nombra un corredor con 13,000 o más yardas por tierra en su carrera (hasta 2024)",
-    "answers": [
-      {
-        "name": "Emmitt Smith",
-        "rarity": "comun"
-      },
-      {
-        "name": "Barry Sanders",
-        "rarity": "comun"
-      },
-      {
-        "name": "Walter Payton",
-        "rarity": "comun"
-      },
-      {
-        "name": "Adrian Peterson",
-        "aliases": [
-          "AD"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "LaDainian Tomlinson",
-        "aliases": [
-          "LT"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Frank Gore",
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Jerome Bettis",
-        "aliases": [
-          "The Bus"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Eric Dickerson",
-        "rarity": "especial"
-      },
-      {
-        "name": "Curtis Martin",
-        "rarity": "legendaria"
-      }
-    ]
-  },
-  {
-    "id": "nfl-006",
-    "sport": "nfl",
-    "prompt": "Nombra un jugador con 1,000 o más recepciones en su carrera (hasta la temporada 2023)",
-    "answers": [
-      {
-        "name": "Jerry Rice",
-        "rarity": "comun"
-      },
-      {
-        "name": "Larry Fitzgerald",
-        "rarity": "comun"
-      },
-      {
-        "name": "Tony Gonzalez",
-        "rarity": "comun"
-      },
-      {
-        "name": "Terrell Owens",
-        "aliases": [
-          "T.O."
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Jason Witten",
-        "rarity": "raro"
-      },
-      {
-        "name": "Marvin Harrison",
-        "rarity": "raro"
-      },
-      {
-        "name": "Cris Carter",
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Steve Smith Sr.",
-        "aliases": [
-          "Steve Smith"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Andre Johnson",
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Reggie Wayne",
-        "rarity": "especial"
-      },
-      {
-        "name": "Hines Ward",
-        "rarity": "especial"
-      },
-      {
-        "name": "Tim Brown",
-        "rarity": "especial"
-      },
-      {
-        "name": "Anquan Boldin",
-        "rarity": "legendaria"
-      }
-    ]
-  },
-  {
-    "id": "nfl-007",
-    "sport": "nfl",
-    "prompt": "Nombra una franquicia de la NFL que se haya mudado de ciudad (desde 1960)",
-    "answers": [
-      {
-        "name": "Las Vegas Raiders",
-        "aliases": [
-          "Raiders",
-          "Oakland Raiders",
-          "Los Angeles Raiders"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Los Angeles Rams",
-        "aliases": [
-          "Rams",
-          "St. Louis Rams"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Los Angeles Chargers",
-        "aliases": [
-          "Chargers",
-          "San Diego Chargers"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Indianapolis Colts",
-        "aliases": [
-          "Colts",
-          "Baltimore Colts"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Tennessee Titans",
-        "aliases": [
-          "Titans",
-          "Houston Oilers",
-          "Oilers"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Arizona Cardinals",
-        "aliases": [
-          "Cardinals",
-          "St. Louis Cardinals",
-          "Chicago Cardinals"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Baltimore Ravens",
-        "aliases": [
-          "Ravens"
-        ],
-        "rarity": "especial"
-      },
-      {
-        "name": "Kansas City Chiefs",
-        "aliases": [
-          "Chiefs",
-          "Dallas Texans"
-        ],
-        "rarity": "legendaria"
-      }
-    ]
-  },
-  {
-    "id": "nfl-008",
-    "sport": "nfl",
-    "prompt": "Nombra un equipo de la NFL que nunca haya ganado el Super Bowl (hasta 2025)",
-    "answers": [
-      {
-        "name": "Buffalo Bills",
-        "aliases": [
-          "Bills"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Minnesota Vikings",
-        "aliases": [
-          "Vikings"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Detroit Lions",
-        "aliases": [
-          "Lions"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Cleveland Browns",
-        "aliases": [
-          "Browns"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Cincinnati Bengals",
-        "aliases": [
-          "Bengals"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Atlanta Falcons",
-        "aliases": [
-          "Falcons"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Carolina Panthers",
-        "aliases": [
-          "Panthers"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Los Angeles Chargers",
-        "aliases": [
-          "Chargers",
-          "San Diego Chargers"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Tennessee Titans",
-        "aliases": [
-          "Titans"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Arizona Cardinals",
-        "aliases": [
-          "Cardinals"
-        ],
-        "rarity": "especial"
-      },
-      {
-        "name": "Houston Texans",
-        "aliases": [
-          "Texans"
-        ],
-        "rarity": "especial"
-      },
-      {
-        "name": "Jacksonville Jaguars",
-        "aliases": [
-          "Jaguars",
-          "Jags"
-        ],
-        "rarity": "legendaria"
-      }
-    ]
-  },
-  {
-    "id": "nfl-009",
-    "sport": "nfl",
-    "prompt": "Nombra un quarterback con 50,000 o más yardas por pase en su carrera (hasta 2024)",
-    "answers": [
-      {
-        "name": "Tom Brady",
-        "rarity": "comun"
-      },
-      {
-        "name": "Drew Brees",
-        "rarity": "comun"
-      },
-      {
-        "name": "Peyton Manning",
-        "aliases": [
-          "Peyton"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Brett Favre",
-        "rarity": "comun"
-      },
-      {
-        "name": "Aaron Rodgers",
-        "rarity": "raro"
-      },
-      {
-        "name": "Dan Marino",
-        "rarity": "raro"
-      },
-      {
-        "name": "Ben Roethlisberger",
-        "aliases": [
-          "Big Ben"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Eli Manning",
-        "aliases": [
-          "Eli"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "John Elway",
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Philip Rivers",
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Matthew Stafford",
-        "rarity": "especial"
-      },
-      {
-        "name": "Matt Ryan",
-        "rarity": "legendaria"
-      }
-    ]
-  },
-  {
-    "id": "nfl-010",
-    "sport": "nfl",
-    "prompt": "Nombra un head coach que haya ganado 2 o más Super Bowls (hasta 2025)",
-    "answers": [
-      {
-        "name": "Bill Belichick",
-        "rarity": "comun"
-      },
-      {
-        "name": "Andy Reid",
-        "rarity": "comun"
-      },
-      {
-        "name": "Vince Lombardi",
-        "rarity": "comun"
-      },
-      {
-        "name": "Chuck Noll",
-        "rarity": "raro"
-      },
-      {
-        "name": "Bill Walsh",
-        "rarity": "raro"
-      },
-      {
-        "name": "Bill Parcells",
-        "rarity": "raro"
-      },
-      {
-        "name": "Tom Landry",
-        "rarity": "raro"
-      },
-      {
-        "name": "Don Shula",
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Joe Gibbs",
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Jimmy Johnson",
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Tom Coughlin",
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Mike Shanahan",
-        "rarity": "especial"
-      },
-      {
-        "name": "George Seifert",
-        "rarity": "especial"
-      },
-      {
-        "name": "Tom Flores",
-        "rarity": "legendaria"
-      }
-    ]
-  },
-  {
-    "id": "nfl-011",
-    "sport": "nfl",
-    "prompt": "Nombra un jugador elegido #1 global del Draft de la NFL (2010–2025)",
-    "answers": [
-      {
-        "name": "Joe Burrow",
-        "rarity": "comun"
-      },
-      {
-        "name": "Trevor Lawrence",
-        "rarity": "comun"
-      },
-      {
-        "name": "Caleb Williams",
-        "rarity": "comun"
-      },
-      {
-        "name": "Baker Mayfield",
-        "rarity": "comun"
-      },
-      {
-        "name": "Andrew Luck",
-        "rarity": "raro"
-      },
-      {
-        "name": "Myles Garrett",
-        "rarity": "raro"
-      },
-      {
-        "name": "Kyler Murray",
-        "rarity": "raro"
-      },
-      {
-        "name": "Bryce Young",
-        "rarity": "raro"
-      },
-      {
-        "name": "Cam Newton",
-        "rarity": "raro"
-      },
-      {
-        "name": "Jared Goff",
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Jameis Winston",
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Cam Ward",
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Jadeveon Clowney",
-        "rarity": "especial"
-      },
-      {
-        "name": "Sam Bradford",
-        "rarity": "especial"
-      },
-      {
-        "name": "Eric Fisher",
-        "rarity": "legendaria"
-      },
-      {
-        "name": "Travon Walker",
-        "rarity": "legendaria"
-      }
-    ]
-  },
-  {
-    "id": "nfl-012",
-    "sport": "nfl",
-    "prompt": "Nombra un jugador con 20 o más capturas (sacks) en una temporada (desde 1982, hasta 2024)",
-    "answers": [
-      {
-        "name": "T.J. Watt",
-        "aliases": [
-          "TJ Watt"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "J.J. Watt",
-        "aliases": [
-          "JJ Watt"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Michael Strahan",
-        "rarity": "comun"
-      },
-      {
-        "name": "Reggie White",
-        "rarity": "raro"
-      },
-      {
-        "name": "Lawrence Taylor",
-        "rarity": "raro"
-      },
-      {
-        "name": "Justin Houston",
-        "rarity": "raro"
-      },
-      {
-        "name": "Jared Allen",
-        "rarity": "super_raro"
-      },
-      {
-        "name": "DeMarcus Ware",
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Derrick Thomas",
-        "rarity": "especial"
-      },
-      {
-        "name": "Mark Gastineau",
-        "rarity": "especial"
-      },
-      {
-        "name": "Chris Doleman",
-        "rarity": "legendaria"
-      }
-    ]
-  },
-  {
-    "id": "nfl-013",
-    "sport": "nfl",
-    "prompt": "Nombra un MVP del Super Bowl que NO fuera quarterback (hasta 2025)",
-    "answers": [
-      {
-        "name": "Jerry Rice",
-        "rarity": "comun"
-      },
-      {
-        "name": "Emmitt Smith",
-        "rarity": "comun"
-      },
-      {
-        "name": "Ray Lewis",
-        "rarity": "comun"
-      },
-      {
-        "name": "Von Miller",
-        "rarity": "comun"
-      },
-      {
-        "name": "Julian Edelman",
-        "rarity": "comun"
-      },
-      {
-        "name": "Cooper Kupp",
-        "rarity": "raro"
-      },
-      {
-        "name": "Terrell Davis",
-        "rarity": "raro"
-      },
-      {
-        "name": "Hines Ward",
-        "rarity": "raro"
-      },
-      {
-        "name": "Franco Harris",
-        "rarity": "raro"
       },
       {
         "name": "Marcus Allen",
-        "rarity": "raro"
-      },
-      {
-        "name": "Lynn Swann",
         "rarity": "super_raro"
       },
       {
-        "name": "Larry Csonka",
+        "name": "Lynn Swann",
+        "aliases": [
+          "Swann"
+        ],
         "rarity": "super_raro"
       },
       {
         "name": "Desmond Howard",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Larry Csonka",
+        "aliases": [
+          "Csonka"
+        ],
         "rarity": "super_raro"
       },
       {
@@ -1001,14 +811,48 @@
       },
       {
         "name": "John Riggins",
+        "aliases": [
+          "Riggins"
+        ],
         "rarity": "super_raro"
       },
       {
+        "name": "Phil Simms",
+        "aliases": [
+          "Simms"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Jim Plunkett",
+        "aliases": [
+          "Plunkett"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Len Dawson",
+        "aliases": [
+          "Dawson"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Doug Williams",
+        "rarity": "especial"
+      },
+      {
         "name": "Richard Dent",
+        "aliases": [
+          "Dent"
+        ],
         "rarity": "especial"
       },
       {
         "name": "Deion Branch",
+        "aliases": [
+          "Branch"
+        ],
         "rarity": "especial"
       },
       {
@@ -1021,6 +865,16 @@
       },
       {
         "name": "Fred Biletnikoff",
+        "aliases": [
+          "Biletnikoff"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Mark Rypien",
+        "aliases": [
+          "Rypien"
+        ],
         "rarity": "especial"
       },
       {
@@ -1033,15 +887,18 @@
       },
       {
         "name": "Chuck Howley",
-        "rarity": "legendaria"
+        "aliases": [
+          "Howley"
+        ],
+        "rarity": "especial"
       },
       {
         "name": "Jake Scott",
-        "rarity": "legendaria"
+        "rarity": "especial"
       },
       {
         "name": "Larry Brown",
-        "rarity": "legendaria"
+        "rarity": "especial"
       },
       {
         "name": "Dexter Jackson",
@@ -1050,94 +907,1217 @@
     ]
   },
   {
-    "id": "nfl-014",
+    "id": "nfl-005",
     "sport": "nfl",
-    "prompt": "Nombra un ganador del Trofeo Heisman que luego fue #1 global del Draft (desde 2000)",
+    "prompt": "Nombra un MVP de la temporada de la NFL (AP, 1957–2024)",
     "answers": [
       {
-        "name": "Joe Burrow",
+        "name": "Tom Brady",
+        "aliases": [
+          "Brady"
+        ],
         "rarity": "comun"
       },
       {
-        "name": "Baker Mayfield",
+        "name": "Patrick Mahomes",
+        "aliases": [
+          "Mahomes"
+        ],
         "rarity": "comun"
       },
       {
-        "name": "Kyler Murray",
-        "rarity": "raro"
-      },
-      {
-        "name": "Caleb Williams",
-        "rarity": "raro"
-      },
-      {
-        "name": "Cam Newton",
-        "rarity": "raro"
-      },
-      {
-        "name": "Bryce Young",
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Sam Bradford",
-        "rarity": "especial"
-      },
-      {
-        "name": "Carson Palmer",
-        "rarity": "legendaria"
-      }
-    ]
-  },
-  {
-    "id": "nfl-015",
-    "sport": "nfl",
-    "prompt": "Nombra un jugador con 130 o más touchdowns anotados en su carrera (hasta 2024)",
-    "answers": [
-      {
-        "name": "Jerry Rice",
+        "name": "Peyton Manning",
+        "aliases": [
+          "Peyton"
+        ],
         "rarity": "comun"
+      },
+      {
+        "name": "Aaron Rodgers",
+        "aliases": [
+          "Rodgers"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Joe Montana",
+        "aliases": [
+          "Montana"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Lamar Jackson",
+        "aliases": [
+          "Lamar"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Brett Favre",
+        "aliases": [
+          "Favre"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Josh Allen",
+        "rarity": "raro"
+      },
+      {
+        "name": "Dan Marino",
+        "aliases": [
+          "Marino"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Jim Brown",
+        "rarity": "raro"
+      },
+      {
+        "name": "Walter Payton",
+        "aliases": [
+          "Payton"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Barry Sanders",
+        "rarity": "raro"
       },
       {
         "name": "Emmitt Smith",
-        "rarity": "comun"
+        "rarity": "raro"
       },
       {
-        "name": "Randy Moss",
-        "rarity": "comun"
+        "name": "John Elway",
+        "aliases": [
+          "Elway"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Johnny Unitas",
+        "aliases": [
+          "Unitas"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Steve Young",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Lawrence Taylor",
+        "aliases": [
+          "LT"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Kurt Warner",
+        "aliases": [
+          "Warner"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Adrian Peterson",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Cam Newton",
+        "rarity": "super_raro"
       },
       {
         "name": "LaDainian Tomlinson",
         "aliases": [
-          "LT"
+          "Tomlinson"
         ],
-        "rarity": "raro"
+        "rarity": "super_raro"
       },
       {
-        "name": "Terrell Owens",
+        "name": "Terry Bradshaw",
         "aliases": [
-          "T.O."
+          "Bradshaw"
         ],
-        "rarity": "raro"
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Bart Starr",
+        "rarity": "super_raro"
       },
       {
         "name": "Marcus Allen",
         "rarity": "super_raro"
       },
       {
+        "name": "O.J. Simpson",
+        "aliases": [
+          "OJ Simpson"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Matt Ryan",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Earl Campbell",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Fran Tarkenton",
+        "aliases": [
+          "Tarkenton"
+        ],
+        "rarity": "super_raro"
+      },
+      {
         "name": "Marshall Faulk",
+        "aliases": [
+          "Faulk"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Terrell Davis",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Thurman Thomas",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Shaun Alexander",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Joe Theismann",
+        "aliases": [
+          "Theismann"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Ken Stabler",
+        "aliases": [
+          "Stabler"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Paul Hornung",
+        "aliases": [
+          "Hornung"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Boomer Esiason",
+        "aliases": [
+          "Esiason"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Steve McNair",
+        "aliases": [
+          "McNair"
+        ],
         "rarity": "especial"
       },
       {
-        "name": "Cris Carter",
+        "name": "Rich Gannon",
+        "aliases": [
+          "Gannon"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Y.A. Tittle",
+        "aliases": [
+          "YA Tittle",
+          "Tittle"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Alan Page",
+        "rarity": "especial"
+      },
+      {
+        "name": "Ken Anderson",
+        "rarity": "especial"
+      },
+      {
+        "name": "Norm Van Brocklin",
+        "aliases": [
+          "Van Brocklin"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Jim Taylor",
+        "rarity": "especial"
+      },
+      {
+        "name": "Earl Morrall",
+        "aliases": [
+          "Morrall"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Roman Gabriel",
+        "rarity": "especial"
+      },
+      {
+        "name": "John Brodie",
+        "aliases": [
+          "Brodie"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Larry Brown",
+        "rarity": "especial"
+      },
+      {
+        "name": "Bert Jones",
+        "rarity": "especial"
+      },
+      {
+        "name": "Brian Sipe",
+        "aliases": [
+          "Sipe"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Mark Moseley",
+        "aliases": [
+          "Moseley"
+        ],
         "rarity": "legendaria"
       }
     ]
   },
   {
-    "id": "nfl-016",
+    "id": "nfl-006",
     "sport": "nfl",
-    "prompt": "Nombra un jugador con 2,000 o más yardas por tierra en una temporada (hasta 2024)",
+    "prompt": "Nombra un quarterback titular en un Super Bowl (hasta 2025)",
     "answers": [
+      {
+        "name": "Tom Brady",
+        "aliases": [
+          "Brady"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Patrick Mahomes",
+        "aliases": [
+          "Mahomes"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Joe Montana",
+        "aliases": [
+          "Montana"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Peyton Manning",
+        "aliases": [
+          "Peyton"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Eli Manning",
+        "aliases": [
+          "Eli"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Aaron Rodgers",
+        "aliases": [
+          "Rodgers"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Dan Marino",
+        "aliases": [
+          "Marino"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "John Elway",
+        "aliases": [
+          "Elway"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Brett Favre",
+        "aliases": [
+          "Favre"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Drew Brees",
+        "aliases": [
+          "Brees"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Terry Bradshaw",
+        "aliases": [
+          "Bradshaw"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Troy Aikman",
+        "aliases": [
+          "Aikman"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Jalen Hurts",
+        "aliases": [
+          "Hurts"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Joe Burrow",
+        "aliases": [
+          "Burrow"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Russell Wilson",
+        "rarity": "raro"
+      },
+      {
+        "name": "Matthew Stafford",
+        "aliases": [
+          "Stafford"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Ben Roethlisberger",
+        "aliases": [
+          "Roethlisberger",
+          "Big Ben"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Steve Young",
+        "rarity": "raro"
+      },
+      {
+        "name": "Kurt Warner",
+        "aliases": [
+          "Warner"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Cam Newton",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Matt Ryan",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Jared Goff",
+        "aliases": [
+          "Goff"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Brock Purdy",
+        "aliases": [
+          "Purdy"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Joe Flacco",
+        "aliases": [
+          "Flacco"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Jim Kelly",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Roger Staubach",
+        "aliases": [
+          "Staubach"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Joe Namath",
+        "aliases": [
+          "Namath"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Bart Starr",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Colin Kaepernick",
+        "aliases": [
+          "Kaepernick"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Nick Foles",
+        "aliases": [
+          "Foles"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Jimmy Garoppolo",
+        "aliases": [
+          "Garoppolo"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Donovan McNabb",
+        "aliases": [
+          "McNabb"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Drew Bledsoe",
+        "aliases": [
+          "Bledsoe"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Fran Tarkenton",
+        "aliases": [
+          "Tarkenton"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Phil Simms",
+        "aliases": [
+          "Simms"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Jim Plunkett",
+        "aliases": [
+          "Plunkett"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Johnny Unitas",
+        "aliases": [
+          "Unitas"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Bob Griese",
+        "aliases": [
+          "Griese"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Boomer Esiason",
+        "aliases": [
+          "Esiason"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Steve McNair",
+        "aliases": [
+          "McNair"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Matt Hasselbeck",
+        "aliases": [
+          "Hasselbeck"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Ken Stabler",
+        "aliases": [
+          "Stabler"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Len Dawson",
+        "aliases": [
+          "Dawson"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Doug Williams",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Joe Theismann",
+        "aliases": [
+          "Theismann"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Mark Rypien",
+        "aliases": [
+          "Rypien"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Jim McMahon",
+        "aliases": [
+          "McMahon"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Rich Gannon",
+        "aliases": [
+          "Gannon"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Kerry Collins",
+        "rarity": "especial"
+      },
+      {
+        "name": "Trent Dilfer",
+        "aliases": [
+          "Dilfer"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Rex Grossman",
+        "aliases": [
+          "Grossman"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Jake Delhomme",
+        "aliases": [
+          "Delhomme"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Brad Johnson",
+        "rarity": "especial"
+      },
+      {
+        "name": "Chris Chandler",
+        "rarity": "especial"
+      },
+      {
+        "name": "Neil O'Donnell",
+        "aliases": [
+          "Neil ODonnell"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Stan Humphries",
+        "aliases": [
+          "Humphries"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Jeff Hostetler",
+        "aliases": [
+          "Hostetler"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Tony Eason",
+        "aliases": [
+          "Eason"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Ken Anderson",
+        "rarity": "especial"
+      },
+      {
+        "name": "Ron Jaworski",
+        "aliases": [
+          "Jaworski"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Vince Ferragamo",
+        "aliases": [
+          "Ferragamo"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Craig Morton",
+        "rarity": "especial"
+      },
+      {
+        "name": "Billy Kilmer",
+        "aliases": [
+          "Kilmer"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Earl Morrall",
+        "aliases": [
+          "Morrall"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Daryle Lamonica",
+        "aliases": [
+          "Lamonica"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Joe Kapp",
+        "aliases": [
+          "Kapp"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "David Woodley",
+        "aliases": [
+          "Woodley"
+        ],
+        "rarity": "legendaria"
+      }
+    ]
+  },
+  {
+    "id": "nfl-007",
+    "sport": "nfl",
+    "prompt": "Nombra un jugador elegido #1 global del Draft de la NFL (1990–2025)",
+    "answers": [
+      {
+        "name": "Peyton Manning",
+        "aliases": [
+          "Peyton"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Joe Burrow",
+        "aliases": [
+          "Burrow"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Eli Manning",
+        "aliases": [
+          "Eli"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Andrew Luck",
+        "aliases": [
+          "Luck"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Cam Newton",
+        "rarity": "raro"
+      },
+      {
+        "name": "Trevor Lawrence",
+        "rarity": "raro"
+      },
+      {
+        "name": "Baker Mayfield",
+        "aliases": [
+          "Mayfield"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Matthew Stafford",
+        "aliases": [
+          "Stafford"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Michael Vick",
+        "aliases": [
+          "Vick"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Myles Garrett",
+        "aliases": [
+          "Garrett"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Kyler Murray",
+        "aliases": [
+          "Kyler"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Caleb Williams",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Carson Palmer",
+        "aliases": [
+          "Palmer"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Drew Bledsoe",
+        "aliases": [
+          "Bledsoe"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Jared Goff",
+        "aliases": [
+          "Goff"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Bryce Young",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Alex Smith",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Jameis Winston",
+        "aliases": [
+          "Winston"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Sam Bradford",
+        "aliases": [
+          "Bradford"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Keyshawn Johnson",
+        "aliases": [
+          "Keyshawn"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Orlando Pace",
+        "aliases": [
+          "Pace"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Jadeveon Clowney",
+        "aliases": [
+          "Clowney"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Cam Ward",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Mario Williams",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "JaMarcus Russell",
+        "aliases": [
+          "Russell"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Tim Couch",
+        "aliases": [
+          "Couch"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "David Carr",
+        "rarity": "especial"
+      },
+      {
+        "name": "Jake Long",
+        "rarity": "especial"
+      },
+      {
+        "name": "Ki-Jana Carter",
+        "rarity": "especial"
+      },
+      {
+        "name": "Eric Fisher",
+        "rarity": "especial"
+      },
+      {
+        "name": "Travon Walker",
+        "rarity": "especial"
+      },
+      {
+        "name": "Jeff George",
+        "rarity": "especial"
+      },
+      {
+        "name": "Courtney Brown",
+        "rarity": "especial"
+      },
+      {
+        "name": "Dan Wilkinson",
+        "aliases": [
+          "Big Daddy Wilkinson"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Steve Emtman",
+        "aliases": [
+          "Emtman"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Russell Maryland",
+        "aliases": [
+          "Maryland"
+        ],
+        "rarity": "legendaria"
+      }
+    ]
+  },
+  {
+    "id": "nfl-008",
+    "sport": "nfl",
+    "prompt": "Nombra un head coach campeón del Super Bowl (hasta 2025)",
+    "answers": [
+      {
+        "name": "Bill Belichick",
+        "aliases": [
+          "Belichick"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Andy Reid",
+        "aliases": [
+          "Reid"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Vince Lombardi",
+        "aliases": [
+          "Lombardi"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Tom Landry",
+        "aliases": [
+          "Landry"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Bill Walsh",
+        "rarity": "raro"
+      },
+      {
+        "name": "Chuck Noll",
+        "aliases": [
+          "Noll"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Don Shula",
+        "aliases": [
+          "Shula"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Bill Parcells",
+        "aliases": [
+          "Parcells"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Sean Payton",
+        "rarity": "raro"
+      },
+      {
+        "name": "Pete Carroll",
+        "aliases": [
+          "Carroll"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Mike Tomlin",
+        "aliases": [
+          "Tomlin"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Jimmy Johnson",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Joe Gibbs",
+        "aliases": [
+          "Gibbs"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Tony Dungy",
+        "aliases": [
+          "Dungy"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Sean McVay",
+        "aliases": [
+          "McVay"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "John Madden",
+        "aliases": [
+          "Madden"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Tom Coughlin",
+        "aliases": [
+          "Coughlin"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Mike Ditka",
+        "aliases": [
+          "Ditka"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "John Harbaugh",
+        "aliases": [
+          "Harbaugh"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Mike Shanahan",
+        "aliases": [
+          "Shanahan"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Jon Gruden",
+        "aliases": [
+          "Gruden"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Bruce Arians",
+        "aliases": [
+          "Arians"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Nick Sirianni",
+        "aliases": [
+          "Sirianni"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Mike McCarthy",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Mike Holmgren",
+        "aliases": [
+          "Holmgren"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Doug Pederson",
+        "aliases": [
+          "Pederson"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Gary Kubiak",
+        "aliases": [
+          "Kubiak"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "George Seifert",
+        "aliases": [
+          "Seifert"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Brian Billick",
+        "aliases": [
+          "Billick"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Dick Vermeil",
+        "aliases": [
+          "Vermeil"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Barry Switzer",
+        "aliases": [
+          "Switzer"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Tom Flores",
+        "aliases": [
+          "Flores"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Hank Stram",
+        "aliases": [
+          "Stram"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Weeb Ewbank",
+        "aliases": [
+          "Ewbank"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Don McCafferty",
+        "aliases": [
+          "McCafferty"
+        ],
+        "rarity": "legendaria"
+      }
+    ]
+  },
+  {
+    "id": "nfl-009",
+    "sport": "nfl",
+    "prompt": "Nombra un jugador con 10,000 o más yardas por tierra en su carrera (hasta 2024)",
+    "answers": [
+      {
+        "name": "Emmitt Smith",
+        "rarity": "comun"
+      },
+      {
+        "name": "Walter Payton",
+        "aliases": [
+          "Payton"
+        ],
+        "rarity": "comun"
+      },
       {
         "name": "Barry Sanders",
         "rarity": "comun"
@@ -1150,20 +2130,64 @@
         "rarity": "comun"
       },
       {
-        "name": "Derrick Henry",
-        "rarity": "comun"
+        "name": "LaDainian Tomlinson",
+        "aliases": [
+          "Tomlinson",
+          "LT"
+        ],
+        "rarity": "raro"
       },
       {
-        "name": "Saquon Barkley",
-        "rarity": "comun"
+        "name": "Jim Brown",
+        "rarity": "raro"
+      },
+      {
+        "name": "Derrick Henry",
+        "rarity": "raro"
+      },
+      {
+        "name": "Marshawn Lynch",
+        "aliases": [
+          "Lynch",
+          "Beast Mode"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Frank Gore",
+        "aliases": [
+          "Gore"
+        ],
+        "rarity": "raro"
       },
       {
         "name": "Eric Dickerson",
-        "rarity": "raro"
+        "aliases": [
+          "Dickerson"
+        ],
+        "rarity": "super_raro"
       },
       {
-        "name": "Terrell Davis",
-        "rarity": "raro"
+        "name": "Jerome Bettis",
+        "aliases": [
+          "Bettis",
+          "The Bus"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Tony Dorsett",
+        "aliases": [
+          "Dorsett"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Marshall Faulk",
+        "aliases": [
+          "Faulk"
+        ],
+        "rarity": "super_raro"
       },
       {
         "name": "O.J. Simpson",
@@ -1173,263 +2197,480 @@
         "rarity": "super_raro"
       },
       {
-        "name": "Chris Johnson",
+        "name": "Marcus Allen",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Curtis Martin",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Franco Harris",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Edgerrin James",
         "aliases": [
-          "CJ2K"
+          "Edgerrin"
         ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Thurman Thomas",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "LeSean McCoy",
+        "aliases": [
+          "McCoy",
+          "Shady"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Steven Jackson",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Tiki Barber",
+        "aliases": [
+          "Barber"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Eddie George",
+        "rarity": "especial"
+      },
+      {
+        "name": "Ricky Williams",
+        "rarity": "especial"
+      },
+      {
+        "name": "John Riggins",
+        "aliases": [
+          "Riggins"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Corey Dillon",
+        "aliases": [
+          "Dillon"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Fred Taylor",
         "rarity": "especial"
       },
       {
         "name": "Jamal Lewis",
+        "rarity": "especial"
+      },
+      {
+        "name": "Warrick Dunn",
+        "aliases": [
+          "Dunn"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Ricky Watters",
+        "aliases": [
+          "Watters"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Thomas Jones",
+        "rarity": "especial"
+      },
+      {
+        "name": "Ottis Anderson",
         "rarity": "legendaria"
       }
     ]
   },
   {
-    "id": "nfl-017",
+    "id": "nfl-010",
     "sport": "nfl",
-    "prompt": "Nombra un equipo de la AFC (temporada 2025)",
+    "prompt": "Nombra un quarterback con 40,000 o más yardas por pase en su carrera (hasta 2024)",
     "answers": [
       {
-        "name": "Kansas City Chiefs",
+        "name": "Tom Brady",
         "aliases": [
-          "Chiefs"
+          "Brady"
         ],
         "rarity": "comun"
       },
       {
-        "name": "New England Patriots",
+        "name": "Peyton Manning",
         "aliases": [
-          "Patriots",
-          "Pats"
+          "Peyton"
         ],
         "rarity": "comun"
       },
       {
-        "name": "Pittsburgh Steelers",
+        "name": "Drew Brees",
         "aliases": [
-          "Steelers"
+          "Brees"
         ],
         "rarity": "comun"
       },
       {
-        "name": "Buffalo Bills",
+        "name": "Aaron Rodgers",
         "aliases": [
-          "Bills"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Baltimore Ravens",
-        "aliases": [
-          "Ravens"
+          "Rodgers"
         ],
         "rarity": "raro"
       },
       {
-        "name": "Miami Dolphins",
+        "name": "Brett Favre",
         "aliases": [
-          "Dolphins"
+          "Favre"
         ],
         "rarity": "raro"
       },
       {
-        "name": "Denver Broncos",
+        "name": "Dan Marino",
         "aliases": [
-          "Broncos"
+          "Marino"
         ],
         "rarity": "raro"
       },
       {
-        "name": "Las Vegas Raiders",
+        "name": "Joe Montana",
         "aliases": [
-          "Raiders",
-          "Oakland Raiders",
-          "Los Angeles Raiders"
+          "Montana"
         ],
         "rarity": "raro"
       },
       {
-        "name": "Cincinnati Bengals",
+        "name": "John Elway",
         "aliases": [
-          "Bengals"
+          "Elway"
         ],
         "rarity": "super_raro"
       },
       {
-        "name": "Cleveland Browns",
+        "name": "Eli Manning",
         "aliases": [
-          "Browns"
+          "Eli"
         ],
         "rarity": "super_raro"
       },
       {
-        "name": "New York Jets",
+        "name": "Ben Roethlisberger",
         "aliases": [
-          "Jets"
+          "Roethlisberger",
+          "Big Ben"
         ],
         "rarity": "super_raro"
       },
       {
-        "name": "Los Angeles Chargers",
+        "name": "Matthew Stafford",
         "aliases": [
-          "Chargers",
-          "San Diego Chargers"
+          "Stafford"
         ],
         "rarity": "super_raro"
       },
       {
-        "name": "Indianapolis Colts",
+        "name": "Russell Wilson",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Philip Rivers",
         "aliases": [
-          "Colts",
-          "Baltimore Colts"
+          "Rivers"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Matt Ryan",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Johnny Unitas",
+        "aliases": [
+          "Unitas"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Joe Flacco",
+        "aliases": [
+          "Flacco"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Kirk Cousins",
+        "aliases": [
+          "Cousins"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Fran Tarkenton",
+        "aliases": [
+          "Tarkenton"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Warren Moon",
+        "aliases": [
+          "Moon"
         ],
         "rarity": "especial"
       },
       {
-        "name": "Houston Texans",
+        "name": "Drew Bledsoe",
         "aliases": [
-          "Texans"
+          "Bledsoe"
         ],
         "rarity": "especial"
       },
       {
-        "name": "Tennessee Titans",
+        "name": "Carson Palmer",
         "aliases": [
-          "Titans"
+          "Palmer"
         ],
         "rarity": "especial"
       },
       {
-        "name": "Jacksonville Jaguars",
+        "name": "Derek Carr",
+        "rarity": "especial"
+      },
+      {
+        "name": "Dan Fouts",
         "aliases": [
-          "Jaguars",
-          "Jags"
+          "Fouts"
         ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Vinny Testaverde",
+        "aliases": [
+          "Testaverde"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Kerry Collins",
         "rarity": "legendaria"
       }
     ]
   },
   {
-    "id": "nfl-018",
+    "id": "nfl-011",
     "sport": "nfl",
-    "prompt": "Nombra un equipo de la NFC (temporada 2025)",
+    "prompt": "Nombra un ganador del Trofeo Heisman (1990–2024)",
     "answers": [
       {
-        "name": "Dallas Cowboys",
+        "name": "Lamar Jackson",
         "aliases": [
-          "Cowboys"
+          "Lamar"
         ],
         "rarity": "comun"
       },
       {
-        "name": "Philadelphia Eagles",
+        "name": "Joe Burrow",
         "aliases": [
-          "Eagles"
+          "Burrow"
         ],
         "rarity": "comun"
       },
       {
-        "name": "San Francisco 49ers",
+        "name": "Cam Newton",
+        "rarity": "comun"
+      },
+      {
+        "name": "Baker Mayfield",
         "aliases": [
-          "49ers",
-          "Niners"
+          "Mayfield"
         ],
         "rarity": "comun"
       },
       {
-        "name": "Green Bay Packers",
+        "name": "Kyler Murray",
         "aliases": [
-          "Packers"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "New York Giants",
-        "aliases": [
-          "Giants"
+          "Kyler"
         ],
         "rarity": "raro"
       },
       {
-        "name": "Chicago Bears",
+        "name": "Tim Tebow",
         "aliases": [
-          "Bears"
+          "Tebow"
         ],
         "rarity": "raro"
       },
       {
-        "name": "Seattle Seahawks",
+        "name": "Derrick Henry",
+        "rarity": "raro"
+      },
+      {
+        "name": "Caleb Williams",
+        "rarity": "raro"
+      },
+      {
+        "name": "Charles Woodson",
         "aliases": [
-          "Seahawks"
+          "Woodson"
         ],
         "rarity": "raro"
       },
       {
-        "name": "Los Angeles Rams",
-        "aliases": [
-          "Rams",
-          "St. Louis Rams"
-        ],
-        "rarity": "raro"
+        "name": "Bryce Young",
+        "rarity": "super_raro"
       },
       {
-        "name": "Detroit Lions",
+        "name": "Reggie Bush",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Jayden Daniels",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Travis Hunter",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Robert Griffin III",
         "aliases": [
-          "Lions"
+          "RG3",
+          "RGIII"
         ],
         "rarity": "super_raro"
       },
       {
-        "name": "Minnesota Vikings",
+        "name": "Johnny Manziel",
         "aliases": [
-          "Vikings"
+          "Manziel",
+          "Johnny Football"
         ],
         "rarity": "super_raro"
       },
       {
-        "name": "New Orleans Saints",
+        "name": "Carson Palmer",
         "aliases": [
-          "Saints"
+          "Palmer"
         ],
         "rarity": "super_raro"
       },
       {
-        "name": "Tampa Bay Buccaneers",
+        "name": "Jameis Winston",
         "aliases": [
-          "Buccaneers",
-          "Bucs"
+          "Winston"
         ],
         "rarity": "super_raro"
       },
       {
-        "name": "Washington Commanders",
+        "name": "Marcus Mariota",
         "aliases": [
-          "Commanders",
-          "Washington",
-          "Redskins"
+          "Mariota"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Sam Bradford",
+        "aliases": [
+          "Bradford"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "DeVonta Smith",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Desmond Howard",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Ricky Williams",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Eddie George",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Mark Ingram",
+        "aliases": [
+          "Ingram"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Matt Leinart",
+        "aliases": [
+          "Leinart"
         ],
         "rarity": "especial"
       },
       {
-        "name": "Atlanta Falcons",
+        "name": "Troy Smith",
+        "rarity": "especial"
+      },
+      {
+        "name": "Charlie Ward",
+        "rarity": "especial"
+      },
+      {
+        "name": "Danny Wuerffel",
         "aliases": [
-          "Falcons"
+          "Wuerffel"
         ],
         "rarity": "especial"
       },
       {
-        "name": "Arizona Cardinals",
+        "name": "Ron Dayne",
         "aliases": [
-          "Cardinals"
+          "Dayne"
         ],
         "rarity": "especial"
       },
       {
-        "name": "Carolina Panthers",
+        "name": "Ty Detmer",
         "aliases": [
-          "Panthers"
+          "Detmer"
         ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Rashaan Salaam",
+        "aliases": [
+          "Salaam"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Gino Torretta",
+        "aliases": [
+          "Torretta"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Chris Weinke",
+        "aliases": [
+          "Weinke"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Eric Crouch",
+        "aliases": [
+          "Crouch"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Jason White",
         "rarity": "legendaria"
       }
     ]

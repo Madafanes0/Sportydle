@@ -2,14 +2,12 @@
   {
     "id": "bei-001",
     "sport": "beisbol",
-    "prompt": "Nombra un equipo actual de MLB que haya ganado la Serie Mundial (hasta 2025)",
+    "prompt": "Nombra una franquicia actual de MLB (2025)",
     "answers": [
       {
         "name": "New York Yankees",
         "aliases": [
-          "Yankees",
-          "Yanquis",
-          "Yanquis de Nueva York"
+          "Yankees"
         ],
         "rarity": "comun"
       },
@@ -23,55 +21,28 @@
       {
         "name": "Boston Red Sox",
         "aliases": [
-          "Red Sox",
-          "Medias Rojas"
+          "Red Sox"
         ],
         "rarity": "comun"
       },
       {
         "name": "Chicago Cubs",
         "aliases": [
-          "Cubs",
-          "Cachorros"
+          "Cubs"
         ],
         "rarity": "comun"
       },
       {
         "name": "San Francisco Giants",
         "aliases": [
-          "Giants",
-          "Gigantes"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Houston Astros",
-        "aliases": [
-          "Astros"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "St. Louis Cardinals",
-        "aliases": [
-          "Cardinals",
-          "Cardenales"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Atlanta Braves",
-        "aliases": [
-          "Braves",
-          "Bravos"
+          "Giants"
         ],
         "rarity": "raro"
       },
       {
-        "name": "Philadelphia Phillies",
+        "name": "St. Louis Cardinals",
         "aliases": [
-          "Phillies",
-          "Filis"
+          "Cardinals"
         ],
         "rarity": "raro"
       },
@@ -83,50 +54,88 @@
         "rarity": "raro"
       },
       {
-        "name": "Texas Rangers",
+        "name": "Houston Astros",
         "aliases": [
-          "Rangers",
-          "Vigilantes"
+          "Astros"
         ],
         "rarity": "raro"
       },
       {
-        "name": "Washington Nationals",
+        "name": "Atlanta Braves",
         "aliases": [
-          "Nationals",
-          "Nacionales"
+          "Braves"
         ],
-        "rarity": "raro"
+        "rarity": "super_raro"
       },
       {
-        "name": "Kansas City Royals",
+        "name": "Philadelphia Phillies",
         "aliases": [
-          "Royals",
-          "Reales"
+          "Phillies"
         ],
-        "rarity": "raro"
+        "rarity": "super_raro"
       },
       {
         "name": "Toronto Blue Jays",
         "aliases": [
-          "Blue Jays",
-          "Azulejos"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Detroit Tigers",
-        "aliases": [
-          "Tigers",
-          "Tigres"
+          "Blue Jays"
         ],
         "rarity": "super_raro"
       },
       {
         "name": "Chicago White Sox",
         "aliases": [
-          "White Sox",
-          "Medias Blancas"
+          "White Sox"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Detroit Tigers",
+        "aliases": [
+          "Tigers"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "San Diego Padres",
+        "aliases": [
+          "Padres"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Seattle Mariners",
+        "aliases": [
+          "Mariners"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Texas Rangers",
+        "aliases": [
+          "Rangers"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Los Angeles Angels",
+        "aliases": [
+          "Angels"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Baltimore Orioles",
+        "aliases": [
+          "Orioles"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Cleveland Guardians",
+        "aliases": [
+          "Guardians",
+          "Cleveland Indians",
+          "Indians"
         ],
         "rarity": "super_raro"
       },
@@ -134,7 +143,6 @@
         "name": "Miami Marlins",
         "aliases": [
           "Marlins",
-          "Marlins de Florida",
           "Florida Marlins"
         ],
         "rarity": "super_raro"
@@ -143,49 +151,67 @@
         "name": "Arizona Diamondbacks",
         "aliases": [
           "Diamondbacks",
-          "D-backs",
-          "Dbacks"
+          "D-backs"
         ],
         "rarity": "super_raro"
       },
       {
-        "name": "Los Angeles Angels",
+        "name": "Pittsburgh Pirates",
         "aliases": [
-          "Angels",
-          "Angelinos",
-          "Anaheim Angels"
+          "Pirates"
         ],
-        "rarity": "super_raro"
+        "rarity": "especial"
       },
       {
         "name": "Cincinnati Reds",
         "aliases": [
-          "Reds",
-          "Rojos"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Baltimore Orioles",
-        "aliases": [
-          "Orioles",
-          "Orioles de Baltimore"
+          "Reds"
         ],
         "rarity": "especial"
       },
       {
         "name": "Minnesota Twins",
         "aliases": [
-          "Twins",
-          "Mellizos"
+          "Twins"
         ],
         "rarity": "especial"
       },
       {
-        "name": "Pittsburgh Pirates",
+        "name": "Milwaukee Brewers",
         "aliases": [
-          "Pirates",
-          "Piratas"
+          "Brewers"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Kansas City Royals",
+        "aliases": [
+          "Royals"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Tampa Bay Rays",
+        "aliases": [
+          "Rays",
+          "Devil Rays"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Colorado Rockies",
+        "aliases": [
+          "Rockies"
+        ],
+        "rarity": "legendaria"
+      },
+      {
+        "name": "Washington Nationals",
+        "aliases": [
+          "Nationals",
+          "Nats",
+          "Montreal Expos",
+          "Expos"
         ],
         "rarity": "especial"
       },
@@ -193,34 +219,29 @@
         "name": "Athletics",
         "aliases": [
           "Oakland Athletics",
-          "A's",
-          "Atléticos",
-          "Atleticos"
+          "Oakland A's",
+          "A's"
         ],
         "rarity": "especial"
-      },
-      {
-        "name": "Cleveland Guardians",
-        "aliases": [
-          "Guardians",
-          "Guardianes",
-          "Cleveland Indians",
-          "Indians",
-          "Indios"
-        ],
-        "rarity": "legendaria"
       }
     ]
   },
   {
     "id": "bei-002",
     "sport": "beisbol",
-    "prompt": "Nombra un jugador con 500 o más jonrones en MLB",
+    "prompt": "Nombra un jugador con 500 o más jonrones en MLB (hasta 2025)",
     "answers": [
       {
         "name": "Barry Bonds",
         "aliases": [
           "Bonds"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Babe Ruth",
+        "aliases": [
+          "Ruth"
         ],
         "rarity": "comun"
       },
@@ -232,43 +253,26 @@
         "rarity": "comun"
       },
       {
-        "name": "Babe Ruth",
+        "name": "Alex Rodriguez",
         "aliases": [
-          "Ruth",
-          "El Bambino"
+          "A-Rod",
+          "Alex Rodríguez"
         ],
-        "rarity": "comun"
+        "rarity": "raro"
       },
       {
         "name": "Albert Pujols",
         "aliases": [
           "Pujols"
         ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Alex Rodríguez",
-        "aliases": [
-          "A-Rod",
-          "ARod",
-          "Alex Rodriguez"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "David Ortiz",
-        "aliases": [
-          "Ortiz",
-          "Big Papi"
-        ],
-        "rarity": "comun"
+        "rarity": "raro"
       },
       {
         "name": "Willie Mays",
         "aliases": [
           "Mays"
         ],
-        "rarity": "comun"
+        "rarity": "raro"
       },
       {
         "name": "Ken Griffey Jr.",
@@ -276,72 +280,68 @@
           "Griffey",
           "Ken Griffey"
         ],
-        "rarity": "comun"
+        "rarity": "raro"
       },
       {
         "name": "Sammy Sosa",
         "aliases": [
           "Sosa"
         ],
-        "rarity": "comun"
+        "rarity": "super_raro"
       },
       {
-        "name": "Mark McGwire",
+        "name": "David Ortiz",
         "aliases": [
-          "McGwire"
+          "Ortiz",
+          "Big Papi"
         ],
-        "rarity": "raro"
+        "rarity": "super_raro"
       },
       {
         "name": "Mickey Mantle",
         "aliases": [
           "Mantle"
         ],
-        "rarity": "raro"
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Mark McGwire",
+        "aliases": [
+          "McGwire"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Ted Williams",
+        "rarity": "super_raro"
       },
       {
         "name": "Miguel Cabrera",
         "aliases": [
-          "Cabrera",
-          "Miggy"
+          "Cabrera"
         ],
-        "rarity": "raro"
+        "rarity": "super_raro"
       },
       {
         "name": "Manny Ramírez",
         "aliases": [
-          "Manny",
           "Manny Ramirez"
         ],
-        "rarity": "raro"
+        "rarity": "super_raro"
       },
       {
         "name": "Reggie Jackson",
-        "aliases": [
-          "Mr. October"
-        ],
-        "rarity": "raro"
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Frank Thomas",
+        "rarity": "super_raro"
       },
       {
         "name": "Jim Thome",
         "aliases": [
           "Thome"
         ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Frank Thomas",
-        "aliases": [
-          "Big Hurt"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Ted Williams",
-        "rarity": "raro"
-      },
-      {
-        "name": "Frank Robinson",
         "rarity": "super_raro"
       },
       {
@@ -359,31 +359,24 @@
         "rarity": "super_raro"
       },
       {
-        "name": "Ernie Banks",
-        "aliases": [
-          "Banks",
-          "Mr. Cub"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Gary Sheffield",
-        "aliases": [
-          "Sheffield"
-        ],
-        "rarity": "super_raro"
+        "name": "Frank Robinson",
+        "rarity": "especial"
       },
       {
         "name": "Harmon Killebrew",
         "aliases": [
           "Killebrew"
         ],
-        "rarity": "super_raro"
+        "rarity": "especial"
       },
       {
-        "name": "Jimmie Foxx",
+        "name": "Eddie Murray",
+        "rarity": "especial"
+      },
+      {
+        "name": "Ernie Banks",
         "aliases": [
-          "Foxx"
+          "Banks"
         ],
         "rarity": "especial"
       },
@@ -395,16 +388,16 @@
         "rarity": "especial"
       },
       {
-        "name": "Eddie Mathews",
+        "name": "Jimmie Foxx",
         "aliases": [
-          "Mathews"
+          "Foxx"
         ],
         "rarity": "especial"
       },
       {
-        "name": "Eddie Murray",
+        "name": "Eddie Mathews",
         "aliases": [
-          "Murray"
+          "Mathews"
         ],
         "rarity": "especial"
       },
@@ -413,6 +406,13 @@
         "aliases": [
           "Ott"
         ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Gary Sheffield",
+        "aliases": [
+          "Sheffield"
+        ],
         "rarity": "legendaria"
       }
     ]
@@ -420,181 +420,12 @@
   {
     "id": "bei-003",
     "sport": "beisbol",
-    "prompt": "Nombra un lanzador con 300 o más victorias en Grandes Ligas",
-    "answers": [
-      {
-        "name": "Cy Young",
-        "rarity": "comun"
-      },
-      {
-        "name": "Nolan Ryan",
-        "aliases": [
-          "Ryan"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Randy Johnson",
-        "aliases": [
-          "Big Unit"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Greg Maddux",
-        "aliases": [
-          "Maddux"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Roger Clemens",
-        "aliases": [
-          "Clemens"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Tom Glavine",
-        "aliases": [
-          "Glavine"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Tom Seaver",
-        "aliases": [
-          "Seaver"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Walter Johnson",
-        "rarity": "raro"
-      },
-      {
-        "name": "Steve Carlton",
-        "aliases": [
-          "Carlton"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Warren Spahn",
-        "aliases": [
-          "Spahn"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Gaylord Perry",
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Phil Niekro",
-        "aliases": [
-          "Niekro"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Don Sutton",
-        "aliases": [
-          "Sutton"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Christy Mathewson",
-        "aliases": [
-          "Mathewson"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Lefty Grove",
-        "aliases": [
-          "Grove"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Early Wynn",
-        "aliases": [
-          "Wynn"
-        ],
-        "rarity": "especial"
-      },
-      {
-        "name": "Eddie Plank",
-        "aliases": [
-          "Plank"
-        ],
-        "rarity": "especial"
-      },
-      {
-        "name": "Grover Cleveland Alexander",
-        "aliases": [
-          "Pete Alexander",
-          "Alexander"
-        ],
-        "rarity": "especial"
-      },
-      {
-        "name": "Kid Nichols",
-        "aliases": [
-          "Nichols"
-        ],
-        "rarity": "especial"
-      },
-      {
-        "name": "Pud Galvin",
-        "aliases": [
-          "Galvin"
-        ],
-        "rarity": "legendaria"
-      },
-      {
-        "name": "Tim Keefe",
-        "aliases": [
-          "Keefe"
-        ],
-        "rarity": "legendaria"
-      },
-      {
-        "name": "John Clarkson",
-        "aliases": [
-          "Clarkson"
-        ],
-        "rarity": "legendaria"
-      },
-      {
-        "name": "Old Hoss Radbourn",
-        "aliases": [
-          "Radbourn",
-          "Charles Radbourn"
-        ],
-        "rarity": "legendaria"
-      },
-      {
-        "name": "Mickey Welch",
-        "aliases": [
-          "Welch"
-        ],
-        "rarity": "legendaria"
-      }
-    ]
-  },
-  {
-    "id": "bei-004",
-    "sport": "beisbol",
-    "prompt": "Nombra un jugador con 3,000 o más hits en MLB",
+    "prompt": "Nombra un jugador con 3,000 o más hits en MLB (hasta 2025)",
     "answers": [
       {
         "name": "Pete Rose",
         "aliases": [
-          "Rose",
-          "Charlie Hustle"
+          "Rose"
         ],
         "rarity": "comun"
       },
@@ -613,26 +444,9 @@
         "rarity": "comun"
       },
       {
-        "name": "Miguel Cabrera",
+        "name": "Hank Aaron",
         "aliases": [
-          "Cabrera",
-          "Miggy"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Albert Pujols",
-        "aliases": [
-          "Pujols"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Alex Rodríguez",
-        "aliases": [
-          "A-Rod",
-          "ARod",
-          "Alex Rodriguez"
+          "Aaron"
         ],
         "rarity": "comun"
       },
@@ -641,48 +455,34 @@
         "aliases": [
           "Cobb"
         ],
-        "rarity": "comun"
+        "rarity": "raro"
       },
       {
-        "name": "Hank Aaron",
+        "name": "Albert Pujols",
         "aliases": [
-          "Aaron"
+          "Pujols"
         ],
-        "rarity": "comun"
+        "rarity": "raro"
       },
       {
         "name": "Willie Mays",
         "aliases": [
           "Mays"
         ],
-        "rarity": "comun"
+        "rarity": "raro"
       },
       {
-        "name": "Cal Ripken Jr.",
+        "name": "Miguel Cabrera",
         "aliases": [
-          "Ripken",
-          "Cal Ripken"
+          "Cabrera"
         ],
         "rarity": "raro"
       },
       {
-        "name": "Tony Gwynn",
+        "name": "Alex Rodriguez",
         "aliases": [
-          "Gwynn"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Roberto Clemente",
-        "aliases": [
-          "Clemente"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Rickey Henderson",
-        "aliases": [
-          "Henderson"
+          "A-Rod",
+          "Alex Rodríguez"
         ],
         "rarity": "raro"
       },
@@ -691,29 +491,61 @@
         "aliases": [
           "Musial"
         ],
-        "rarity": "raro"
+        "rarity": "super_raro"
       },
       {
-        "name": "Adrián Beltré",
+        "name": "Cal Ripken Jr.",
         "aliases": [
-          "Beltre",
-          "Adrian Beltre"
+          "Cal Ripken",
+          "Ripken"
         ],
-        "rarity": "raro"
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Tony Gwynn",
+        "aliases": [
+          "Gwynn"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Roberto Clemente",
+        "aliases": [
+          "Clemente"
+        ],
+        "rarity": "super_raro"
       },
       {
         "name": "George Brett",
         "aliases": [
           "Brett"
         ],
-        "rarity": "raro"
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Rickey Henderson",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Adrián Beltré",
+        "aliases": [
+          "Beltre"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Wade Boggs",
+        "aliases": [
+          "Boggs"
+        ],
+        "rarity": "super_raro"
       },
       {
         "name": "Craig Biggio",
         "aliases": [
           "Biggio"
         ],
-        "rarity": "raro"
+        "rarity": "super_raro"
       },
       {
         "name": "Carl Yastrzemski",
@@ -724,9 +556,23 @@
         "rarity": "super_raro"
       },
       {
-        "name": "Wade Boggs",
+        "name": "Rod Carew",
         "aliases": [
-          "Boggs"
+          "Carew"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Honus Wagner",
+        "aliases": [
+          "Wagner"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Rafael Palmeiro",
+        "aliases": [
+          "Palmeiro"
         ],
         "rarity": "super_raro"
       },
@@ -749,33 +595,16 @@
         "aliases": [
           "Winfield"
         ],
-        "rarity": "super_raro"
+        "rarity": "especial"
       },
       {
         "name": "Eddie Murray",
-        "aliases": [
-          "Murray"
-        ],
-        "rarity": "super_raro"
+        "rarity": "especial"
       },
       {
-        "name": "Rafael Palmeiro",
+        "name": "Lou Brock",
         "aliases": [
-          "Palmeiro"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Rod Carew",
-        "aliases": [
-          "Carew"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Honus Wagner",
-        "aliases": [
-          "Wagner"
+          "Brock"
         ],
         "rarity": "especial"
       },
@@ -787,23 +616,9 @@
         "rarity": "especial"
       },
       {
-        "name": "Lou Brock",
-        "aliases": [
-          "Brock"
-        ],
-        "rarity": "especial"
-      },
-      {
         "name": "Tris Speaker",
         "aliases": [
           "Speaker"
-        ],
-        "rarity": "especial"
-      },
-      {
-        "name": "Paul Waner",
-        "aliases": [
-          "Waner"
         ],
         "rarity": "especial"
       },
@@ -812,16 +627,257 @@
         "aliases": [
           "Anson"
         ],
-        "rarity": "legendaria"
+        "rarity": "especial"
       },
       {
         "name": "Eddie Collins",
-        "rarity": "legendaria"
+        "rarity": "especial"
       },
       {
         "name": "Nap Lajoie",
         "aliases": [
           "Lajoie"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Paul Waner",
+        "aliases": [
+          "Waner"
+        ],
+        "rarity": "legendaria"
+      }
+    ]
+  },
+  {
+    "id": "bei-004",
+    "sport": "beisbol",
+    "prompt": "Nombra un pitcher con 300 victorias o 3,000 ponches en MLB (hasta 2025)",
+    "answers": [
+      {
+        "name": "Nolan Ryan",
+        "rarity": "comun"
+      },
+      {
+        "name": "Randy Johnson",
+        "rarity": "comun"
+      },
+      {
+        "name": "Roger Clemens",
+        "aliases": [
+          "Clemens"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Clayton Kershaw",
+        "aliases": [
+          "Kershaw"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Greg Maddux",
+        "aliases": [
+          "Maddux"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Cy Young",
+        "rarity": "raro"
+      },
+      {
+        "name": "Pedro Martínez",
+        "aliases": [
+          "Pedro Martinez"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Justin Verlander",
+        "aliases": [
+          "Verlander"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Max Scherzer",
+        "aliases": [
+          "Scherzer"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Tom Seaver",
+        "aliases": [
+          "Seaver"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Steve Carlton",
+        "aliases": [
+          "Carlton"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Tom Glavine",
+        "aliases": [
+          "Glavine"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "John Smoltz",
+        "aliases": [
+          "Smoltz"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Bob Gibson",
+        "aliases": [
+          "Gibson"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Walter Johnson",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "CC Sabathia",
+        "aliases": [
+          "Sabathia"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Curt Schilling",
+        "aliases": [
+          "Schilling"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Warren Spahn",
+        "aliases": [
+          "Spahn"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Christy Mathewson",
+        "aliases": [
+          "Mathewson"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Phil Niekro",
+        "aliases": [
+          "Niekro"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Don Sutton",
+        "aliases": [
+          "Sutton"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Gaylord Perry",
+        "aliases": [
+          "Perry"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Bert Blyleven",
+        "aliases": [
+          "Blyleven"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Fergie Jenkins",
+        "aliases": [
+          "Ferguson Jenkins"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Lefty Grove",
+        "aliases": [
+          "Grove"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Early Wynn",
+        "aliases": [
+          "Wynn"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Grover Cleveland Alexander",
+        "aliases": [
+          "Pete Alexander"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Eddie Plank",
+        "aliases": [
+          "Plank"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Kid Nichols",
+        "aliases": [
+          "Nichols"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Pud Galvin",
+        "aliases": [
+          "Galvin"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Tim Keefe",
+        "aliases": [
+          "Keefe"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "John Clarkson",
+        "aliases": [
+          "Clarkson"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Old Hoss Radbourn",
+        "aliases": [
+          "Charles Radbourn",
+          "Radbourn"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Mickey Welch",
+        "aliases": [
+          "Welch"
         ],
         "rarity": "legendaria"
       }
@@ -830,7 +886,1508 @@
   {
     "id": "bei-005",
     "sport": "beisbol",
-    "prompt": "Nombra un MVP de la Serie Mundial (2000–2024)",
+    "prompt": "Nombra un MVP de la Liga Americana o Nacional (1990–2024)",
+    "answers": [
+      {
+        "name": "Shohei Ohtani",
+        "aliases": [
+          "Ohtani"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Aaron Judge",
+        "aliases": [
+          "Judge"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Mike Trout",
+        "aliases": [
+          "Trout"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Barry Bonds",
+        "aliases": [
+          "Bonds"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Alex Rodriguez",
+        "aliases": [
+          "A-Rod",
+          "Alex Rodríguez"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Albert Pujols",
+        "aliases": [
+          "Pujols"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Bryce Harper",
+        "aliases": [
+          "Harper"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Mookie Betts",
+        "aliases": [
+          "Betts"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Miguel Cabrera",
+        "aliases": [
+          "Cabrera"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Ken Griffey Jr.",
+        "aliases": [
+          "Griffey"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Ichiro Suzuki",
+        "aliases": [
+          "Ichiro"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "José Altuve",
+        "aliases": [
+          "Altuve"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Sammy Sosa",
+        "aliases": [
+          "Sosa"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Clayton Kershaw",
+        "aliases": [
+          "Kershaw"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Justin Verlander",
+        "aliases": [
+          "Verlander"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Cal Ripken Jr.",
+        "aliases": [
+          "Cal Ripken",
+          "Ripken"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Rickey Henderson",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Chipper Jones",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Frank Thomas",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Ronald Acuña Jr.",
+        "aliases": [
+          "Acuña",
+          "Ronald Acuna"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Freddie Freeman",
+        "aliases": [
+          "Freeman"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Buster Posey",
+        "aliases": [
+          "Posey"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Kris Bryant",
+        "aliases": [
+          "Bryant"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Giancarlo Stanton",
+        "aliases": [
+          "Stanton"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Vladimir Guerrero",
+        "aliases": [
+          "Vlad Guerrero"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Iván Rodríguez",
+        "aliases": [
+          "Pudge Rodríguez",
+          "Pudge"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Joey Votto",
+        "aliases": [
+          "Votto"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Dustin Pedroia",
+        "aliases": [
+          "Pedroia"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Joe Mauer",
+        "aliases": [
+          "Mauer"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Christian Yelich",
+        "aliases": [
+          "Yelich"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Cody Bellinger",
+        "aliases": [
+          "Bellinger"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Andrew McCutchen",
+        "aliases": [
+          "McCutchen"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Paul Goldschmidt",
+        "aliases": [
+          "Goldschmidt"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Jeff Bagwell",
+        "aliases": [
+          "Bagwell"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Larry Walker",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Ryan Howard",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Juan González",
+        "aliases": [
+          "Juan Gonzalez",
+          "Igor"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Dennis Eckersley",
+        "aliases": [
+          "Eckersley"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Barry Larkin",
+        "aliases": [
+          "Larkin"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Jason Giambi",
+        "aliases": [
+          "Giambi"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Miguel Tejada",
+        "aliases": [
+          "Tejada"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Josh Hamilton",
+        "aliases": [
+          "Hamilton"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Ryan Braun",
+        "aliases": [
+          "Braun"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Jimmy Rollins",
+        "aliases": [
+          "Rollins"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "José Abreu",
+        "aliases": [
+          "Abreu"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Josh Donaldson",
+        "aliases": [
+          "Donaldson"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Jeff Kent",
+        "rarity": "especial"
+      },
+      {
+        "name": "Mo Vaughn",
+        "aliases": [
+          "Vaughn"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Ken Caminiti",
+        "aliases": [
+          "Caminiti"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Terry Pendleton",
+        "aliases": [
+          "Pendleton"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Justin Morneau",
+        "aliases": [
+          "Morneau"
+        ],
+        "rarity": "legendaria"
+      }
+    ]
+  },
+  {
+    "id": "bei-006",
+    "sport": "beisbol",
+    "prompt": "Nombra un ganador del premio Cy Young (1990–2024)",
+    "answers": [
+      {
+        "name": "Clayton Kershaw",
+        "aliases": [
+          "Kershaw"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Roger Clemens",
+        "aliases": [
+          "Clemens"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Randy Johnson",
+        "rarity": "comun"
+      },
+      {
+        "name": "Greg Maddux",
+        "aliases": [
+          "Maddux"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Pedro Martínez",
+        "aliases": [
+          "Pedro Martinez"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Justin Verlander",
+        "aliases": [
+          "Verlander"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Max Scherzer",
+        "aliases": [
+          "Scherzer"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Jacob deGrom",
+        "aliases": [
+          "deGrom",
+          "DeGrom"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Gerrit Cole",
+        "aliases": [
+          "Cole"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Roy Halladay",
+        "aliases": [
+          "Halladay"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Tim Lincecum",
+        "aliases": [
+          "Lincecum"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Félix Hernández",
+        "aliases": [
+          "Felix Hernandez",
+          "King Félix"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Tom Glavine",
+        "aliases": [
+          "Glavine"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "John Smoltz",
+        "aliases": [
+          "Smoltz"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "CC Sabathia",
+        "aliases": [
+          "Sabathia"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Zack Greinke",
+        "aliases": [
+          "Greinke"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Johan Santana",
+        "aliases": [
+          "Santana"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Blake Snell",
+        "aliases": [
+          "Snell"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Chris Sale",
+        "aliases": [
+          "Sale"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Corey Kluber",
+        "aliases": [
+          "Kluber"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Tarik Skubal",
+        "aliases": [
+          "Skubal"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "David Price",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Cliff Lee",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Shane Bieber",
+        "aliases": [
+          "Bieber"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Trevor Bauer",
+        "aliases": [
+          "Bauer"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Corbin Burnes",
+        "aliases": [
+          "Burnes"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Sandy Alcántara",
+        "aliases": [
+          "Alcantara"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Dennis Eckersley",
+        "aliases": [
+          "Eckersley"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Bartolo Colón",
+        "aliases": [
+          "Bartolo Colon"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Éric Gagné",
+        "aliases": [
+          "Eric Gagne",
+          "Gagné"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "R.A. Dickey",
+        "aliases": [
+          "RA Dickey",
+          "Dickey"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Jake Arrieta",
+        "aliases": [
+          "Arrieta"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Dallas Keuchel",
+        "aliases": [
+          "Keuchel"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Rick Porcello",
+        "aliases": [
+          "Porcello"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Robbie Ray",
+        "rarity": "especial"
+      },
+      {
+        "name": "Barry Zito",
+        "aliases": [
+          "Zito"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Chris Carpenter",
+        "rarity": "especial"
+      },
+      {
+        "name": "Brandon Webb",
+        "rarity": "especial"
+      },
+      {
+        "name": "Jake Peavy",
+        "aliases": [
+          "Peavy"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "David Cone",
+        "aliases": [
+          "Cone"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Jack McDowell",
+        "aliases": [
+          "McDowell"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Pat Hentgen",
+        "aliases": [
+          "Hentgen"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Bob Welch",
+        "rarity": "especial"
+      },
+      {
+        "name": "Doug Drabek",
+        "aliases": [
+          "Drabek"
+        ],
+        "rarity": "legendaria"
+      }
+    ]
+  },
+  {
+    "id": "bei-007",
+    "sport": "beisbol",
+    "prompt": "Nombra un equipo campeón de la Serie Mundial (hasta 2025)",
+    "answers": [
+      {
+        "name": "New York Yankees",
+        "aliases": [
+          "Yankees"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Los Angeles Dodgers",
+        "aliases": [
+          "Dodgers"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Boston Red Sox",
+        "aliases": [
+          "Red Sox"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "St. Louis Cardinals",
+        "aliases": [
+          "Cardinals"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "San Francisco Giants",
+        "aliases": [
+          "Giants",
+          "New York Giants"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Chicago Cubs",
+        "aliases": [
+          "Cubs"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Houston Astros",
+        "aliases": [
+          "Astros"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Atlanta Braves",
+        "aliases": [
+          "Braves"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Philadelphia Phillies",
+        "aliases": [
+          "Phillies"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "New York Mets",
+        "aliases": [
+          "Mets"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Athletics",
+        "aliases": [
+          "Oakland Athletics",
+          "A's",
+          "Philadelphia Athletics"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Detroit Tigers",
+        "aliases": [
+          "Tigers"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Chicago White Sox",
+        "aliases": [
+          "White Sox"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Toronto Blue Jays",
+        "aliases": [
+          "Blue Jays"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Cincinnati Reds",
+        "aliases": [
+          "Reds"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Pittsburgh Pirates",
+        "aliases": [
+          "Pirates"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Baltimore Orioles",
+        "aliases": [
+          "Orioles"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Texas Rangers",
+        "aliases": [
+          "Rangers"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Miami Marlins",
+        "aliases": [
+          "Marlins",
+          "Florida Marlins"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Kansas City Royals",
+        "aliases": [
+          "Royals"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Minnesota Twins",
+        "aliases": [
+          "Twins",
+          "Washington Senators"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Cleveland Guardians",
+        "aliases": [
+          "Guardians",
+          "Indians"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Los Angeles Angels",
+        "aliases": [
+          "Angels",
+          "Anaheim Angels"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Arizona Diamondbacks",
+        "aliases": [
+          "Diamondbacks",
+          "D-backs"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Washington Nationals",
+        "aliases": [
+          "Nationals",
+          "Nats"
+        ],
+        "rarity": "legendaria"
+      }
+    ]
+  },
+  {
+    "id": "bei-008",
+    "sport": "beisbol",
+    "prompt": "Nombra un Novato del Año de la Liga Americana o Nacional (2000–2024)",
+    "answers": [
+      {
+        "name": "Mike Trout",
+        "aliases": [
+          "Trout"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Aaron Judge",
+        "aliases": [
+          "Judge"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Shohei Ohtani",
+        "aliases": [
+          "Ohtani"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Albert Pujols",
+        "aliases": [
+          "Pujols"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Ichiro Suzuki",
+        "aliases": [
+          "Ichiro"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Bryce Harper",
+        "aliases": [
+          "Harper"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Ronald Acuña Jr.",
+        "aliases": [
+          "Acuña",
+          "Ronald Acuna"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Justin Verlander",
+        "aliases": [
+          "Verlander"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Buster Posey",
+        "aliases": [
+          "Posey"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Kris Bryant",
+        "aliases": [
+          "Bryant"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Jacob deGrom",
+        "aliases": [
+          "deGrom",
+          "DeGrom"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Paul Skenes",
+        "aliases": [
+          "Skenes"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Julio Rodríguez",
+        "aliases": [
+          "Julio Rodriguez",
+          "J-Rod"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Pete Alonso",
+        "aliases": [
+          "Alonso"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Cody Bellinger",
+        "aliases": [
+          "Bellinger"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Corey Seager",
+        "aliases": [
+          "Seager"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Carlos Correa",
+        "aliases": [
+          "Correa"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Yordan Álvarez",
+        "aliases": [
+          "Yordan Alvarez"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Dustin Pedroia",
+        "aliases": [
+          "Pedroia"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Evan Longoria",
+        "aliases": [
+          "Longoria"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Ryan Howard",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Ryan Braun",
+        "aliases": [
+          "Braun"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Craig Kimbrel",
+        "aliases": [
+          "Kimbrel"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "José Abreu",
+        "aliases": [
+          "Abreu"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Gunnar Henderson",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Hanley Ramírez",
+        "aliases": [
+          "Hanley Ramirez"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Dontrelle Willis",
+        "aliases": [
+          "Willis"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Corbin Carroll",
+        "aliases": [
+          "Carroll"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Randy Arozarena",
+        "aliases": [
+          "Arozarena"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "José Fernández",
+        "aliases": [
+          "Jose Fernandez"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Jonathan India",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Michael Harris II",
+        "aliases": [
+          "Michael Harris"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Devin Williams",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Rafael Furcal",
+        "aliases": [
+          "Furcal"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Jason Bay",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Huston Street",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Neftalí Feliz",
+        "aliases": [
+          "Neftali Feliz"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Jeremy Hellickson",
+        "aliases": [
+          "Hellickson"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Kazuhiro Sasaki",
+        "aliases": [
+          "Sasaki"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Eric Hinske",
+        "aliases": [
+          "Hinske"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Ángel Berroa",
+        "aliases": [
+          "Angel Berroa",
+          "Berroa"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Bobby Crosby",
+        "rarity": "especial"
+      },
+      {
+        "name": "Andrew Bailey",
+        "rarity": "especial"
+      },
+      {
+        "name": "Wil Myers",
+        "rarity": "especial"
+      },
+      {
+        "name": "Michael Fulmer",
+        "aliases": [
+          "Fulmer"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Kyle Lewis",
+        "rarity": "especial"
+      },
+      {
+        "name": "Luis Gil",
+        "rarity": "especial"
+      },
+      {
+        "name": "Jason Jennings",
+        "rarity": "especial"
+      },
+      {
+        "name": "Geovany Soto",
+        "rarity": "especial"
+      },
+      {
+        "name": "Chris Coghlan",
+        "aliases": [
+          "Coghlan"
+        ],
+        "rarity": "legendaria"
+      }
+    ]
+  },
+  {
+    "id": "bei-009",
+    "sport": "beisbol",
+    "prompt": "Nombra un jugador elegido al Salón de la Fama por la BBWAA (2000–2025)",
+    "answers": [
+      {
+        "name": "Derek Jeter",
+        "aliases": [
+          "Jeter"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Ken Griffey Jr.",
+        "aliases": [
+          "Griffey"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Mariano Rivera",
+        "aliases": [
+          "Rivera",
+          "Mo Rivera"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Cal Ripken Jr.",
+        "aliases": [
+          "Cal Ripken",
+          "Ripken"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Ichiro Suzuki",
+        "aliases": [
+          "Ichiro"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "David Ortiz",
+        "aliases": [
+          "Ortiz",
+          "Big Papi"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Randy Johnson",
+        "rarity": "raro"
+      },
+      {
+        "name": "Pedro Martínez",
+        "aliases": [
+          "Pedro Martinez"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Greg Maddux",
+        "aliases": [
+          "Maddux"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Chipper Jones",
+        "rarity": "raro"
+      },
+      {
+        "name": "Tony Gwynn",
+        "aliases": [
+          "Gwynn"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Rickey Henderson",
+        "rarity": "raro"
+      },
+      {
+        "name": "Mike Piazza",
+        "aliases": [
+          "Piazza"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Frank Thomas",
+        "rarity": "raro"
+      },
+      {
+        "name": "Tom Glavine",
+        "aliases": [
+          "Glavine"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "John Smoltz",
+        "aliases": [
+          "Smoltz"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Roy Halladay",
+        "aliases": [
+          "Halladay"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Vladimir Guerrero",
+        "aliases": [
+          "Vlad Guerrero"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Iván Rodríguez",
+        "aliases": [
+          "Pudge Rodríguez",
+          "Pudge"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Jim Thome",
+        "aliases": [
+          "Thome"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Ozzie Smith",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Wade Boggs",
+        "aliases": [
+          "Boggs"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Kirby Puckett",
+        "aliases": [
+          "Puckett"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "CC Sabathia",
+        "aliases": [
+          "Sabathia"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Craig Biggio",
+        "aliases": [
+          "Biggio"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Jeff Bagwell",
+        "aliases": [
+          "Bagwell"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Trevor Hoffman",
+        "aliases": [
+          "Hoffman"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Edgar Martínez",
+        "aliases": [
+          "Edgar Martinez"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Larry Walker",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Adrián Beltré",
+        "aliases": [
+          "Beltre"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Joe Mauer",
+        "aliases": [
+          "Mauer"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Dennis Eckersley",
+        "aliases": [
+          "Eckersley"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Paul Molitor",
+        "aliases": [
+          "Molitor"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Eddie Murray",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Ryne Sandberg",
+        "aliases": [
+          "Sandberg"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Mike Mussina",
+        "aliases": [
+          "Mussina"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Carlton Fisk",
+        "aliases": [
+          "Fisk"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Tony Pérez",
+        "aliases": [
+          "Tony Perez"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Dave Winfield",
+        "aliases": [
+          "Winfield"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Gary Carter",
+        "rarity": "especial"
+      },
+      {
+        "name": "Bruce Sutter",
+        "aliases": [
+          "Sutter"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Goose Gossage",
+        "aliases": [
+          "Rich Gossage",
+          "Gossage"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Jim Rice",
+        "rarity": "especial"
+      },
+      {
+        "name": "Andre Dawson",
+        "aliases": [
+          "Dawson"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Roberto Alomar",
+        "aliases": [
+          "Alomar"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Bert Blyleven",
+        "aliases": [
+          "Blyleven"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Barry Larkin",
+        "aliases": [
+          "Larkin"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Tim Raines",
+        "aliases": [
+          "Raines"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Scott Rolen",
+        "aliases": [
+          "Rolen"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Todd Helton",
+        "aliases": [
+          "Helton"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Billy Wagner",
+        "rarity": "legendaria"
+      }
+    ]
+  },
+  {
+    "id": "bei-010",
+    "sport": "beisbol",
+    "prompt": "Nombra un MVP de la Serie Mundial (1980–2024)",
     "answers": [
       {
         "name": "Derek Jeter",
@@ -848,6 +2405,13 @@
         "rarity": "comun"
       },
       {
+        "name": "Mariano Rivera",
+        "aliases": [
+          "Rivera"
+        ],
+        "rarity": "comun"
+      },
+      {
         "name": "Freddie Freeman",
         "aliases": [
           "Freeman"
@@ -855,25 +2419,13 @@
         "rarity": "comun"
       },
       {
+        "name": "Randy Johnson",
+        "rarity": "comun"
+      },
+      {
         "name": "Madison Bumgarner",
         "aliases": [
-          "Bumgarner",
-          "MadBum"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Randy Johnson",
-        "aliases": [
-          "Big Unit"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Salvador Pérez",
-        "aliases": [
-          "Salvador Perez",
-          "Salvy"
+          "Bumgarner"
         ],
         "rarity": "comun"
       },
@@ -885,16 +2437,23 @@
         "rarity": "raro"
       },
       {
-        "name": "George Springer",
+        "name": "Mike Schmidt",
         "aliases": [
-          "Springer"
+          "Schmidt"
         ],
         "rarity": "raro"
       },
       {
-        "name": "Stephen Strasburg",
+        "name": "Manny Ramírez",
         "aliases": [
-          "Strasburg"
+          "Manny Ramirez"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Hideki Matsui",
+        "aliases": [
+          "Matsui"
         ],
         "rarity": "raro"
       },
@@ -906,20 +2465,29 @@
         "rarity": "raro"
       },
       {
-        "name": "Manny Ramírez",
+        "name": "Tom Glavine",
         "aliases": [
-          "Manny",
-          "Manny Ramirez"
+          "Glavine"
         ],
         "rarity": "raro"
       },
       {
-        "name": "Hideki Matsui",
+        "name": "Paul Molitor",
         "aliases": [
-          "Matsui",
-          "Godzilla"
+          "Molitor"
         ],
         "rarity": "raro"
+      },
+      {
+        "name": "Jack Morris",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Orel Hershiser",
+        "aliases": [
+          "Hershiser"
+        ],
+        "rarity": "super_raro"
       },
       {
         "name": "Pablo Sandoval",
@@ -927,21 +2495,29 @@
           "Sandoval",
           "Kung Fu Panda"
         ],
-        "rarity": "raro"
+        "rarity": "super_raro"
       },
       {
-        "name": "Jeremy Peña",
+        "name": "Salvador Pérez",
         "aliases": [
-          "Jeremy Pena"
+          "Salvador Perez",
+          "Salvy"
         ],
-        "rarity": "raro"
+        "rarity": "super_raro"
       },
       {
-        "name": "Jorge Soler",
+        "name": "George Springer",
         "aliases": [
-          "Soler"
+          "Springer"
         ],
-        "rarity": "raro"
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Stephen Strasburg",
+        "aliases": [
+          "Strasburg"
+        ],
+        "rarity": "super_raro"
       },
       {
         "name": "Josh Beckett",
@@ -958,17 +2534,16 @@
         "rarity": "super_raro"
       },
       {
-        "name": "Édgar Rentería",
+        "name": "Jeremy Peña",
         "aliases": [
-          "Renteria",
-          "Edgar Renteria"
+          "Jeremy Pena"
         ],
         "rarity": "super_raro"
       },
       {
-        "name": "David Freese",
+        "name": "Jorge Soler",
         "aliases": [
-          "Freese"
+          "Soler"
         ],
         "rarity": "super_raro"
       },
@@ -980,25 +2555,65 @@
         "rarity": "super_raro"
       },
       {
+        "name": "David Freese",
+        "aliases": [
+          "Freese"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Édgar Rentería",
+        "aliases": [
+          "Edgar Renteria",
+          "Rentería"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Alan Trammell",
+        "aliases": [
+          "Trammell"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Bret Saberhagen",
+        "aliases": [
+          "Saberhagen"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Dave Stewart",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Liván Hernández",
+        "aliases": [
+          "Livan Hernandez"
+        ],
+        "rarity": "super_raro"
+      },
+      {
         "name": "Troy Glaus",
         "aliases": [
           "Glaus"
         ],
-        "rarity": "especial"
+        "rarity": "super_raro"
       },
       {
         "name": "Mike Lowell",
         "aliases": [
           "Lowell"
         ],
-        "rarity": "especial"
+        "rarity": "super_raro"
       },
       {
         "name": "Steve Pearce",
         "aliases": [
           "Pearce"
         ],
-        "rarity": "especial"
+        "rarity": "super_raro"
       },
       {
         "name": "Jermaine Dye",
@@ -1012,690 +2627,74 @@
         "aliases": [
           "Eckstein"
         ],
-        "rarity": "legendaria"
-      }
-    ]
-  },
-  {
-    "id": "bei-006",
-    "sport": "beisbol",
-    "prompt": "Nombra un lanzador con 3,000 o más ponches en MLB (hasta 2025)",
-    "answers": [
+        "rarity": "especial"
+      },
       {
-        "name": "Nolan Ryan",
+        "name": "Scott Brosius",
         "aliases": [
-          "Ryan"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Randy Johnson",
-        "aliases": [
-          "Big Unit"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Roger Clemens",
-        "aliases": [
-          "Clemens"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Clayton Kershaw",
-        "aliases": [
-          "Kershaw"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Justin Verlander",
-        "aliases": [
-          "Verlander"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Pedro Martínez",
-        "aliases": [
-          "Pedro",
-          "Pedro Martinez"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Max Scherzer",
-        "aliases": [
-          "Scherzer",
-          "Mad Max"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Greg Maddux",
-        "aliases": [
-          "Maddux"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Tom Seaver",
-        "aliases": [
-          "Seaver"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Curt Schilling",
-        "aliases": [
-          "Schilling"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "John Smoltz",
-        "aliases": [
-          "Smoltz"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "CC Sabathia",
-        "aliases": [
-          "Sabathia",
-          "C.C. Sabathia"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Bob Gibson",
-        "aliases": [
-          "Gibson"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Steve Carlton",
-        "aliases": [
-          "Carlton"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Gaylord Perry",
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Phil Niekro",
-        "aliases": [
-          "Niekro"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Walter Johnson",
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Bert Blyleven",
-        "aliases": [
-          "Blyleven"
+          "Brosius"
         ],
         "rarity": "especial"
       },
       {
-        "name": "Don Sutton",
+        "name": "John Wetteland",
         "aliases": [
-          "Sutton"
+          "Wetteland"
         ],
         "rarity": "especial"
       },
       {
-        "name": "Fergie Jenkins",
+        "name": "Pat Borders",
         "aliases": [
-          "Ferguson Jenkins",
-          "Jenkins"
-        ],
-        "rarity": "legendaria"
-      }
-    ]
-  },
-  {
-    "id": "bei-007",
-    "sport": "beisbol",
-    "prompt": "Nombra un ganador de la Triple Corona de bateo en MLB",
-    "answers": [
-      {
-        "name": "Miguel Cabrera",
-        "aliases": [
-          "Cabrera",
-          "Miggy"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Mickey Mantle",
-        "aliases": [
-          "Mantle"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Ted Williams",
-        "rarity": "comun"
-      },
-      {
-        "name": "Ty Cobb",
-        "aliases": [
-          "Cobb"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Lou Gehrig",
-        "aliases": [
-          "Gehrig"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Carl Yastrzemski",
-        "aliases": [
-          "Yastrzemski",
-          "Yaz"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Frank Robinson",
-        "rarity": "raro"
-      },
-      {
-        "name": "Rogers Hornsby",
-        "aliases": [
-          "Hornsby"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Jimmie Foxx",
-        "aliases": [
-          "Foxx"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Nap Lajoie",
-        "aliases": [
-          "Lajoie"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Joe Medwick",
-        "aliases": [
-          "Medwick",
-          "Ducky Medwick"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Chuck Klein",
-        "aliases": [
-          "Klein"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Hugh Duffy",
-        "aliases": [
-          "Duffy"
+          "Borders"
         ],
         "rarity": "especial"
       },
       {
-        "name": "Tip O'Neill",
+        "name": "José Rijo",
         "aliases": [
-          "O'Neill",
-          "James O'Neill"
+          "Jose Rijo",
+          "Rijo"
         ],
         "rarity": "especial"
       },
       {
-        "name": "Paul Hines",
+        "name": "Frank Viola",
         "aliases": [
-          "Hines"
-        ],
-        "rarity": "legendaria"
-      }
-    ]
-  },
-  {
-    "id": "bei-008",
-    "sport": "beisbol",
-    "prompt": "Nombra un lanzador que haya tirado un juego perfecto en MLB (hasta 2025)",
-    "answers": [
-      {
-        "name": "Randy Johnson",
-        "aliases": [
-          "Big Unit"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Roy Halladay",
-        "aliases": [
-          "Halladay",
-          "Doc Halladay"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Sandy Koufax",
-        "aliases": [
-          "Koufax"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Félix Hernández",
-        "aliases": [
-          "King Félix",
-          "Felix Hernandez",
-          "King Felix"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Don Larsen",
-        "aliases": [
-          "Larsen"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Cy Young",
-        "rarity": "comun"
-      },
-      {
-        "name": "David Wells",
-        "aliases": [
-          "Wells"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "David Cone",
-        "aliases": [
-          "Cone"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Mark Buehrle",
-        "aliases": [
-          "Buehrle"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Matt Cain",
-        "aliases": [
-          "Cain"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Catfish Hunter",
-        "aliases": [
-          "Hunter",
-          "Jim Hunter"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Dennis Martínez",
-        "aliases": [
-          "El Presidente",
-          "Dennis Martinez"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Domingo Germán",
-        "aliases": [
-          "German",
-          "Domingo German"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Jim Bunning",
-        "aliases": [
-          "Bunning"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Kenny Rogers",
-        "aliases": [
-          "Rogers"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Dallas Braden",
-        "aliases": [
-          "Braden"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Philip Humber",
-        "aliases": [
-          "Humber"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Tom Browning",
-        "aliases": [
-          "Browning"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Addie Joss",
-        "aliases": [
-          "Joss"
+          "Viola"
         ],
         "rarity": "especial"
       },
       {
-        "name": "Len Barker",
+        "name": "Ray Knight",
+        "rarity": "especial"
+      },
+      {
+        "name": "Rick Dempsey",
         "aliases": [
-          "Barker"
+          "Dempsey"
         ],
         "rarity": "especial"
       },
       {
-        "name": "Mike Witt",
+        "name": "Darrell Porter",
+        "rarity": "especial"
+      },
+      {
+        "name": "Ron Cey",
         "aliases": [
-          "Witt"
+          "Cey"
         ],
         "rarity": "especial"
       },
       {
-        "name": "Charlie Robertson",
-        "aliases": [
-          "Robertson"
-        ],
+        "name": "Pedro Guerrero",
         "rarity": "especial"
       },
       {
-        "name": "Lee Richmond",
+        "name": "Steve Yeager",
         "aliases": [
-          "Richmond"
-        ],
-        "rarity": "legendaria"
-      },
-      {
-        "name": "John Montgomery Ward",
-        "aliases": [
-          "Monte Ward",
-          "John Ward"
-        ],
-        "rarity": "legendaria"
-      }
-    ]
-  },
-  {
-    "id": "bei-009",
-    "sport": "beisbol",
-    "prompt": "Nombra un equipo de la Liga Americana de MLB",
-    "answers": [
-      {
-        "name": "New York Yankees",
-        "aliases": [
-          "Yankees",
-          "Yanquis"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Boston Red Sox",
-        "aliases": [
-          "Red Sox",
-          "Medias Rojas"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Houston Astros",
-        "aliases": [
-          "Astros"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Toronto Blue Jays",
-        "aliases": [
-          "Blue Jays",
-          "Azulejos"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Texas Rangers",
-        "aliases": [
-          "Rangers",
-          "Vigilantes"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Seattle Mariners",
-        "aliases": [
-          "Mariners",
-          "Marineros"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Los Angeles Angels",
-        "aliases": [
-          "Angels",
-          "Angelinos"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Chicago White Sox",
-        "aliases": [
-          "White Sox",
-          "Medias Blancas"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Detroit Tigers",
-        "aliases": [
-          "Tigers",
-          "Tigres"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Baltimore Orioles",
-        "aliases": [
-          "Orioles"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Tampa Bay Rays",
-        "aliases": [
-          "Rays",
-          "Rayos"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Cleveland Guardians",
-        "aliases": [
-          "Guardians",
-          "Guardianes"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Minnesota Twins",
-        "aliases": [
-          "Twins",
-          "Mellizos"
-        ],
-        "rarity": "especial"
-      },
-      {
-        "name": "Kansas City Royals",
-        "aliases": [
-          "Royals",
-          "Reales"
-        ],
-        "rarity": "especial"
-      },
-      {
-        "name": "Athletics",
-        "aliases": [
-          "Oakland Athletics",
-          "A's",
-          "Atléticos",
-          "Atleticos"
-        ],
-        "rarity": "legendaria"
-      }
-    ]
-  },
-  {
-    "id": "bei-010",
-    "sport": "beisbol",
-    "prompt": "Nombra un equipo de la Liga Nacional de MLB",
-    "answers": [
-      {
-        "name": "Los Angeles Dodgers",
-        "aliases": [
-          "Dodgers"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Chicago Cubs",
-        "aliases": [
-          "Cubs",
-          "Cachorros"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "New York Mets",
-        "aliases": [
-          "Mets"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "San Francisco Giants",
-        "aliases": [
-          "Giants",
-          "Gigantes"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Atlanta Braves",
-        "aliases": [
-          "Braves",
-          "Bravos"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Philadelphia Phillies",
-        "aliases": [
-          "Phillies",
-          "Filis"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "St. Louis Cardinals",
-        "aliases": [
-          "Cardinals",
-          "Cardenales"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "San Diego Padres",
-        "aliases": [
-          "Padres"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Miami Marlins",
-        "aliases": [
-          "Marlins"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Arizona Diamondbacks",
-        "aliases": [
-          "Diamondbacks",
-          "D-backs",
-          "Dbacks"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Milwaukee Brewers",
-        "aliases": [
-          "Brewers",
-          "Cerveceros"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Washington Nationals",
-        "aliases": [
-          "Nationals",
-          "Nacionales"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Cincinnati Reds",
-        "aliases": [
-          "Reds",
-          "Rojos"
-        ],
-        "rarity": "especial"
-      },
-      {
-        "name": "Pittsburgh Pirates",
-        "aliases": [
-          "Pirates",
-          "Piratas"
-        ],
-        "rarity": "especial"
-      },
-      {
-        "name": "Colorado Rockies",
-        "aliases": [
-          "Rockies",
-          "Rocosos"
+          "Yeager"
         ],
         "rarity": "legendaria"
       }
@@ -1704,363 +2703,312 @@
   {
     "id": "bei-011",
     "sport": "beisbol",
-    "prompt": "Nombra un jugador con 3 o más premios MVP en MLB (hasta 2024)",
+    "prompt": "Nombra un mánager campeón de la Serie Mundial (1980–2024)",
     "answers": [
       {
-        "name": "Barry Bonds",
-        "rarity": "comun",
-        "aliases": [
-          "Bonds"
-        ]
+        "name": "Dave Roberts",
+        "rarity": "comun"
       },
       {
-        "name": "Shohei Ohtani",
-        "rarity": "comun",
+        "name": "Joe Torre",
         "aliases": [
-          "Ohtani"
-        ]
+          "Torre"
+        ],
+        "rarity": "comun"
       },
       {
-        "name": "Mike Trout",
-        "rarity": "comun",
+        "name": "Bruce Bochy",
         "aliases": [
-          "Trout"
-        ]
+          "Bochy"
+        ],
+        "rarity": "comun"
       },
       {
-        "name": "Albert Pujols",
-        "rarity": "comun",
+        "name": "Terry Francona",
         "aliases": [
-          "Pujols"
-        ]
+          "Francona",
+          "Tito"
+        ],
+        "rarity": "comun"
       },
       {
-        "name": "Alex Rodríguez",
-        "rarity": "raro",
+        "name": "Tony La Russa",
         "aliases": [
-          "A-Rod",
-          "ARod",
-          "Alex Rodriguez"
-        ]
+          "La Russa"
+        ],
+        "rarity": "raro"
       },
       {
-        "name": "Mickey Mantle",
-        "rarity": "raro",
+        "name": "Tommy Lasorda",
         "aliases": [
-          "Mantle"
-        ]
+          "Lasorda"
+        ],
+        "rarity": "raro"
       },
       {
-        "name": "Joe DiMaggio",
-        "rarity": "raro",
+        "name": "Bobby Cox",
         "aliases": [
-          "DiMaggio"
-        ]
+          "Cox"
+        ],
+        "rarity": "raro"
       },
       {
-        "name": "Yogi Berra",
-        "rarity": "super_raro",
+        "name": "Joe Maddon",
         "aliases": [
-          "Berra"
-        ]
+          "Maddon"
+        ],
+        "rarity": "raro"
       },
       {
-        "name": "Stan Musial",
-        "rarity": "super_raro",
+        "name": "Alex Cora",
         "aliases": [
-          "Musial"
-        ]
+          "Cora"
+        ],
+        "rarity": "raro"
       },
       {
-        "name": "Mike Schmidt",
-        "rarity": "super_raro",
-        "aliases": [
-          "Schmidt"
-        ]
+        "name": "Dusty Baker",
+        "rarity": "super_raro"
       },
       {
-        "name": "Jimmie Foxx",
-        "rarity": "especial",
+        "name": "Joe Girardi",
         "aliases": [
-          "Foxx"
-        ]
+          "Girardi"
+        ],
+        "rarity": "super_raro"
       },
       {
-        "name": "Roy Campanella",
-        "rarity": "legendaria",
+        "name": "Sparky Anderson",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "A.J. Hinch",
         "aliases": [
-          "Campanella"
-        ]
+          "AJ Hinch",
+          "Hinch"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Lou Piniella",
+        "aliases": [
+          "Piniella"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Jim Leyland",
+        "aliases": [
+          "Leyland"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Mike Scioscia",
+        "aliases": [
+          "Scioscia"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Ozzie Guillén",
+        "aliases": [
+          "Ozzie Guillen"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Cito Gaston",
+        "aliases": [
+          "Gaston"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Whitey Herzog",
+        "aliases": [
+          "Herzog"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Charlie Manuel",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Ned Yost",
+        "aliases": [
+          "Yost"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Brian Snitker",
+        "aliases": [
+          "Snitker"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Dave Martínez",
+        "aliases": [
+          "Dave Martinez"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Tom Kelly",
+        "rarity": "especial"
+      },
+      {
+        "name": "Davey Johnson",
+        "rarity": "especial"
+      },
+      {
+        "name": "John Farrell",
+        "rarity": "especial"
+      },
+      {
+        "name": "Jack McKeon",
+        "aliases": [
+          "McKeon"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Bob Brenly",
+        "aliases": [
+          "Brenly"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Dick Howser",
+        "aliases": [
+          "Howser"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Joe Altobelli",
+        "aliases": [
+          "Altobelli"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Dallas Green",
+        "rarity": "legendaria"
       }
     ]
   },
   {
     "id": "bei-012",
     "sport": "beisbol",
-    "prompt": "Nombra un lanzador con 3 o más premios Cy Young (hasta 2025)",
-    "answers": [
-      {
-        "name": "Roger Clemens",
-        "rarity": "comun",
-        "aliases": [
-          "Clemens"
-        ]
-      },
-      {
-        "name": "Randy Johnson",
-        "rarity": "comun",
-        "aliases": [
-          "Big Unit"
-        ]
-      },
-      {
-        "name": "Clayton Kershaw",
-        "rarity": "comun",
-        "aliases": [
-          "Kershaw"
-        ]
-      },
-      {
-        "name": "Greg Maddux",
-        "rarity": "raro",
-        "aliases": [
-          "Maddux"
-        ]
-      },
-      {
-        "name": "Pedro Martínez",
-        "rarity": "raro",
-        "aliases": [
-          "Pedro",
-          "Pedro Martinez"
-        ]
-      },
-      {
-        "name": "Max Scherzer",
-        "rarity": "raro",
-        "aliases": [
-          "Scherzer"
-        ]
-      },
-      {
-        "name": "Justin Verlander",
-        "rarity": "raro",
-        "aliases": [
-          "Verlander"
-        ]
-      },
-      {
-        "name": "Sandy Koufax",
-        "rarity": "super_raro",
-        "aliases": [
-          "Koufax"
-        ]
-      },
-      {
-        "name": "Steve Carlton",
-        "rarity": "especial",
-        "aliases": [
-          "Carlton"
-        ]
-      },
-      {
-        "name": "Tom Seaver",
-        "rarity": "especial",
-        "aliases": [
-          "Seaver"
-        ]
-      },
-      {
-        "name": "Jim Palmer",
-        "rarity": "legendaria",
-        "aliases": [
-          "Palmer"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "bei-013",
-    "sport": "beisbol",
-    "prompt": "Nombra un titular de la Gran Maquinaria Roja (Big Red Machine, Cincinnati 1975-76)",
-    "answers": [
-      {
-        "name": "Pete Rose",
-        "rarity": "comun",
-        "aliases": [
-          "Rose",
-          "Charlie Hustle"
-        ]
-      },
-      {
-        "name": "Johnny Bench",
-        "rarity": "comun",
-        "aliases": [
-          "Bench"
-        ]
-      },
-      {
-        "name": "Joe Morgan",
-        "rarity": "raro",
-        "aliases": [
-          "Morgan"
-        ]
-      },
-      {
-        "name": "Tony Pérez",
-        "rarity": "super_raro",
-        "aliases": [
-          "Tony Perez",
-          "Perez",
-          "Pérez"
-        ]
-      },
-      {
-        "name": "Dave Concepción",
-        "rarity": "super_raro",
-        "aliases": [
-          "Concepción",
-          "Concepcion",
-          "Davey Concepción"
-        ]
-      },
-      {
-        "name": "George Foster",
-        "rarity": "especial",
-        "aliases": [
-          "Foster"
-        ]
-      },
-      {
-        "name": "Ken Griffey Sr.",
-        "rarity": "especial",
-        "aliases": [
-          "Ken Griffey Sr",
-          "Griffey Sr"
-        ]
-      },
-      {
-        "name": "César Gerónimo",
-        "rarity": "legendaria",
-        "aliases": [
-          "Geronimo",
-          "Cesar Geronimo",
-          "Gerónimo"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "bei-014",
-    "sport": "beisbol",
-    "prompt": "Nombra un jugador o mánager con número retirado por los Yankees",
+    "prompt": "Nombra un jugador o mánager con número retirado por los Yankees (hasta 2025)",
     "answers": [
       {
         "name": "Babe Ruth",
-        "rarity": "comun",
         "aliases": [
           "Ruth"
-        ]
+        ],
+        "rarity": "comun"
       },
       {
         "name": "Derek Jeter",
-        "rarity": "comun",
         "aliases": [
           "Jeter"
-        ]
+        ],
+        "rarity": "comun"
       },
       {
         "name": "Mickey Mantle",
-        "rarity": "comun",
         "aliases": [
           "Mantle"
-        ]
+        ],
+        "rarity": "comun"
       },
       {
         "name": "Lou Gehrig",
-        "rarity": "comun",
         "aliases": [
           "Gehrig"
-        ]
-      },
-      {
-        "name": "Mariano Rivera",
-        "rarity": "comun",
-        "aliases": [
-          "Mariano",
-          "Mo Rivera"
-        ]
+        ],
+        "rarity": "raro"
       },
       {
         "name": "Joe DiMaggio",
-        "rarity": "comun",
         "aliases": [
           "DiMaggio"
-        ]
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Mariano Rivera",
+        "aliases": [
+          "Rivera"
+        ],
+        "rarity": "raro"
       },
       {
         "name": "Yogi Berra",
-        "rarity": "raro",
         "aliases": [
           "Berra"
-        ]
+        ],
+        "rarity": "raro"
       },
       {
         "name": "Reggie Jackson",
-        "rarity": "raro",
-        "aliases": [
-          "Mr. October"
-        ]
+        "rarity": "super_raro"
       },
       {
         "name": "Jackie Robinson",
-        "rarity": "raro"
+        "rarity": "super_raro"
       },
       {
         "name": "Joe Torre",
-        "rarity": "raro",
         "aliases": [
           "Torre"
-        ]
-      },
-      {
-        "name": "Roger Maris",
-        "rarity": "raro",
-        "aliases": [
-          "Maris"
-        ]
-      },
-      {
-        "name": "Jorge Posada",
-        "rarity": "raro",
-        "aliases": [
-          "Posada"
-        ]
-      },
-      {
-        "name": "Andy Pettitte",
-        "rarity": "raro",
-        "aliases": [
-          "Pettitte"
-        ]
-      },
-      {
-        "name": "Bernie Williams",
-        "rarity": "raro"
+        ],
+        "rarity": "super_raro"
       },
       {
         "name": "Don Mattingly",
-        "rarity": "super_raro",
         "aliases": [
           "Mattingly"
-        ]
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Roger Maris",
+        "aliases": [
+          "Maris"
+        ],
+        "rarity": "super_raro"
       },
       {
         "name": "Thurman Munson",
-        "rarity": "super_raro",
         "aliases": [
           "Munson"
-        ]
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Jorge Posada",
+        "aliases": [
+          "Posada"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Andy Pettitte",
+        "aliases": [
+          "Pettitte"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Bernie Williams",
+        "rarity": "super_raro"
       },
       {
         "name": "Whitey Ford",
@@ -2068,347 +3016,46 @@
       },
       {
         "name": "Paul O'Neill",
-        "rarity": "super_raro",
         "aliases": [
-          "O'Neill"
-        ]
+          "Paul ONeill"
+        ],
+        "rarity": "super_raro"
       },
       {
         "name": "Ron Guidry",
-        "rarity": "super_raro",
         "aliases": [
           "Guidry"
-        ]
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Phil Rizzuto",
+        "aliases": [
+          "Rizzuto"
+        ],
+        "rarity": "especial"
       },
       {
         "name": "Billy Martin",
         "rarity": "especial"
       },
       {
-        "name": "Phil Rizzuto",
-        "rarity": "especial",
-        "aliases": [
-          "Rizzuto"
-        ]
-      },
-      {
         "name": "Casey Stengel",
-        "rarity": "especial",
         "aliases": [
           "Stengel"
-        ]
+        ],
+        "rarity": "especial"
       },
       {
         "name": "Elston Howard",
-        "rarity": "legendaria"
+        "rarity": "especial"
       },
       {
         "name": "Bill Dickey",
-        "rarity": "legendaria",
         "aliases": [
           "Dickey"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "bei-015",
-    "sport": "beisbol",
-    "prompt": "Nombra un nombre anterior de una franquicia actual de MLB",
-    "answers": [
-      {
-        "name": "Brooklyn Dodgers",
-        "rarity": "comun",
-        "aliases": [
-          "Brooklyn"
-        ]
-      },
-      {
-        "name": "Montreal Expos",
-        "rarity": "comun",
-        "aliases": [
-          "Expos"
-        ]
-      },
-      {
-        "name": "Cleveland Indians",
-        "rarity": "comun",
-        "aliases": [
-          "Indians",
-          "Indios de Cleveland"
-        ]
-      },
-      {
-        "name": "Florida Marlins",
-        "rarity": "comun"
-      },
-      {
-        "name": "Tampa Bay Devil Rays",
-        "rarity": "raro",
-        "aliases": [
-          "Devil Rays"
-        ]
-      },
-      {
-        "name": "Anaheim Angels",
-        "rarity": "raro"
-      },
-      {
-        "name": "California Angels",
-        "rarity": "raro"
-      },
-      {
-        "name": "New York Giants",
-        "rarity": "raro"
-      },
-      {
-        "name": "Oakland Athletics",
-        "rarity": "raro",
-        "aliases": [
-          "Oakland A's"
-        ]
-      },
-      {
-        "name": "Milwaukee Braves",
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Washington Senators",
-        "rarity": "super_raro",
-        "aliases": [
-          "Senators"
-        ]
-      },
-      {
-        "name": "Houston Colt .45s",
-        "rarity": "especial",
-        "aliases": [
-          "Colt 45s",
-          "Colt .45s"
-        ]
-      },
-      {
-        "name": "Seattle Pilots",
-        "rarity": "especial",
-        "aliases": [
-          "Pilots"
-        ]
-      },
-      {
-        "name": "Kansas City Athletics",
-        "rarity": "especial"
-      },
-      {
-        "name": "Philadelphia Athletics",
-        "rarity": "especial"
-      },
-      {
-        "name": "Boston Braves",
-        "rarity": "especial"
-      },
-      {
-        "name": "St. Louis Browns",
-        "rarity": "legendaria",
-        "aliases": [
-          "Browns"
-        ]
-      },
-      {
-        "name": "New York Highlanders",
-        "rarity": "legendaria",
-        "aliases": [
-          "Highlanders"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "bei-016",
-    "sport": "beisbol",
-    "prompt": "Nombra un jugador con 600 o más jonrones en MLB",
-    "answers": [
-      {
-        "name": "Barry Bonds",
-        "rarity": "comun",
-        "aliases": [
-          "Bonds"
-        ]
-      },
-      {
-        "name": "Babe Ruth",
-        "rarity": "comun",
-        "aliases": [
-          "Ruth"
-        ]
-      },
-      {
-        "name": "Hank Aaron",
-        "rarity": "comun",
-        "aliases": [
-          "Aaron"
-        ]
-      },
-      {
-        "name": "Albert Pujols",
-        "rarity": "comun",
-        "aliases": [
-          "Pujols"
-        ]
-      },
-      {
-        "name": "Alex Rodríguez",
-        "rarity": "raro",
-        "aliases": [
-          "A-Rod",
-          "ARod",
-          "Alex Rodriguez"
-        ]
-      },
-      {
-        "name": "Willie Mays",
-        "rarity": "raro",
-        "aliases": [
-          "Mays"
-        ]
-      },
-      {
-        "name": "Ken Griffey Jr.",
-        "rarity": "super_raro",
-        "aliases": [
-          "Griffey",
-          "Ken Griffey"
-        ]
-      },
-      {
-        "name": "Sammy Sosa",
-        "rarity": "especial",
-        "aliases": [
-          "Sosa"
-        ]
-      },
-      {
-        "name": "Jim Thome",
-        "rarity": "legendaria",
-        "aliases": [
-          "Thome"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "bei-017",
-    "sport": "beisbol",
-    "prompt": "Nombra un lanzador con 400 o más salvamentos en MLB (hasta 2024)",
-    "answers": [
-      {
-        "name": "Mariano Rivera",
-        "rarity": "comun",
-        "aliases": [
-          "Mariano",
-          "Mo Rivera"
-        ]
-      },
-      {
-        "name": "Trevor Hoffman",
-        "rarity": "raro",
-        "aliases": [
-          "Hoffman"
-        ]
-      },
-      {
-        "name": "Craig Kimbrel",
-        "rarity": "raro",
-        "aliases": [
-          "Kimbrel"
-        ]
-      },
-      {
-        "name": "Kenley Jansen",
-        "rarity": "raro",
-        "aliases": [
-          "Jansen"
-        ]
-      },
-      {
-        "name": "Francisco Rodríguez",
-        "rarity": "super_raro",
-        "aliases": [
-          "K-Rod",
-          "Francisco Rodriguez"
-        ]
-      },
-      {
-        "name": "Lee Smith",
-        "rarity": "especial"
-      },
-      {
-        "name": "Billy Wagner",
-        "rarity": "especial",
-        "aliases": [
-          "Wagner"
-        ]
-      },
-      {
-        "name": "John Franco",
-        "rarity": "legendaria",
-        "aliases": [
-          "Franco"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "bei-018",
-    "sport": "beisbol",
-    "prompt": "Nombra un jugador con temporada de 40 jonrones y 40 bases robadas (hasta 2024)",
-    "answers": [
-      {
-        "name": "Shohei Ohtani",
-        "rarity": "comun",
-        "aliases": [
-          "Ohtani"
-        ]
-      },
-      {
-        "name": "Ronald Acuña Jr.",
-        "rarity": "comun",
-        "aliases": [
-          "Acuña",
-          "Acuna",
-          "Ronald Acuña",
-          "Ronald Acuna Jr"
-        ]
-      },
-      {
-        "name": "Barry Bonds",
-        "rarity": "raro",
-        "aliases": [
-          "Bonds"
-        ]
-      },
-      {
-        "name": "Alex Rodríguez",
-        "rarity": "super_raro",
-        "aliases": [
-          "A-Rod",
-          "ARod",
-          "Alex Rodriguez"
-        ]
-      },
-      {
-        "name": "José Canseco",
-        "rarity": "especial",
-        "aliases": [
-          "Canseco",
-          "Jose Canseco"
-        ]
-      },
-      {
-        "name": "Alfonso Soriano",
-        "rarity": "legendaria",
-        "aliases": [
-          "Soriano"
-        ]
+        ],
+        "rarity": "legendaria"
       }
     ]
   }

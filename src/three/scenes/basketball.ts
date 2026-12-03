@@ -1,5 +1,5 @@
 import { SPORTS } from '@/game/sports';
-import { idlePose, keyframes, pose, runPose } from '../pose';
+import { idlePose, keyframes, pose, runPose, type Pose } from '../pose';
 import { type Clip, type Frame, type SportDirector, type V3, arc, lerp, smooth } from './common';
 
 /*
@@ -21,11 +21,30 @@ function cam(p: V3, mode: 'side' | 'close' | 'hoop' = 'side'): Frame['cam'] {
   return { pos: [p[0] - 2.5, 4.2, p[2] + 10.5], look: [p[0] + 2.5, 1.4, p[2] * 0.5] };
 }
 
-/** Balón botando del lado derecho del muñeco (que en la escena queda hacia +z). */
-function dribble(p: V3, t: number, period = 0.42): { ball: V3; arm: number } {
+/**
+ * Bote con la mano derecha (que en la escena queda hacia +z). El balón baja al piso
+ * y regresa; la mano lo acompaña: lo empuja hacia abajo, espera abajo a que suba y
+ * vuelve a subir con él. Devuelve la posición del balón y la pose del brazo derecho.
+ */
+const HAND_LOW = 0.86;
+const HAND_HIGH = 1.02;
+const ARM_HIGH = { rArm: 0.3, rFore: 0.75, rArmZ: 0.38 };
+const ARM_LOW = { rArm: 0.12, rFore: 0.12, rArmZ: 0.32 };
+
+function dribble(p: V3, t: number, period = 0.42): { ball: V3; arm: Partial<Pose> } {
   const ph = (t / period) % 1;
-  const h = Math.abs(Math.cos(ph * Math.PI));
-  return { ball: [p[0] + 0.35, BALL_R + h * 0.85, p[2] + 0.38], arm: 0.25 + 0.35 * h };
+  const top = HAND_HIGH - BALL_R - 0.02;
+  const ballY = BALL_R + (top - BALL_R) * Math.abs(Math.cos(ph * Math.PI));
+  const handY = Math.min(HAND_HIGH, Math.max(HAND_LOW, ballY + BALL_R + 0.02));
+  const m = (handY - HAND_LOW) / (HAND_HIGH - HAND_LOW);
+  return {
+    ball: [p[0] + 0.3, ballY, p[2] + 0.42],
+    arm: {
+      rArm: lerp(ARM_LOW.rArm, ARM_HIGH.rArm, m),
+      rFore: lerp(ARM_LOW.rFore, ARM_HIGH.rFore, m),
+      rArmZ: lerp(ARM_LOW.rArmZ, ARM_HIGH.rArmZ, m),
+    },
+  };
 }
 
 function dribbleRun(x0: number, x1: number, spin: boolean): Clip {
@@ -54,7 +73,7 @@ function dribbleRun(x0: number, x1: number, spin: boolean): Clip {
       return {
         pos: p,
         facing: FACING,
-        pose: runPose((x - x0) * 2.8, 0.85, { rArm: d.arm, rFore: 0.5, rArmZ: 0.35, lArm: 0.5, lFore: 1.2 }),
+        pose: runPose((x - x0) * 2.8, 0.85, { ...d.arm, lArm: 0.5, lFore: 1.2 }),
         ball: d.ball,
         cam: cam(p),
       };
@@ -114,7 +133,7 @@ function dunk(x0: number): Clip {
         const u = t / take;
         const p: V3 = [lerp(start[0], launch[0], u), 0, lerp(start[2], 0, u)];
         const d = dribble(p, t, 0.3);
-        return { pos: p, facing: FACING, pose: runPose(u * 14, 1, { rArm: d.arm, rFore: 0.5 }), ball: d.ball, cam: cam(p, 'hoop'), camSpeed: 3 };
+        return { pos: p, facing: FACING, pose: runPose(u * 14, 1, d.arm), ball: d.ball, cam: cam(p, 'hoop'), camSpeed: 3 };
       }
       if (t < take + air + hang) {
         const u = Math.min(1, (t - take) / air);
@@ -205,7 +224,7 @@ function steal(progress: number): Clip {
 function idle(progress: number, time: number): Frame {
   const p = posOf(xOf(progress));
   const d = dribble(p, time, 0.55);
-  return { pos: p, facing: FACING, pose: idlePose(time), ball: d.ball, cam: cam(p) };
+  return { pos: p, facing: FACING, pose: { ...idlePose(time), ...d.arm, lean: 0.15, hipsY: 0.9 }, ball: d.ball, cam: cam(p) };
 }
 
 function clamp01(t: number) {

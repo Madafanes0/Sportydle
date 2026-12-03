@@ -40,14 +40,14 @@ Requiere Node 18.18 o superior.
 | Común      | 1      | 14                | 1 (sencillo)    | 20                  | 12                           |
 | Raro       | 2      | 22                | 2 (doble)       | 30                  | 20                           |
 | Super Raro | 4      | 32                | 3 (triple)      | 40                  | 30                           |
-| Especial   | 8      | 45 · **Puskás**   | 4 · deslizada   | 55 · spin move      | 45 · **Pro Bowl**            |
-| Legendaria | 16     | 65 · **Balón de Oro** | 4 · **Home Run** | 75 · **Gol de Campo** | 65 · **Hall of Fame**     |
+| Especial   | 8      | 45 · **Puskás**   | 4 · deslizada   | 55 · **All-Star**   | 45 · **Pro Bowl**            |
+| Legendaria | 16     | 65 · **Balón de Oro** | 4 · **Home Run** | 75 · **MVP**          | 65 · **Hall of Fame**     |
 
 Las rarezas máximas tienen jugada propia en 3D:
 
 - **Fútbol**: Puskás → ¡RABONA!, Balón de Oro → ¡FLICK UP DE TACÓN!. Al llegar a la portería: ¡GOOOL!
 - **Béisbol**: el batazo depende de la rareza; la legendaria sale del parque. ¡CARRERA! al pisar home.
-- **Basketball**: especial → spin move; legendaria que anota → ¡CLAVADA!. Si no, tiro en suspensión.
+- **Basketball**: All-Star → spin move; MVP que anota → ¡CLAVADA!. Si no, tiro en suspensión.
 - **Fútbol americano**: arrancas en tu yarda 25 y avanzas hacia la end zone. Pro Bowl → ¡STIFF ARM!
   (apartas a un defensa), Hall of Fame → ¡HURDLE! (saltas sobre el defensa que se lanza). Al llegar:
   ¡TOUCHDOWN! con spike. Si se acaba el tiempo: ¡TACLEADO!
@@ -84,8 +84,12 @@ Las preguntas viven en `src/data/{futbol,beisbol,basketball,nfl}.json`:
 - `rarity`: `comun`, `raro`, `super_raro`, `especial` o `legendaria`.
 - El `id` debe ser único. Usa listas **cerradas y verificables** y pon un rango de fechas en el
   enunciado ("hasta 2025").
-- Corre `npm test`: valida ids únicos, al menos 16 preguntas por deporte, alias sin choques, que
-  cada nombre y alias encuentre su propia respuesta y que cada pregunta tenga una legendaria.
+- Cada pregunta trae entre 20 y 95 respuestas. La rareza sale de qué tan conocida es la respuesta:
+  del más famoso al más oscuro, ~12% común, ~15% raro, ~43% super raro, el resto especial y
+  **una sola legendaria** (la respuesta más oscura de la lista).
+- Corre `npm test`: valida ids únicos, más preguntas por deporte que un reto diario, al menos 20
+  respuestas por pregunta (con exactamente una legendaria), alias sin choques, que cada nombre y
+  alias encuentre su propia respuesta y que cada pregunta tenga una legendaria.
 
 Agregar o quitar preguntas cambia los retos diarios de ese deporte.
 

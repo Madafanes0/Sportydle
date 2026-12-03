@@ -13,13 +13,13 @@
   --color-comun: #b9b6cc;
   --color-raro: #4c9bff;
   --color-super-raro: #b46bff;
-  --color-especial: #ffcf3f;
+  --color-especial: #2fe0c0;
   --color-bad: #ff5a76;
   --color-good: #5ef0a0;
 }
 
 :root {
-  --legend: #39ff8f;
+  --legend: #ffd24a;
   --sport: #3fb25a;
   --sport-2: #1f7a3c;
   --edge: #0b0814;
@@ -164,7 +164,7 @@ body::before {
 }
 .hd-btn:focus-visible,
 .hd-input:focus-visible {
-  outline: 3px solid var(--color-especial);
+  outline: 3px solid #ffcf3f;
   outline-offset: 5px;
 }
 

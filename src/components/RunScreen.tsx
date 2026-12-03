@@ -350,9 +350,15 @@ function RevealCard({ reveal, sport }: { reveal: Reveal; sport: Question['sport'
         <div className="hd-title mt-2 text-3xl text-bad">⌛ Se acabó el tiempo</div>
       )}
       <p className="mt-3 text-muted">
-        La más rara:{' '}
-        <span style={{ color: RARITY_COLOR[best[0].rarity] }}>{best.map((a) => a.name).join(', ')}</span> (
-        {rarityLabel(best[0].rarity, sport)})
+        {best.length === 1 ? 'La más rara' : 'Las más raras'} ({rarityLabel(best[0].rarity, sport)})
+        {best.length > 4 ? ', por ejemplo' : ''}:{' '}
+        <span style={{ color: RARITY_COLOR[best[0].rarity] }}>
+          {best
+            .slice(0, 4)
+            .map((a) => a.name)
+            .join(', ')}
+        </span>
+        {best.length > 4 && <> y {best.length - 4} más</>}
       </p>
     </div>
   );

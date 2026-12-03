@@ -1,5 +1,5 @@
 import { SPORTS } from '@/game/sports';
-import { idlePose, keyframes, pose, runPose, type Pose } from '../pose';
+import { idlePose, keyframes, lerpPose, pose, runPose, type Pose } from '../pose';
 import { type Clip, type Frame, type SportDirector, type V3, ahead, arc, clamp, lerp, smooth } from './common';
 
 /*
@@ -238,58 +238,86 @@ function lerp3v(a: V3, b: V3, u: number): V3 {
   return [lerp(a[0], b[0], s), lerp(a[1], b[1], s), lerp(a[2], b[2], s)];
 }
 
-/** Se acabó el tiempo: un defensa lo taclea de lado y se levanta. */
+/**
+ * Se acabó el tiempo: un defensa llega de lado, lo abraza y caen juntos; luego
+ * los dos se levantan y el defensa se va. Todo con curvas suaves y continuas.
+ */
 function tackleClip(progress: number): Clip {
   const x = xOf(progress);
   const p = posOf(x);
   const f = facingAt(x);
-  const duration = 2.4;
-  const hit = 0.6;
-  const defStart: V3 = [p[0] + 2, 0, p[2] + 4];
-  const defHit: V3 = [p[0] + 0.25, 0, p[2] + 0.7];
+  const duration = 3.7;
+  const HIT = 0.7;
+  const DOWN = 1.15;
+  const RISE = 1.8;
+  const CROUCH = RISE + 0.4;
+  const UP = 2.8;
+  const LEAVE = UP - 0.25;
+  const defStart: V3 = [p[0] + 3.5, 0, p[2] + 4.5];
+  const defHit: V3 = [p[0] + 0.35, 0, p[2] + 0.75];
+  const defGround: V3 = [p[0] + 0.15, 0, p[2] + 0.6];
+  const defLeave: V3 = [p[0] + 3.5, 0, p[2] + 5.5];
+  const defFacing = Math.atan2(p[0] - defStart[0], p[2] - defStart[2]);
+
+  const runnerPoses: [number, Pose][] = [
+    [0, { ...idlePose(0), ...TUCK }],
+    [HIT - 0.15, pose({ ...TUCK, hipsY: 0.9, lean: 0.15, lArm: 0.5, lArmZ: 0.5, twist: 0.25, head: 0.1 })],
+    [HIT + 0.2, pose({ ...TUCK, hipsY: 0.82, lean: 0.35, lThigh: 0.6, lShin: 0.9, rThigh: 0.3, rShin: 0.7, lArm: 1.6, lArmZ: 0.4, head: -0.2 })],
+    [DOWN, pose({ ...TUCK, hipsY: 0.8, lean: 0.25, lThigh: 0.5, lShin: 1.1, rThigh: 0.4, rShin: 0.9, lArm: 2.3, lArmZ: 0.3, head: -0.5 })],
+    [RISE, pose({ ...TUCK, hipsY: 0.8, lean: 0.25, lThigh: 0.5, lShin: 1.1, rThigh: 0.4, rShin: 0.9, lArm: 2.3, lArmZ: 0.3, head: -0.5 })],
+    [CROUCH, pose({ ...TUCK, hipsY: 0.62, lean: 0.7, lThigh: 1.6, lShin: 2.2, rThigh: 0.9, rShin: 1.8, lArm: 0.9, lFore: 0.3 })],
+    [UP, pose({ ...TUCK, hipsY: 0.9, lean: 0.2 })],
+    [duration, { ...idlePose(0), ...TUCK }],
+  ];
+  const rivalPoses: [number, Pose][] = [
+    [0, runPose(0, 1, { lean: 0.5 })],
+    [HIT - 0.15, pose({ hipsY: 0.85, lean: 0.75, lThigh: 0.9, lShin: 0.9, rThigh: -0.4, rShin: 0.9, lArm: 1.4, rArm: 1.4, lArmZ: 0.5, rArmZ: 0.5, lFore: 0.5, rFore: 0.5 })],
+    [HIT + 0.2, pose({ hipsY: 0.9, lean: 0.4, lThigh: 0.2, rThigh: -0.5, rShin: 0.6, lArm: 1.6, rArm: 1.6, lArmZ: 0.15, rArmZ: 0.15, lFore: 1.1, rFore: 1.1 })],
+    [RISE, pose({ hipsY: 0.9, lean: 0.3, lThigh: 0.3, rThigh: -0.2, rShin: 0.4, lArm: 1.5, rArm: 1.5, lArmZ: 0.2, rArmZ: 0.2, lFore: 1.0, rFore: 1.0 })],
+    [CROUCH, pose({ hipsY: 0.6, lean: 0.7, lThigh: 1.5, lShin: 2.1, rThigh: 1.0, rShin: 1.9, lArm: 0.8, rArm: 0.8 })],
+    [UP, pose({ hipsY: 0.92, lean: 0.15 })],
+  ];
+
   return {
     duration,
     banner: { text: '¡TACLEADO!', tone: 'bad' },
     sample: (t) => {
-      const down = clamp((t - hit) / 0.35, 0, 1);
-      const up = clamp((t - 1.7) / 0.6, 0, 1);
-      const fall = smooth(down) * (1 - smooth(up));
-      const runner = keyframes(
-        [
-          [0, idlePose(0)],
-          [hit, pose({ lean: 0.2, ...TUCK, lArm: 0.6, lArmZ: 0.5 })],
-          [hit + 0.35, pose({ lean: 0.2, ...TUCK, lArm: 2.4, lArmZ: 0.3, lThigh: 0.2, rThigh: -0.2, head: -0.4 })],
-          [1.7, pose({ lean: 0.2, ...TUCK, lArm: 2.4, lArmZ: 0.3, lThigh: 0.2, rThigh: -0.2, head: -0.4 })],
-          [duration, idlePose(0)],
-        ],
-        t,
-      );
-      // Cae de frente y luego se levanta.
-      const runnerPos: V3 = p;
-      const dp: V3 =
-        t < hit
-          ? lerp3v(defStart, defHit, t / hit)
-          : [lerp(defHit[0], p[0] - 0.2, fall), 0, lerp(defHit[2], p[2] + 0.45, fall) + 1.2 * smooth(up)];
+      // Caída: los dos se inclinan hacia adelante hasta quedar en el piso.
+      const fall = curve([[0, 0], [HIT, 0], [DOWN, 1], [RISE, 1], [UP, 0]], t);
+
+      // Defensa: se acerca corriendo, abraza, cae encima y luego se va trotando.
+      const approach = smooth(clamp(t / HIT, 0, 1));
+      let dp: V3 = lerp3v(defStart, defHit, approach);
+      if (t > HIT) dp = lerp3v(defHit, defGround, smooth(clamp((t - HIT) / (DOWN - HIT), 0, 1)));
+      if (t > LEAVE) dp = lerp3v(defGround, defLeave, smooth((t - LEAVE) / (duration - LEAVE)));
+      const leaveFacing = Math.atan2(defLeave[0] - defGround[0], defLeave[2] - defGround[2]);
+      const turn = Math.atan2(Math.sin(leaveFacing - defFacing), Math.cos(leaveFacing - defFacing));
+      // Mezcla suave entre correr → tacleo → correr de salida.
+      const running = runPose(t * 11, 1, { lean: 0.5 + 0.25 * approach });
+      const tackling = keyframes(rivalPoses, Math.max(t, HIT - 0.15));
+      const exit = runPose((t - LEAVE) * 9, 0.6);
+      let rivalPose = lerpPose(running, tackling, smooth((t - (HIT - 0.45)) / 0.3));
+      if (t > LEAVE) rivalPose = lerpPose(tackling, exit, smooth((t - LEAVE) / 0.4));
       const rival: Frame['rival'] = {
         pos: dp,
-        facing: Math.atan2(p[0] - defStart[0], p[2] - defStart[2]),
-        bodyPitch: t < hit ? 0.5 * (t / hit) : 1.35 * fall + 0.3 * (1 - up),
-        lift: 0.15 * fall,
-        pose:
-          t < hit
-            ? runPose(t * 11, 1, { lean: 0.55, lArm: 1.3, rArm: 1.3 })
-            : pose({ lean: 0.3, lArm: 1.6, rArm: 1.6, lArmZ: 0.2, rArmZ: 0.2, lFore: 0.9, rFore: 0.9, lThigh: 0.3, rThigh: -0.2 }),
+        facing: defFacing + turn * smooth((t - (LEAVE - 0.3)) / 0.7),
+        bodyPitch: 1.3 * fall,
+        lift: 0.2 * fall,
+        pose: rivalPose,
       };
+
+      // Corredor: se cubre, cae hacia adelante apoyando el brazo y se reincorpora.
+      const pushed: V3 = [p[0] - 0.35 * fall, 0, p[2] - 0.35 * fall];
       return {
-        pos: runnerPos,
-        facing: f,
-        bodyPitch: 1.35 * fall,
-        lift: 0.12 * fall,
-        pose: runner,
-        ball: fall > 0.5 ? ahead([p[0], 0.12, p[2]], f, 1.3, -0.3) : carried(runnerPos, f),
+        pos: pushed,
+        facing: f - 0.35 * fall,
+        bodyPitch: 1.25 * fall,
+        lift: 0.18 * fall,
+        pose: keyframes(runnerPoses, t),
+        ball: carried(pushed, f - 0.35 * fall, -0.75 * fall),
         rival,
         cam: followCam(p, 'close'),
-        camSpeed: 2,
+        camSpeed: 2.2,
       };
     },
   };

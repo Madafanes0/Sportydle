@@ -2,7 +2,7 @@
   {
     "id": "bas-001",
     "sport": "basketball",
-    "prompt": "Nombra una franquicia actual de la NBA que haya sido campeona (hasta 2025)",
+    "prompt": "Nombra un equipo actual de la NBA (2025-26)",
     "answers": [
       {
         "name": "Los Angeles Lakers",
@@ -19,17 +19,16 @@
         "rarity": "comun"
       },
       {
-        "name": "Chicago Bulls",
+        "name": "Golden State Warriors",
         "aliases": [
-          "Bulls"
+          "Warriors"
         ],
         "rarity": "comun"
       },
       {
-        "name": "Golden State Warriors",
+        "name": "Chicago Bulls",
         "aliases": [
-          "Warriors",
-          "GSW"
+          "Bulls"
         ],
         "rarity": "comun"
       },
@@ -38,14 +37,28 @@
         "aliases": [
           "Heat"
         ],
-        "rarity": "comun"
+        "rarity": "raro"
       },
       {
         "name": "San Antonio Spurs",
         "aliases": [
           "Spurs"
         ],
-        "rarity": "comun"
+        "rarity": "raro"
+      },
+      {
+        "name": "New York Knicks",
+        "aliases": [
+          "Knicks"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Los Angeles Clippers",
+        "aliases": [
+          "Clippers"
+        ],
+        "rarity": "raro"
       },
       {
         "name": "Cleveland Cavaliers",
@@ -53,61 +66,14 @@
           "Cavaliers",
           "Cavs"
         ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Toronto Raptors",
-        "aliases": [
-          "Raptors"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Denver Nuggets",
-        "aliases": [
-          "Nuggets"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Dallas Mavericks",
-        "aliases": [
-          "Mavericks",
-          "Mavs"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Milwaukee Bucks",
-        "aliases": [
-          "Bucks"
-        ],
-        "rarity": "raro"
+        "rarity": "super_raro"
       },
       {
         "name": "Houston Rockets",
         "aliases": [
           "Rockets"
         ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Detroit Pistons",
-        "aliases": [
-          "Pistons"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Oklahoma City Thunder",
-        "aliases": [
-          "Thunder",
-          "OKC",
-          "Seattle SuperSonics",
-          "SuperSonics",
-          "Sonics"
-        ],
-        "rarity": "raro"
+        "rarity": "super_raro"
       },
       {
         "name": "Philadelphia 76ers",
@@ -118,9 +84,60 @@
         "rarity": "super_raro"
       },
       {
-        "name": "New York Knicks",
+        "name": "Dallas Mavericks",
         "aliases": [
-          "Knicks"
+          "Mavericks",
+          "Mavs"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Milwaukee Bucks",
+        "aliases": [
+          "Bucks"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Denver Nuggets",
+        "aliases": [
+          "Nuggets"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Phoenix Suns",
+        "aliases": [
+          "Suns"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Brooklyn Nets",
+        "aliases": [
+          "Nets"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Toronto Raptors",
+        "aliases": [
+          "Raptors"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Oklahoma City Thunder",
+        "aliases": [
+          "Thunder",
+          "OKC"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Detroit Pistons",
+        "aliases": [
+          "Pistons"
         ],
         "rarity": "super_raro"
       },
@@ -137,22 +154,69 @@
         "aliases": [
           "Hawks"
         ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Orlando Magic",
+        "aliases": [
+          "Magic"
+        ],
         "rarity": "especial"
       },
       {
-        "name": "Washington Wizards",
+        "name": "Utah Jazz",
         "aliases": [
-          "Wizards",
-          "Washington Bullets",
-          "Bullets"
+          "Jazz"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Minnesota Timberwolves",
+        "aliases": [
+          "Timberwolves",
+          "Wolves"
         ],
         "rarity": "especial"
       },
       {
         "name": "Sacramento Kings",
         "aliases": [
-          "Kings",
-          "Rochester Royals"
+          "Kings"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Indiana Pacers",
+        "aliases": [
+          "Pacers"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Memphis Grizzlies",
+        "aliases": [
+          "Grizzlies"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "New Orleans Pelicans",
+        "aliases": [
+          "Pelicans"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Charlotte Hornets",
+        "aliases": [
+          "Hornets"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Washington Wizards",
+        "aliases": [
+          "Wizards"
         ],
         "rarity": "legendaria"
       }
@@ -161,7 +225,7 @@
   {
     "id": "bas-002",
     "sport": "basketball",
-    "prompt": "Nombra un MVP de temporada regular de la NBA (hasta 2025)",
+    "prompt": "Nombra un MVP de la temporada regular de la NBA (hasta 2025)",
     "answers": [
       {
         "name": "Michael Jordan",
@@ -174,8 +238,7 @@
       {
         "name": "LeBron James",
         "aliases": [
-          "LeBron",
-          "King James"
+          "LeBron"
         ],
         "rarity": "comun"
       },
@@ -189,9 +252,8 @@
       {
         "name": "Stephen Curry",
         "aliases": [
-          "Curry",
           "Steph Curry",
-          "Steph"
+          "Curry"
         ],
         "rarity": "comun"
       },
@@ -200,22 +262,30 @@
         "aliases": [
           "Magic"
         ],
-        "rarity": "comun"
+        "rarity": "raro"
       },
       {
         "name": "Larry Bird",
         "aliases": [
           "Bird"
         ],
-        "rarity": "comun"
+        "rarity": "raro"
+      },
+      {
+        "name": "Kareem Abdul-Jabbar",
+        "aliases": [
+          "Kareem",
+          "Abdul-Jabbar"
+        ],
+        "rarity": "raro"
       },
       {
         "name": "Shaquille O'Neal",
         "aliases": [
           "Shaq",
-          "O'Neal"
+          "Shaquille"
         ],
-        "rarity": "comun"
+        "rarity": "raro"
       },
       {
         "name": "Kevin Durant",
@@ -223,22 +293,7 @@
           "Durant",
           "KD"
         ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Nikola Jokić",
-        "aliases": [
-          "Jokic"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Giannis Antetokounmpo",
-        "aliases": [
-          "Giannis",
-          "Antetokounmpo"
-        ],
-        "rarity": "comun"
+        "rarity": "raro"
       },
       {
         "name": "Tim Duncan",
@@ -248,82 +303,18 @@
         "rarity": "raro"
       },
       {
-        "name": "Kareem Abdul-Jabbar",
+        "name": "Nikola Jokić",
         "aliases": [
-          "Kareem",
-          "Abdul-Jabbar",
-          "Lew Alcindor"
+          "Jokic"
         ],
-        "rarity": "raro"
+        "rarity": "super_raro"
       },
       {
-        "name": "James Harden",
+        "name": "Giannis Antetokounmpo",
         "aliases": [
-          "Harden"
+          "Giannis"
         ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Russell Westbrook",
-        "aliases": [
-          "Westbrook"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Joel Embiid",
-        "aliases": [
-          "Embiid"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Shai Gilgeous-Alexander",
-        "aliases": [
-          "SGA",
-          "Shai",
-          "Gilgeous-Alexander"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Derrick Rose",
-        "aliases": [
-          "D-Rose",
-          "Rose"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Dirk Nowitzki",
-        "aliases": [
-          "Dirk",
-          "Nowitzki"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Allen Iverson",
-        "aliases": [
-          "Iverson",
-          "AI"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Steve Nash",
-        "aliases": [
-          "Nash"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Kevin Garnett",
-        "aliases": [
-          "Garnett",
-          "KG"
-        ],
-        "rarity": "raro"
+        "rarity": "super_raro"
       },
       {
         "name": "Wilt Chamberlain",
@@ -331,11 +322,70 @@
           "Wilt",
           "Chamberlain"
         ],
-        "rarity": "raro"
+        "rarity": "super_raro"
       },
       {
         "name": "Bill Russell",
-        "rarity": "raro"
+        "aliases": [
+          "Russell"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Allen Iverson",
+        "aliases": [
+          "Iverson"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Dirk Nowitzki",
+        "aliases": [
+          "Dirk",
+          "Nowitzki"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Shai Gilgeous-Alexander",
+        "aliases": [
+          "SGA",
+          "Shai"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Derrick Rose",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Steve Nash",
+        "aliases": [
+          "Nash"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Kevin Garnett",
+        "aliases": [
+          "Garnett",
+          "KG"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "James Harden",
+        "aliases": [
+          "Harden"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Russell Westbrook",
+        "aliases": [
+          "Westbrook"
+        ],
+        "rarity": "super_raro"
       },
       {
         "name": "Hakeem Olajuwon",
@@ -354,15 +404,1935 @@
       },
       {
         "name": "Karl Malone",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Joel Embiid",
         "aliases": [
-          "The Mailman"
+          "Embiid"
         ],
         "rarity": "super_raro"
       },
       {
         "name": "David Robinson",
+        "rarity": "especial"
+      },
+      {
+        "name": "Oscar Robertson",
+        "rarity": "especial"
+      },
+      {
+        "name": "Julius Erving",
         "aliases": [
-          "The Admiral"
+          "Dr. J",
+          "Dr J"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Moses Malone",
+        "rarity": "especial"
+      },
+      {
+        "name": "Bill Walton",
+        "aliases": [
+          "Walton"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Bob Cousy",
+        "aliases": [
+          "Cousy"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Bob Pettit",
+        "aliases": [
+          "Pettit"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Wes Unseld",
+        "aliases": [
+          "Unseld"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Willis Reed",
+        "rarity": "especial"
+      },
+      {
+        "name": "Dave Cowens",
+        "aliases": [
+          "Cowens"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Bob McAdoo",
+        "aliases": [
+          "McAdoo"
+        ],
+        "rarity": "legendaria"
+      }
+    ]
+  },
+  {
+    "id": "bas-003",
+    "sport": "basketball",
+    "prompt": "Nombra un jugador con 25,000 o más puntos en la NBA (hasta 2024-25)",
+    "answers": [
+      {
+        "name": "LeBron James",
+        "aliases": [
+          "LeBron"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Michael Jordan",
+        "aliases": [
+          "Jordan",
+          "MJ"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Kobe Bryant",
+        "aliases": [
+          "Kobe"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Kareem Abdul-Jabbar",
+        "aliases": [
+          "Kareem",
+          "Abdul-Jabbar"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Kevin Durant",
+        "aliases": [
+          "Durant",
+          "KD"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Stephen Curry",
+        "aliases": [
+          "Steph Curry",
+          "Curry"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Shaquille O'Neal",
+        "aliases": [
+          "Shaq",
+          "Shaquille"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Dirk Nowitzki",
+        "aliases": [
+          "Dirk",
+          "Nowitzki"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Karl Malone",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Wilt Chamberlain",
+        "aliases": [
+          "Wilt",
+          "Chamberlain"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Tim Duncan",
+        "aliases": [
+          "Duncan"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "James Harden",
+        "aliases": [
+          "Harden"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Carmelo Anthony",
+        "aliases": [
+          "Carmelo",
+          "Melo"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Russell Westbrook",
+        "aliases": [
+          "Westbrook"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Kevin Garnett",
+        "aliases": [
+          "Garnett",
+          "KG"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Paul Pierce",
+        "aliases": [
+          "Pierce"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Hakeem Olajuwon",
+        "aliases": [
+          "Hakeem",
+          "Olajuwon"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Vince Carter",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Oscar Robertson",
+        "rarity": "especial"
+      },
+      {
+        "name": "Jerry West",
+        "rarity": "especial"
+      },
+      {
+        "name": "Reggie Miller",
+        "rarity": "especial"
+      },
+      {
+        "name": "Dominique Wilkins",
+        "aliases": [
+          "Wilkins",
+          "Nique"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Moses Malone",
+        "rarity": "especial"
+      },
+      {
+        "name": "John Havlicek",
+        "aliases": [
+          "Havlicek"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Elvin Hayes",
+        "rarity": "especial"
+      },
+      {
+        "name": "Alex English",
+        "rarity": "legendaria"
+      }
+    ]
+  },
+  {
+    "id": "bas-004",
+    "sport": "basketball",
+    "prompt": "Nombra un equipo campeón de la NBA (hasta 2025)",
+    "answers": [
+      {
+        "name": "Boston Celtics",
+        "aliases": [
+          "Celtics"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Los Angeles Lakers",
+        "aliases": [
+          "Lakers",
+          "Minneapolis Lakers"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Chicago Bulls",
+        "aliases": [
+          "Bulls"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Golden State Warriors",
+        "aliases": [
+          "Warriors",
+          "Philadelphia Warriors"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "San Antonio Spurs",
+        "aliases": [
+          "Spurs"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Miami Heat",
+        "aliases": [
+          "Heat"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Detroit Pistons",
+        "aliases": [
+          "Pistons"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Houston Rockets",
+        "aliases": [
+          "Rockets"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Philadelphia 76ers",
+        "aliases": [
+          "76ers",
+          "Sixers",
+          "Syracuse Nationals"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Cleveland Cavaliers",
+        "aliases": [
+          "Cavaliers",
+          "Cavs"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "New York Knicks",
+        "aliases": [
+          "Knicks"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Milwaukee Bucks",
+        "aliases": [
+          "Bucks"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Denver Nuggets",
+        "aliases": [
+          "Nuggets"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Dallas Mavericks",
+        "aliases": [
+          "Mavericks",
+          "Mavs"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Toronto Raptors",
+        "aliases": [
+          "Raptors"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Oklahoma City Thunder",
+        "aliases": [
+          "Thunder",
+          "Seattle SuperSonics",
+          "SuperSonics",
+          "Sonics"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Portland Trail Blazers",
+        "aliases": [
+          "Trail Blazers",
+          "Blazers"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Washington Wizards",
+        "aliases": [
+          "Wizards",
+          "Washington Bullets",
+          "Bullets"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Atlanta Hawks",
+        "aliases": [
+          "Hawks",
+          "St. Louis Hawks"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Sacramento Kings",
+        "aliases": [
+          "Kings",
+          "Rochester Royals"
+        ],
+        "rarity": "legendaria"
+      }
+    ]
+  },
+  {
+    "id": "bas-005",
+    "sport": "basketball",
+    "prompt": "Nombra un jugador elegido #1 global del Draft de la NBA (1990–2025)",
+    "answers": [
+      {
+        "name": "LeBron James",
+        "aliases": [
+          "LeBron"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Shaquille O'Neal",
+        "aliases": [
+          "Shaq",
+          "Shaquille"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Tim Duncan",
+        "aliases": [
+          "Duncan"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Allen Iverson",
+        "aliases": [
+          "Iverson"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Victor Wembanyama",
+        "aliases": [
+          "Wembanyama",
+          "Wemby"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Kyrie Irving",
+        "aliases": [
+          "Kyrie"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Anthony Davis",
+        "aliases": [
+          "AD"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Zion Williamson",
+        "aliases": [
+          "Zion"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Anthony Edwards",
+        "aliases": [
+          "Ant Edwards",
+          "Ant"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Derrick Rose",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Yao Ming",
+        "aliases": [
+          "Yao"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Dwight Howard",
+        "aliases": [
+          "Howard"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Blake Griffin",
+        "aliases": [
+          "Griffin"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Karl-Anthony Towns",
+        "aliases": [
+          "Towns",
+          "KAT"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Chris Webber",
+        "aliases": [
+          "Webber"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Cooper Flagg",
+        "aliases": [
+          "Flagg"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Ben Simmons",
+        "aliases": [
+          "Simmons"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Paolo Banchero",
+        "aliases": [
+          "Banchero"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Andrew Wiggins",
+        "aliases": [
+          "Wiggins"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "John Wall",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Cade Cunningham",
+        "aliases": [
+          "Cunningham"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Deandre Ayton",
+        "aliases": [
+          "Ayton"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Greg Oden",
+        "aliases": [
+          "Oden"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Markelle Fultz",
+        "aliases": [
+          "Fultz"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Larry Johnson",
+        "rarity": "especial"
+      },
+      {
+        "name": "Andrea Bargnani",
+        "aliases": [
+          "Bargnani"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Elton Brand",
+        "aliases": [
+          "Brand"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Andrew Bogut",
+        "aliases": [
+          "Bogut"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Anthony Bennett",
+        "rarity": "especial"
+      },
+      {
+        "name": "Kwame Brown",
+        "rarity": "especial"
+      },
+      {
+        "name": "Kenyon Martin",
+        "rarity": "especial"
+      },
+      {
+        "name": "Michael Olowokandi",
+        "aliases": [
+          "Olowokandi"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Joe Smith",
+        "rarity": "especial"
+      },
+      {
+        "name": "Glenn Robinson",
+        "rarity": "especial"
+      },
+      {
+        "name": "Derrick Coleman",
+        "rarity": "legendaria"
+      },
+      {
+        "name": "Zaccharie Risacher",
+        "aliases": [
+          "Risacher"
+        ],
+        "rarity": "especial"
+      }
+    ]
+  },
+  {
+    "id": "bas-006",
+    "sport": "basketball",
+    "prompt": "Nombra un MVP de las Finales de la NBA (hasta 2025)",
+    "answers": [
+      {
+        "name": "Michael Jordan",
+        "aliases": [
+          "Jordan",
+          "MJ"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "LeBron James",
+        "aliases": [
+          "LeBron"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Kobe Bryant",
+        "aliases": [
+          "Kobe"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Magic Johnson",
+        "aliases": [
+          "Magic"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Shaquille O'Neal",
+        "aliases": [
+          "Shaq",
+          "Shaquille"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Tim Duncan",
+        "aliases": [
+          "Duncan"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Stephen Curry",
+        "aliases": [
+          "Steph Curry",
+          "Curry"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Larry Bird",
+        "aliases": [
+          "Bird"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Kevin Durant",
+        "aliases": [
+          "Durant",
+          "KD"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Kawhi Leonard",
+        "aliases": [
+          "Kawhi"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Giannis Antetokounmpo",
+        "aliases": [
+          "Giannis"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Dwyane Wade",
+        "aliases": [
+          "Wade"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Dirk Nowitzki",
+        "aliases": [
+          "Dirk",
+          "Nowitzki"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Nikola Jokić",
+        "aliases": [
+          "Jokic"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Hakeem Olajuwon",
+        "aliases": [
+          "Hakeem",
+          "Olajuwon"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Kareem Abdul-Jabbar",
+        "aliases": [
+          "Kareem",
+          "Abdul-Jabbar"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Shai Gilgeous-Alexander",
+        "aliases": [
+          "SGA",
+          "Shai"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Paul Pierce",
+        "aliases": [
+          "Pierce"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Tony Parker",
+        "aliases": [
+          "Parker"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Jaylen Brown",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Andre Iguodala",
+        "aliases": [
+          "Iguodala"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Chauncey Billups",
+        "aliases": [
+          "Billups"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Isiah Thomas",
+        "aliases": [
+          "Isiah"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Wilt Chamberlain",
+        "aliases": [
+          "Wilt",
+          "Chamberlain"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Jerry West",
+        "rarity": "especial"
+      },
+      {
+        "name": "Bill Walton",
+        "aliases": [
+          "Walton"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "James Worthy",
+        "aliases": [
+          "Worthy"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Joe Dumars",
+        "aliases": [
+          "Dumars"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Moses Malone",
+        "rarity": "especial"
+      },
+      {
+        "name": "Willis Reed",
+        "rarity": "especial"
+      },
+      {
+        "name": "Rick Barry",
+        "rarity": "especial"
+      },
+      {
+        "name": "John Havlicek",
+        "aliases": [
+          "Havlicek"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Wes Unseld",
+        "aliases": [
+          "Unseld"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Dennis Johnson",
+        "rarity": "especial"
+      },
+      {
+        "name": "Cedric Maxwell",
+        "aliases": [
+          "Maxwell"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Jo Jo White",
+        "rarity": "legendaria"
+      }
+    ]
+  },
+  {
+    "id": "bas-007",
+    "sport": "basketball",
+    "prompt": "Nombra un jugador con oro olímpico con EE.UU. en 1992, 1996, 2000, 2008, 2012, 2016, 2020 o 2024",
+    "answers": [
+      {
+        "name": "Michael Jordan",
+        "aliases": [
+          "Jordan",
+          "MJ"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "LeBron James",
+        "aliases": [
+          "LeBron"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Kobe Bryant",
+        "aliases": [
+          "Kobe"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Magic Johnson",
+        "aliases": [
+          "Magic"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Larry Bird",
+        "aliases": [
+          "Bird"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Stephen Curry",
+        "aliases": [
+          "Steph Curry",
+          "Curry"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Kevin Durant",
+        "aliases": [
+          "Durant",
+          "KD"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Shaquille O'Neal",
+        "aliases": [
+          "Shaq",
+          "Shaquille"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Charles Barkley",
+        "aliases": [
+          "Barkley"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Scottie Pippen",
+        "aliases": [
+          "Pippen"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Karl Malone",
+        "rarity": "raro"
+      },
+      {
+        "name": "John Stockton",
+        "aliases": [
+          "Stockton"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Patrick Ewing",
+        "aliases": [
+          "Ewing"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "David Robinson",
+        "rarity": "raro"
+      },
+      {
+        "name": "Hakeem Olajuwon",
+        "aliases": [
+          "Hakeem",
+          "Olajuwon"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Dwyane Wade",
+        "aliases": [
+          "Wade"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Carmelo Anthony",
+        "aliases": [
+          "Carmelo",
+          "Melo"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Chris Paul",
+        "aliases": [
+          "CP3"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Kyrie Irving",
+        "aliases": [
+          "Kyrie"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Anthony Davis",
+        "aliases": [
+          "AD"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Russell Westbrook",
+        "aliases": [
+          "Westbrook"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "James Harden",
+        "aliases": [
+          "Harden"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Joel Embiid",
+        "aliases": [
+          "Embiid"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Jayson Tatum",
+        "aliases": [
+          "Tatum"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Damian Lillard",
+        "aliases": [
+          "Lillard",
+          "Dame"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Anthony Edwards",
+        "aliases": [
+          "Ant Edwards",
+          "Ant"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Kevin Garnett",
+        "aliases": [
+          "Garnett",
+          "KG"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Jason Kidd",
+        "aliases": [
+          "Kidd"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Ray Allen",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Reggie Miller",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Klay Thompson",
+        "aliases": [
+          "Klay"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Paul George",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Jimmy Butler",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Devin Booker",
+        "aliases": [
+          "Booker"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Draymond Green",
+        "aliases": [
+          "Draymond"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Dwight Howard",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Vince Carter",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Clyde Drexler",
+        "aliases": [
+          "Drexler"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Chris Bosh",
+        "aliases": [
+          "Bosh"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Kevin Love",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Grant Hill",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Gary Payton",
+        "aliases": [
+          "Payton"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Penny Hardaway",
+        "aliases": [
+          "Anfernee Hardaway",
+          "Penny"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Kyle Lowry",
+        "aliases": [
+          "Lowry"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "DeMar DeRozan",
+        "aliases": [
+          "DeRozan"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Jrue Holiday",
+        "aliases": [
+          "Holiday"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Bam Adebayo",
+        "aliases": [
+          "Adebayo",
+          "Bam"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Tyrese Haliburton",
+        "aliases": [
+          "Haliburton"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Andre Iguodala",
+        "aliases": [
+          "Iguodala"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Deron Williams",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Alonzo Mourning",
+        "aliases": [
+          "Mourning"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Chris Mullin",
+        "aliases": [
+          "Mullin"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Christian Laettner",
+        "aliases": [
+          "Laettner"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Harrison Barnes",
+        "rarity": "especial"
+      },
+      {
+        "name": "DeMarcus Cousins",
+        "aliases": [
+          "Cousins",
+          "Boogie"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "DeAndre Jordan",
+        "rarity": "especial"
+      },
+      {
+        "name": "Tyson Chandler",
+        "rarity": "especial"
+      },
+      {
+        "name": "Khris Middleton",
+        "aliases": [
+          "Middleton"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Zach LaVine",
+        "aliases": [
+          "LaVine"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Derrick White",
+        "rarity": "especial"
+      },
+      {
+        "name": "Jerami Grant",
+        "rarity": "especial"
+      },
+      {
+        "name": "JaVale McGee",
+        "aliases": [
+          "McGee"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Keldon Johnson",
+        "rarity": "especial"
+      },
+      {
+        "name": "Carlos Boozer",
+        "aliases": [
+          "Boozer"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Tayshaun Prince",
+        "aliases": [
+          "Prince"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Michael Redd",
+        "aliases": [
+          "Redd"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Tim Hardaway",
+        "rarity": "especial"
+      },
+      {
+        "name": "Mitch Richmond",
+        "aliases": [
+          "Richmond"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Allan Houston",
+        "aliases": [
+          "Houston"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Vin Baker",
+        "rarity": "especial"
+      },
+      {
+        "name": "Steve Smith",
+        "rarity": "especial"
+      },
+      {
+        "name": "Shareef Abdur-Rahim",
+        "aliases": [
+          "Abdur-Rahim"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Antonio McDyess",
+        "aliases": [
+          "McDyess"
+        ],
+        "rarity": "legendaria"
+      }
+    ]
+  },
+  {
+    "id": "bas-008",
+    "sport": "basketball",
+    "prompt": "Nombra un Novato del Año de la NBA (1990–2025)",
+    "answers": [
+      {
+        "name": "LeBron James",
+        "aliases": [
+          "LeBron"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Kevin Durant",
+        "aliases": [
+          "Durant",
+          "KD"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Shaquille O'Neal",
+        "aliases": [
+          "Shaq",
+          "Shaquille"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Tim Duncan",
+        "aliases": [
+          "Duncan"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Luka Dončić",
+        "aliases": [
+          "Luka",
+          "Doncic"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Allen Iverson",
+        "aliases": [
+          "Iverson"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Victor Wembanyama",
+        "aliases": [
+          "Wembanyama",
+          "Wemby"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Derrick Rose",
+        "rarity": "raro"
+      },
+      {
+        "name": "Chris Paul",
+        "aliases": [
+          "CP3"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Kyrie Irving",
+        "aliases": [
+          "Kyrie"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Damian Lillard",
+        "aliases": [
+          "Lillard",
+          "Dame"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Ja Morant",
+        "aliases": [
+          "Morant"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Pau Gasol",
+        "aliases": [
+          "Gasol"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Vince Carter",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Blake Griffin",
+        "aliases": [
+          "Griffin"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Jason Kidd",
+        "aliases": [
+          "Kidd"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Grant Hill",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "LaMelo Ball",
+        "aliases": [
+          "LaMelo"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "David Robinson",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Karl-Anthony Towns",
+        "aliases": [
+          "Towns",
+          "KAT"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Ben Simmons",
+        "aliases": [
+          "Simmons"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Chris Webber",
+        "aliases": [
+          "Webber"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Paolo Banchero",
+        "aliases": [
+          "Banchero"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Amar'e Stoudemire",
+        "aliases": [
+          "Amare Stoudemire",
+          "Stoudemire"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Andrew Wiggins",
+        "aliases": [
+          "Wiggins"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Brandon Roy",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Elton Brand",
+        "aliases": [
+          "Brand"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Steve Francis",
+        "aliases": [
+          "Francis"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Larry Johnson",
+        "rarity": "especial"
+      },
+      {
+        "name": "Scottie Barnes",
+        "rarity": "especial"
+      },
+      {
+        "name": "Malcolm Brogdon",
+        "aliases": [
+          "Brogdon"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Tyreke Evans",
+        "rarity": "especial"
+      },
+      {
+        "name": "Emeka Okafor",
+        "aliases": [
+          "Okafor"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Mike Miller",
+        "rarity": "especial"
+      },
+      {
+        "name": "Damon Stoudamire",
+        "aliases": [
+          "Stoudamire"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Michael Carter-Williams",
+        "aliases": [
+          "Carter-Williams",
+          "MCW"
+        ],
+        "rarity": "legendaria"
+      },
+      {
+        "name": "Derrick Coleman",
+        "rarity": "especial"
+      },
+      {
+        "name": "Stephon Castle",
+        "aliases": [
+          "Castle"
+        ],
+        "rarity": "especial"
+      }
+    ]
+  },
+  {
+    "id": "bas-009",
+    "sport": "basketball",
+    "prompt": "Nombra un jugador del equipo del 75 aniversario de la NBA (2021)",
+    "answers": [
+      {
+        "name": "Michael Jordan",
+        "aliases": [
+          "Jordan",
+          "MJ"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "LeBron James",
+        "aliases": [
+          "LeBron"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Kobe Bryant",
+        "aliases": [
+          "Kobe"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Magic Johnson",
+        "aliases": [
+          "Magic"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Larry Bird",
+        "aliases": [
+          "Bird"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Stephen Curry",
+        "aliases": [
+          "Steph Curry",
+          "Curry"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Kareem Abdul-Jabbar",
+        "aliases": [
+          "Kareem",
+          "Abdul-Jabbar"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Shaquille O'Neal",
+        "aliases": [
+          "Shaq",
+          "Shaquille"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Kevin Durant",
+        "aliases": [
+          "Durant",
+          "KD"
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Tim Duncan",
+        "aliases": [
+          "Duncan"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Wilt Chamberlain",
+        "aliases": [
+          "Wilt",
+          "Chamberlain"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Bill Russell",
+        "aliases": [
+          "Russell"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Allen Iverson",
+        "aliases": [
+          "Iverson"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Dirk Nowitzki",
+        "aliases": [
+          "Dirk",
+          "Nowitzki"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Giannis Antetokounmpo",
+        "aliases": [
+          "Giannis"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Hakeem Olajuwon",
+        "aliases": [
+          "Hakeem",
+          "Olajuwon"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Charles Barkley",
+        "aliases": [
+          "Barkley"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Scottie Pippen",
+        "aliases": [
+          "Pippen"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Dwyane Wade",
+        "aliases": [
+          "Wade"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Kevin Garnett",
+        "aliases": [
+          "Garnett",
+          "KG"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Steve Nash",
+        "aliases": [
+          "Nash"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Karl Malone",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "John Stockton",
+        "aliases": [
+          "Stockton"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Patrick Ewing",
+        "aliases": [
+          "Ewing"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "David Robinson",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Julius Erving",
+        "aliases": [
+          "Dr. J",
+          "Dr J"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Dennis Rodman",
+        "aliases": [
+          "Rodman"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Isiah Thomas",
+        "aliases": [
+          "Isiah"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Jerry West",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Oscar Robertson",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Carmelo Anthony",
+        "aliases": [
+          "Carmelo",
+          "Melo"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Chris Paul",
+        "aliases": [
+          "CP3"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "James Harden",
+        "aliases": [
+          "Harden"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Russell Westbrook",
+        "aliases": [
+          "Westbrook"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Kawhi Leonard",
+        "aliases": [
+          "Kawhi"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Damian Lillard",
+        "aliases": [
+          "Lillard",
+          "Dame"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Anthony Davis",
+        "aliases": [
+          "AD"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Paul Pierce",
+        "aliases": [
+          "Pierce"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Ray Allen",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Reggie Miller",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Jason Kidd",
+        "aliases": [
+          "Kidd"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Gary Payton",
+        "aliases": [
+          "Payton"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Clyde Drexler",
+        "aliases": [
+          "Drexler"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Kevin McHale",
+        "aliases": [
+          "McHale"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "James Worthy",
+        "aliases": [
+          "Worthy"
         ],
         "rarity": "super_raro"
       },
@@ -371,18 +2341,26 @@
         "rarity": "super_raro"
       },
       {
-        "name": "Julius Erving",
+        "name": "Pete Maravich",
         "aliases": [
-          "Dr. J",
-          "Dr J",
-          "Erving"
+          "Pistol Pete",
+          "Maravich"
         ],
         "rarity": "super_raro"
       },
       {
-        "name": "Oscar Robertson",
+        "name": "Dominique Wilkins",
         "aliases": [
-          "Big O"
+          "Wilkins",
+          "Nique"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "George Gervin",
+        "aliases": [
+          "Gervin",
+          "Iceman"
         ],
         "rarity": "super_raro"
       },
@@ -390,6 +2368,75 @@
         "name": "Bill Walton",
         "aliases": [
           "Walton"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Robert Parish",
+        "aliases": [
+          "Parish"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "John Havlicek",
+        "aliases": [
+          "Havlicek"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Elgin Baylor",
+        "aliases": [
+          "Baylor"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Bob Cousy",
+        "aliases": [
+          "Cousy"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "George Mikan",
+        "aliases": [
+          "Mikan"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Willis Reed",
+        "rarity": "especial"
+      },
+      {
+        "name": "Walt Frazier",
+        "aliases": [
+          "Frazier",
+          "Clyde Frazier"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Earl Monroe",
+        "aliases": [
+          "Monroe"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Rick Barry",
+        "rarity": "especial"
+      },
+      {
+        "name": "Elvin Hayes",
+        "rarity": "especial"
+      },
+      {
+        "name": "Wes Unseld",
+        "aliases": [
+          "Unseld"
         ],
         "rarity": "especial"
       },
@@ -408,13 +2455,10 @@
         "rarity": "especial"
       },
       {
-        "name": "Willis Reed",
-        "rarity": "especial"
-      },
-      {
-        "name": "Bob Cousy",
+        "name": "Nate Archibald",
         "aliases": [
-          "Cousy"
+          "Tiny Archibald",
+          "Archibald"
         ],
         "rarity": "especial"
       },
@@ -423,827 +2467,73 @@
         "aliases": [
           "Pettit"
         ],
-        "rarity": "legendaria"
+        "rarity": "especial"
       },
       {
-        "name": "Wes Unseld",
+        "name": "Dolph Schayes",
         "aliases": [
-          "Unseld"
-        ],
-        "rarity": "legendaria"
-      }
-    ]
-  },
-  {
-    "id": "bas-003",
-    "sport": "basketball",
-    "prompt": "Nombra un jugador con 30,000 o más puntos en la NBA (hasta 2024-25)",
-    "answers": [
-      {
-        "name": "LeBron James",
-        "aliases": [
-          "LeBron",
-          "King James"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Michael Jordan",
-        "aliases": [
-          "Jordan",
-          "MJ"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Kobe Bryant",
-        "aliases": [
-          "Kobe"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Kareem Abdul-Jabbar",
-        "aliases": [
-          "Kareem",
-          "Abdul-Jabbar"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Kevin Durant",
-        "aliases": [
-          "Durant",
-          "KD"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Dirk Nowitzki",
-        "aliases": [
-          "Dirk",
-          "Nowitzki"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Wilt Chamberlain",
-        "aliases": [
-          "Wilt",
-          "Chamberlain"
+          "Schayes"
         ],
         "rarity": "especial"
       },
       {
-        "name": "Karl Malone",
+        "name": "Paul Arizin",
         "aliases": [
-          "Malone",
-          "The Mailman"
-        ],
-        "rarity": "legendaria"
-      }
-    ]
-  },
-  {
-    "id": "bas-004",
-    "sport": "basketball",
-    "prompt": "Nombra un jugador del Dream Team de Barcelona 1992",
-    "answers": [
-      {
-        "name": "Michael Jordan",
-        "aliases": [
-          "Jordan",
-          "MJ"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Magic Johnson",
-        "aliases": [
-          "Magic"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Larry Bird",
-        "aliases": [
-          "Bird"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Scottie Pippen",
-        "aliases": [
-          "Pippen"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Charles Barkley",
-        "aliases": [
-          "Barkley"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Karl Malone",
-        "aliases": [
-          "Malone",
-          "The Mailman"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "John Stockton",
-        "aliases": [
-          "Stockton"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Patrick Ewing",
-        "aliases": [
-          "Ewing"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "David Robinson",
-        "aliases": [
-          "Robinson",
-          "The Admiral"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Clyde Drexler",
-        "aliases": [
-          "Drexler"
+          "Arizin"
         ],
         "rarity": "especial"
       },
       {
-        "name": "Chris Mullin",
+        "name": "Sam Jones",
+        "rarity": "especial"
+      },
+      {
+        "name": "Hal Greer",
         "aliases": [
-          "Mullin"
+          "Greer"
         ],
         "rarity": "especial"
       },
       {
-        "name": "Christian Laettner",
+        "name": "Dave Bing",
         "aliases": [
-          "Laettner"
-        ],
-        "rarity": "legendaria"
-      }
-    ]
-  },
-  {
-    "id": "bas-005",
-    "sport": "basketball",
-    "prompt": "Nombra un equipo de la Conferencia Oeste de la NBA",
-    "answers": [
-      {
-        "name": "Los Angeles Lakers",
-        "aliases": [
-          "Lakers"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Golden State Warriors",
-        "aliases": [
-          "Warriors",
-          "GSW"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "San Antonio Spurs",
-        "aliases": [
-          "Spurs"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Dallas Mavericks",
-        "aliases": [
-          "Mavericks",
-          "Mavs"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Denver Nuggets",
-        "aliases": [
-          "Nuggets"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Oklahoma City Thunder",
-        "aliases": [
-          "Thunder",
-          "OKC"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Phoenix Suns",
-        "aliases": [
-          "Suns"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Los Angeles Clippers",
-        "aliases": [
-          "Clippers",
-          "LA Clippers"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Houston Rockets",
-        "aliases": [
-          "Rockets"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Minnesota Timberwolves",
-        "aliases": [
-          "Timberwolves",
-          "Wolves"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Memphis Grizzlies",
-        "aliases": [
-          "Grizzlies"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Portland Trail Blazers",
-        "aliases": [
-          "Trail Blazers",
-          "Blazers"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Utah Jazz",
-        "aliases": [
-          "Jazz"
+          "Bing"
         ],
         "rarity": "especial"
       },
       {
-        "name": "Sacramento Kings",
+        "name": "Billy Cunningham",
+        "rarity": "especial"
+      },
+      {
+        "name": "Dave DeBusschere",
         "aliases": [
-          "Kings"
+          "DeBusschere"
         ],
         "rarity": "especial"
       },
       {
-        "name": "New Orleans Pelicans",
-        "aliases": [
-          "Pelicans"
-        ],
-        "rarity": "legendaria"
-      }
-    ]
-  },
-  {
-    "id": "bas-006",
-    "sport": "basketball",
-    "prompt": "Nombra una primera selección del Draft de la NBA (2000–2025)",
-    "answers": [
-      {
-        "name": "LeBron James",
-        "aliases": [
-          "LeBron"
-        ],
-        "rarity": "comun"
+        "name": "Jerry Lucas",
+        "rarity": "especial"
       },
       {
-        "name": "Victor Wembanyama",
+        "name": "Nate Thurmond",
         "aliases": [
-          "Wembanyama",
-          "Wemby"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Zion Williamson",
-        "aliases": [
-          "Zion"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Anthony Davis",
-        "aliases": [
-          "AD"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Kyrie Irving",
-        "aliases": [
-          "Kyrie",
-          "Irving"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Derrick Rose",
-        "aliases": [
-          "D-Rose",
-          "Rose"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Cooper Flagg",
-        "aliases": [
-          "Flagg"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Yao Ming",
-        "aliases": [
-          "Yao"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Anthony Edwards",
-        "aliases": [
-          "Ant",
-          "Ant-Man",
-          "Edwards"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Karl-Anthony Towns",
-        "aliases": [
-          "KAT",
-          "Towns"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Ben Simmons",
-        "aliases": [
-          "Simmons"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Blake Griffin",
-        "aliases": [
-          "Griffin"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Dwight Howard",
-        "aliases": [
-          "Howard"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "John Wall",
-        "aliases": [
-          "Wall"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Paolo Banchero",
-        "aliases": [
-          "Banchero"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Cade Cunningham",
-        "aliases": [
-          "Cade",
-          "Cunningham"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Andrew Wiggins",
-        "aliases": [
-          "Wiggins"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Deandre Ayton",
-        "aliases": [
-          "Ayton"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Markelle Fultz",
-        "aliases": [
-          "Fultz"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Greg Oden",
-        "aliases": [
-          "Oden"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Andrew Bogut",
-        "aliases": [
-          "Bogut"
+          "Thurmond"
         ],
         "rarity": "especial"
       },
       {
-        "name": "Andrea Bargnani",
+        "name": "Lenny Wilkens",
         "aliases": [
-          "Bargnani"
+          "Wilkens"
         ],
         "rarity": "especial"
       },
       {
-        "name": "Kwame Brown",
-        "rarity": "especial"
-      },
-      {
-        "name": "Kenyon Martin",
-        "rarity": "especial"
-      },
-      {
-        "name": "Zaccharie Risacher",
+        "name": "Bill Sharman",
         "aliases": [
-          "Risacher"
-        ],
-        "rarity": "especial"
-      },
-      {
-        "name": "Anthony Bennett",
-        "aliases": [
-          "Bennett"
-        ],
-        "rarity": "legendaria"
-      }
-    ]
-  },
-  {
-    "id": "bas-007",
-    "sport": "basketball",
-    "prompt": "Nombra un jugador con su número retirado por los Lakers",
-    "answers": [
-      {
-        "name": "Kobe Bryant",
-        "aliases": [
-          "Kobe"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Magic Johnson",
-        "aliases": [
-          "Magic"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Kareem Abdul-Jabbar",
-        "aliases": [
-          "Kareem",
-          "Abdul-Jabbar"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Shaquille O'Neal",
-        "aliases": [
-          "Shaq",
-          "O'Neal"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Jerry West",
-        "aliases": [
-          "West",
-          "The Logo"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Pau Gasol",
-        "aliases": [
-          "Pau",
-          "Gasol"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Wilt Chamberlain",
-        "aliases": [
-          "Wilt",
-          "Chamberlain"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "James Worthy",
-        "aliases": [
-          "Worthy"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Elgin Baylor",
-        "aliases": [
-          "Baylor"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "George Mikan",
-        "aliases": [
-          "Mikan"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Gail Goodrich",
-        "aliases": [
-          "Goodrich"
-        ],
-        "rarity": "especial"
-      },
-      {
-        "name": "Jamaal Wilkes",
-        "aliases": [
-          "Wilkes",
-          "Silk"
-        ],
-        "rarity": "legendaria"
-      }
-    ]
-  },
-  {
-    "id": "bas-008",
-    "sport": "basketball",
-    "prompt": "Nombra un equipo de la Conferencia Este de la NBA",
-    "answers": [
-      {
-        "name": "Boston Celtics",
-        "aliases": [
-          "Celtics"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Chicago Bulls",
-        "aliases": [
-          "Bulls"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Miami Heat",
-        "aliases": [
-          "Heat"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "New York Knicks",
-        "aliases": [
-          "Knicks"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Cleveland Cavaliers",
-        "aliases": [
-          "Cavaliers",
-          "Cavs"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Milwaukee Bucks",
-        "aliases": [
-          "Bucks"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Philadelphia 76ers",
-        "aliases": [
-          "76ers",
-          "Sixers"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Toronto Raptors",
-        "aliases": [
-          "Raptors"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Brooklyn Nets",
-        "aliases": [
-          "Nets"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Detroit Pistons",
-        "aliases": [
-          "Pistons"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Orlando Magic",
-        "aliases": [
-          "Magic"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Atlanta Hawks",
-        "aliases": [
-          "Hawks"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Indiana Pacers",
-        "aliases": [
-          "Pacers"
-        ],
-        "rarity": "especial"
-      },
-      {
-        "name": "Washington Wizards",
-        "aliases": [
-          "Wizards"
-        ],
-        "rarity": "especial"
-      },
-      {
-        "name": "Charlotte Hornets",
-        "aliases": [
-          "Hornets"
-        ],
-        "rarity": "legendaria"
-      }
-    ]
-  },
-  {
-    "id": "bas-009",
-    "sport": "basketball",
-    "prompt": "Nombra un MVP de las Finales de la NBA (2000–2025)",
-    "answers": [
-      {
-        "name": "Shaquille O'Neal",
-        "aliases": [
-          "Shaq",
-          "O'Neal"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Kobe Bryant",
-        "aliases": [
-          "Kobe"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "LeBron James",
-        "aliases": [
-          "LeBron"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Stephen Curry",
-        "aliases": [
-          "Curry",
-          "Steph"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Kevin Durant",
-        "aliases": [
-          "Durant",
-          "KD"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Giannis Antetokounmpo",
-        "aliases": [
-          "Giannis"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Nikola Jokić",
-        "aliases": [
-          "Jokic"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Tim Duncan",
-        "aliases": [
-          "Duncan"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Dwyane Wade",
-        "aliases": [
-          "Wade",
-          "D-Wade"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Kawhi Leonard",
-        "aliases": [
-          "Kawhi",
-          "Leonard"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Dirk Nowitzki",
-        "aliases": [
-          "Dirk",
-          "Nowitzki"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Shai Gilgeous-Alexander",
-        "aliases": [
-          "SGA",
-          "Shai"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Jaylen Brown",
-        "rarity": "raro"
-      },
-      {
-        "name": "Tony Parker",
-        "aliases": [
-          "Parker"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Paul Pierce",
-        "aliases": [
-          "Pierce"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Andre Iguodala",
-        "aliases": [
-          "Iguodala",
-          "Iggy"
-        ],
-        "rarity": "especial"
-      },
-      {
-        "name": "Chauncey Billups",
-        "aliases": [
-          "Billups",
-          "Mr. Big Shot"
+          "Sharman"
         ],
         "rarity": "legendaria"
       }
@@ -1252,460 +2542,122 @@
   {
     "id": "bas-010",
     "sport": "basketball",
-    "prompt": "Nombra un Novato del Año de la NBA (2010–2025)",
+    "prompt": "Nombra un Jugador Defensivo del Año de la NBA (1983–2025)",
     "answers": [
-      {
-        "name": "Luka Dončić",
-        "aliases": [
-          "Luka",
-          "Doncic"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Victor Wembanyama",
-        "aliases": [
-          "Wembanyama",
-          "Wemby"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Ja Morant",
-        "aliases": [
-          "Morant",
-          "Ja"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "LaMelo Ball",
-        "aliases": [
-          "LaMelo",
-          "Melo Ball"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Kyrie Irving",
-        "aliases": [
-          "Kyrie",
-          "Irving"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Damian Lillard",
-        "aliases": [
-          "Lillard",
-          "Dame"
-        ],
-        "rarity": "comun"
-      },
-      {
-        "name": "Blake Griffin",
-        "aliases": [
-          "Griffin"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Paolo Banchero",
-        "aliases": [
-          "Banchero"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Karl-Anthony Towns",
-        "aliases": [
-          "KAT",
-          "Towns"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Ben Simmons",
-        "aliases": [
-          "Simmons"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Andrew Wiggins",
-        "aliases": [
-          "Wiggins"
-        ],
-        "rarity": "raro"
-      },
-      {
-        "name": "Scottie Barnes",
-        "aliases": [
-          "Barnes"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Stephon Castle",
-        "aliases": [
-          "Castle"
-        ],
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Tyreke Evans",
-        "aliases": [
-          "Evans"
-        ],
-        "rarity": "especial"
-      },
-      {
-        "name": "Malcolm Brogdon",
-        "aliases": [
-          "Brogdon"
-        ],
-        "rarity": "especial"
-      },
-      {
-        "name": "Michael Carter-Williams",
-        "aliases": [
-          "MCW",
-          "Carter-Williams"
-        ],
-        "rarity": "legendaria"
-      }
-    ]
-  },
-  {
-    "id": "bas-011",
-    "sport": "basketball",
-    "prompt": "Nombra un jugador con 6 o más anillos de la NBA",
-    "answers": [
-      {
-        "name": "Bill Russell",
-        "rarity": "comun",
-        "aliases": [
-          "Russell"
-        ]
-      },
       {
         "name": "Michael Jordan",
-        "rarity": "comun",
         "aliases": [
           "Jordan",
           "MJ"
-        ]
-      },
-      {
-        "name": "Scottie Pippen",
-        "rarity": "comun",
-        "aliases": [
-          "Pippen"
-        ]
-      },
-      {
-        "name": "Kareem Abdul-Jabbar",
-        "rarity": "comun",
-        "aliases": [
-          "Kareem",
-          "Abdul-Jabbar"
-        ]
-      },
-      {
-        "name": "Robert Horry",
-        "rarity": "raro",
-        "aliases": [
-          "Horry",
-          "Big Shot Rob"
-        ]
-      },
-      {
-        "name": "Bob Cousy",
-        "rarity": "raro",
-        "aliases": [
-          "Cousy"
-        ]
-      },
-      {
-        "name": "John Havlicek",
-        "rarity": "super_raro",
-        "aliases": [
-          "Havlicek"
-        ]
-      },
-      {
-        "name": "Sam Jones",
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Tom Heinsohn",
-        "rarity": "especial",
-        "aliases": [
-          "Heinsohn"
-        ]
-      },
-      {
-        "name": "K.C. Jones",
-        "rarity": "especial",
-        "aliases": [
-          "KC Jones"
-        ]
-      },
-      {
-        "name": "Satch Sanders",
-        "rarity": "legendaria",
-        "aliases": [
-          "Tom Sanders",
-          "Sanders"
-        ]
-      },
-      {
-        "name": "Frank Ramsey",
-        "rarity": "legendaria",
-        "aliases": [
-          "Ramsey"
-        ]
-      },
-      {
-        "name": "Jim Loscutoff",
-        "rarity": "legendaria",
-        "aliases": [
-          "Loscutoff"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "bas-012",
-    "sport": "basketball",
-    "prompt": "Nombra un nombre anterior de una franquicia actual de la NBA",
-    "answers": [
-      {
-        "name": "Seattle SuperSonics",
-        "rarity": "comun",
-        "aliases": [
-          "SuperSonics",
-          "Sonics"
-        ]
-      },
-      {
-        "name": "New Jersey Nets",
+        ],
         "rarity": "comun"
-      },
-      {
-        "name": "Vancouver Grizzlies",
-        "rarity": "comun"
-      },
-      {
-        "name": "Charlotte Bobcats",
-        "rarity": "raro",
-        "aliases": [
-          "Bobcats"
-        ]
-      },
-      {
-        "name": "Washington Bullets",
-        "rarity": "raro",
-        "aliases": [
-          "Bullets"
-        ]
-      },
-      {
-        "name": "New Orleans Hornets",
-        "rarity": "raro"
-      },
-      {
-        "name": "Minneapolis Lakers",
-        "rarity": "raro"
-      },
-      {
-        "name": "San Diego Clippers",
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Buffalo Braves",
-        "rarity": "super_raro"
-      },
-      {
-        "name": "New Orleans Jazz",
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Kansas City Kings",
-        "rarity": "super_raro"
-      },
-      {
-        "name": "San Francisco Warriors",
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Philadelphia Warriors",
-        "rarity": "especial"
-      },
-      {
-        "name": "Syracuse Nationals",
-        "rarity": "especial",
-        "aliases": [
-          "Nationals"
-        ]
-      },
-      {
-        "name": "St. Louis Hawks",
-        "rarity": "especial"
-      },
-      {
-        "name": "Cincinnati Royals",
-        "rarity": "especial"
-      },
-      {
-        "name": "San Diego Rockets",
-        "rarity": "especial"
-      },
-      {
-        "name": "Fort Wayne Pistons",
-        "rarity": "legendaria"
-      },
-      {
-        "name": "Rochester Royals",
-        "rarity": "legendaria"
-      },
-      {
-        "name": "Tri-Cities Blackhawks",
-        "rarity": "legendaria",
-        "aliases": [
-          "Blackhawks"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "bas-013",
-    "sport": "basketball",
-    "prompt": "Nombra un Jugador Defensivo del Año de la NBA (1983–2024)",
-    "answers": [
-      {
-        "name": "Rudy Gobert",
-        "rarity": "comun",
-        "aliases": [
-          "Gobert"
-        ]
-      },
-      {
-        "name": "Giannis Antetokounmpo",
-        "rarity": "comun",
-        "aliases": [
-          "Giannis"
-        ]
-      },
-      {
-        "name": "Kawhi Leonard",
-        "rarity": "comun",
-        "aliases": [
-          "Kawhi"
-        ]
-      },
-      {
-        "name": "Dwight Howard",
-        "rarity": "comun",
-        "aliases": [
-          "Howard"
-        ]
-      },
-      {
-        "name": "Michael Jordan",
-        "rarity": "comun",
-        "aliases": [
-          "Jordan",
-          "MJ"
-        ]
-      },
-      {
-        "name": "Draymond Green",
-        "rarity": "raro",
-        "aliases": [
-          "Draymond"
-        ]
-      },
-      {
-        "name": "Dennis Rodman",
-        "rarity": "raro",
-        "aliases": [
-          "Rodman"
-        ]
       },
       {
         "name": "Hakeem Olajuwon",
-        "rarity": "raro",
         "aliases": [
           "Hakeem",
           "Olajuwon"
-        ]
+        ],
+        "rarity": "comun"
       },
       {
-        "name": "Dikembe Mutombo",
-        "rarity": "raro",
+        "name": "Kawhi Leonard",
         "aliases": [
-          "Mutombo"
-        ]
+          "Kawhi"
+        ],
+        "rarity": "comun"
       },
       {
-        "name": "Ben Wallace",
+        "name": "Giannis Antetokounmpo",
+        "aliases": [
+          "Giannis"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Dennis Rodman",
+        "aliases": [
+          "Rodman"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Dwight Howard",
         "rarity": "raro"
       },
       {
         "name": "Kevin Garnett",
-        "rarity": "raro",
         "aliases": [
           "Garnett",
           "KG"
-        ]
+        ],
+        "rarity": "raro"
       },
       {
-        "name": "Marcus Smart",
-        "rarity": "raro",
+        "name": "Rudy Gobert",
         "aliases": [
-          "Smart"
-        ]
+          "Gobert"
+        ],
+        "rarity": "super_raro"
       },
       {
-        "name": "Jaren Jackson Jr.",
-        "rarity": "super_raro",
+        "name": "Draymond Green",
         "aliases": [
-          "Jaren Jackson",
-          "JJJ"
-        ]
+          "Draymond"
+        ],
+        "rarity": "super_raro"
       },
       {
         "name": "David Robinson",
-        "rarity": "super_raro",
-        "aliases": [
-          "The Admiral"
-        ]
+        "rarity": "super_raro"
       },
       {
         "name": "Gary Payton",
-        "rarity": "super_raro",
         "aliases": [
-          "Payton",
-          "The Glove"
-        ]
+          "Payton"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Dikembe Mutombo",
+        "aliases": [
+          "Mutombo",
+          "Deke"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Ben Wallace",
+        "rarity": "super_raro"
       },
       {
         "name": "Alonzo Mourning",
-        "rarity": "super_raro",
         "aliases": [
-          "Mourning",
-          "Zo"
-        ]
+          "Mourning"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Marcus Smart",
+        "aliases": [
+          "Smart"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Jaren Jackson Jr.",
+        "aliases": [
+          "Jaren Jackson",
+          "JJJ"
+        ],
+        "rarity": "super_raro"
       },
       {
         "name": "Ron Artest",
-        "rarity": "super_raro",
         "aliases": [
-          "Artest",
-          "Metta World Peace",
-          "Metta Sandiford-Artest"
-        ]
+          "Metta World Peace"
+        ],
+        "rarity": "super_raro"
       },
       {
         "name": "Marc Gasol",
@@ -1713,315 +2665,193 @@
       },
       {
         "name": "Joakim Noah",
-        "rarity": "especial",
         "aliases": [
           "Noah"
-        ]
+        ],
+        "rarity": "especial"
       },
       {
         "name": "Tyson Chandler",
-        "rarity": "especial",
-        "aliases": [
-          "Chandler"
-        ]
+        "rarity": "especial"
       },
       {
         "name": "Marcus Camby",
-        "rarity": "especial",
         "aliases": [
           "Camby"
-        ]
+        ],
+        "rarity": "especial"
       },
       {
-        "name": "Sidney Moncrief",
-        "rarity": "especial",
+        "name": "Evan Mobley",
         "aliases": [
-          "Moncrief"
-        ]
+          "Mobley"
+        ],
+        "rarity": "especial"
       },
       {
         "name": "Mark Eaton",
-        "rarity": "legendaria",
         "aliases": [
           "Eaton"
-        ]
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Sidney Moncrief",
+        "aliases": [
+          "Moncrief"
+        ],
+        "rarity": "especial"
       },
       {
         "name": "Alvin Robertson",
-        "rarity": "legendaria"
+        "rarity": "especial"
       },
       {
         "name": "Michael Cooper",
-        "rarity": "legendaria",
-        "aliases": [
-          "Cooper"
-        ]
+        "rarity": "legendaria"
       }
     ]
   },
   {
-    "id": "bas-014",
+    "id": "bas-011",
     "sport": "basketball",
-    "prompt": "Nombra un jugador con 70 o más puntos en un partido de NBA (hasta 2024-25)",
-    "answers": [
-      {
-        "name": "Kobe Bryant",
-        "rarity": "comun",
-        "aliases": [
-          "Kobe"
-        ]
-      },
-      {
-        "name": "Wilt Chamberlain",
-        "rarity": "comun",
-        "aliases": [
-          "Wilt",
-          "Chamberlain"
-        ]
-      },
-      {
-        "name": "Luka Dončić",
-        "rarity": "raro",
-        "aliases": [
-          "Luka",
-          "Doncic"
-        ]
-      },
-      {
-        "name": "Devin Booker",
-        "rarity": "raro",
-        "aliases": [
-          "Booker"
-        ]
-      },
-      {
-        "name": "Joel Embiid",
-        "rarity": "raro",
-        "aliases": [
-          "Embiid"
-        ]
-      },
-      {
-        "name": "Damian Lillard",
-        "rarity": "raro",
-        "aliases": [
-          "Lillard",
-          "Dame"
-        ]
-      },
-      {
-        "name": "Donovan Mitchell",
-        "rarity": "super_raro",
-        "aliases": [
-          "Mitchell",
-          "Spida"
-        ]
-      },
-      {
-        "name": "David Robinson",
-        "rarity": "especial",
-        "aliases": [
-          "The Admiral"
-        ]
-      },
-      {
-        "name": "Elgin Baylor",
-        "rarity": "especial",
-        "aliases": [
-          "Baylor"
-        ]
-      },
-      {
-        "name": "David Thompson",
-        "rarity": "legendaria",
-        "aliases": [
-          "Thompson",
-          "Skywalker"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "bas-015",
-    "sport": "basketball",
-    "prompt": "Nombra una selección campeona del Mundial de baloncesto FIBA (hasta 2023)",
-    "answers": [
-      {
-        "name": "Estados Unidos",
-        "rarity": "comun",
-        "aliases": [
-          "USA",
-          "EEUU",
-          "Team USA"
-        ]
-      },
-      {
-        "name": "España",
-        "rarity": "comun",
-        "aliases": [
-          "Espana",
-          "Spain"
-        ]
-      },
-      {
-        "name": "Alemania",
-        "rarity": "raro",
-        "aliases": [
-          "Germany"
-        ]
-      },
-      {
-        "name": "Yugoslavia",
-        "rarity": "super_raro"
-      },
-      {
-        "name": "Unión Soviética",
-        "rarity": "super_raro",
-        "aliases": [
-          "URSS",
-          "Union Sovietica",
-          "USSR"
-        ]
-      },
-      {
-        "name": "Argentina",
-        "rarity": "especial"
-      },
-      {
-        "name": "Brasil",
-        "rarity": "legendaria",
-        "aliases": [
-          "Brazil"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "bas-016",
-    "sport": "basketball",
-    "prompt": "Nombra un entrenador campeón de la NBA (1990–2025)",
+    "prompt": "Nombra un entrenador campeón de la NBA (1980–2025)",
     "answers": [
       {
         "name": "Phil Jackson",
-        "rarity": "comun",
-        "aliases": [
-          "Jackson",
-          "Zen Master"
-        ]
+        "rarity": "comun"
       },
       {
         "name": "Gregg Popovich",
-        "rarity": "comun",
         "aliases": [
           "Popovich",
           "Pop"
-        ]
-      },
-      {
-        "name": "Steve Kerr",
-        "rarity": "comun",
-        "aliases": [
-          "Kerr"
-        ]
-      },
-      {
-        "name": "Erik Spoelstra",
-        "rarity": "comun",
-        "aliases": [
-          "Spoelstra",
-          "Spo"
-        ]
+        ],
+        "rarity": "comun"
       },
       {
         "name": "Pat Riley",
-        "rarity": "raro",
         "aliases": [
           "Riley"
-        ]
+        ],
+        "rarity": "comun"
+      },
+      {
+        "name": "Steve Kerr",
+        "aliases": [
+          "Kerr"
+        ],
+        "rarity": "raro"
+      },
+      {
+        "name": "Erik Spoelstra",
+        "aliases": [
+          "Spoelstra",
+          "Spo"
+        ],
+        "rarity": "raro"
       },
       {
         "name": "Doc Rivers",
-        "rarity": "raro",
-        "aliases": [
-          "Rivers"
-        ]
-      },
-      {
-        "name": "Tyronn Lue",
-        "rarity": "raro",
-        "aliases": [
-          "Lue",
-          "Ty Lue"
-        ]
-      },
-      {
-        "name": "Joe Mazzulla",
-        "rarity": "raro",
-        "aliases": [
-          "Mazzulla"
-        ]
-      },
-      {
-        "name": "Michael Malone",
-        "rarity": "raro",
-        "aliases": [
-          "Malone"
-        ]
-      },
-      {
-        "name": "Mark Daigneault",
-        "rarity": "super_raro",
-        "aliases": [
-          "Daigneault"
-        ]
-      },
-      {
-        "name": "Nick Nurse",
-        "rarity": "super_raro",
-        "aliases": [
-          "Nurse"
-        ]
-      },
-      {
-        "name": "Frank Vogel",
-        "rarity": "super_raro",
-        "aliases": [
-          "Vogel"
-        ]
-      },
-      {
-        "name": "Mike Budenholzer",
-        "rarity": "super_raro",
-        "aliases": [
-          "Budenholzer",
-          "Bud"
-        ]
-      },
-      {
-        "name": "Rick Carlisle",
-        "rarity": "super_raro",
-        "aliases": [
-          "Carlisle"
-        ]
-      },
-      {
-        "name": "Rudy Tomjanovich",
-        "rarity": "especial",
-        "aliases": [
-          "Tomjanovich",
-          "Rudy T"
-        ]
-      },
-      {
-        "name": "Larry Brown",
-        "rarity": "especial"
+        "rarity": "raro"
       },
       {
         "name": "Chuck Daly",
-        "rarity": "legendaria",
         "aliases": [
           "Daly"
-        ]
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Rudy Tomjanovich",
+        "aliases": [
+          "Tomjanovich",
+          "Rudy T"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Tyronn Lue",
+        "aliases": [
+          "Ty Lue",
+          "Lue"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Larry Brown",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Rick Carlisle",
+        "aliases": [
+          "Carlisle"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Nick Nurse",
+        "aliases": [
+          "Nurse"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Frank Vogel",
+        "aliases": [
+          "Vogel"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Mike Budenholzer",
+        "aliases": [
+          "Budenholzer"
+        ],
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Michael Malone",
+        "rarity": "super_raro"
+      },
+      {
+        "name": "Joe Mazzulla",
+        "aliases": [
+          "Mazzulla"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Mark Daigneault",
+        "aliases": [
+          "Daigneault"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "K.C. Jones",
+        "aliases": [
+          "KC Jones"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Billy Cunningham",
+        "rarity": "especial"
+      },
+      {
+        "name": "Bill Fitch",
+        "aliases": [
+          "Fitch"
+        ],
+        "rarity": "especial"
+      },
+      {
+        "name": "Paul Westhead",
+        "aliases": [
+          "Westhead"
+        ],
+        "rarity": "legendaria"
       }
     ]
   }
