@@ -1,4 +1,4 @@
-export type SportId = 'futbol' | 'beisbol' | 'basketball';
+export type SportId = 'futbol' | 'beisbol' | 'basketball' | 'nfl';
 
 export type Rarity = 'comun' | 'raro' | 'super_raro' | 'especial' | 'legendaria';
 

@@ -70,6 +70,21 @@ export const SPORTS: Record<SportId, SportConfig> = {
     scoreNoun: { one: 'canasta', many: 'canastas' },
     specialMoves: { especial: '¡SPIN MOVE!', legendaria: '¡CLAVADA!' },
   },
+  nfl: {
+    id: 'nfl',
+    name: 'Fútbol Americano',
+    emoji: '🏈',
+    rarityLabels: { ...BASE_LABELS, especial: 'Pro Bowl', legendaria: 'Hall of Fame' },
+    track: 'distance',
+    // Yardas desde tu propia línea de gol; 100 = touchdown. Tras anotar sales de tu 25.
+    length: 100,
+    restart: 25,
+    gains: { comun: 12, raro: 20, super_raro: 30, especial: 45, legendaria: 65 },
+    unit: (n) => (n === 1 ? '1 yarda' : `${n} yardas`),
+    scoreLabel: '¡TOUCHDOWN!',
+    scoreNoun: { one: 'touchdown', many: 'touchdowns' },
+    specialMoves: { especial: '¡STIFF ARM!', legendaria: '¡HURDLE!' },
+  },
 };
 
 export const SPORT_IDS = Object.keys(SPORTS) as SportId[];

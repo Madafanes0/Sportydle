@@ -6,7 +6,7 @@ const rubik = Rubik({ subsets: ['latin'], variable: '--font-main', display: 'swa
 
 export const metadata: Metadata = {
   title: 'Sportydle',
-  description: 'Trivia deportiva diaria: cada respuesta rara hace avanzar a tu jugador. Fútbol, béisbol y basketball.',
+  description: 'Trivia deportiva diaria: cada respuesta rara hace avanzar a tu jugador. Fútbol, béisbol, basketball y fútbol americano.',
 };
 
 export const viewport: Viewport = {

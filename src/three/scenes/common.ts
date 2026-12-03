@@ -15,6 +15,8 @@ export interface Frame {
   pose: Pose;
   ball: V3 | null;
   bat?: boolean;
+  /** Otro jugador en escena (el defensa en fútbol americano). */
+  rival?: { pos: V3; facing: number; pose: Pose; bodyPitch?: number; lift?: number };
   cam: { pos: V3; look: V3 };
   /** Velocidad de la cámara (más alto = la sigue más pegada). */
   camSpeed?: number;

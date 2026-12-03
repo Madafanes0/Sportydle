@@ -11,6 +11,10 @@ export interface Kit {
   skin: string;
   hair: string;
   cap?: string;
+  /** Casco de fútbol americano (color del casco y de la máscara). */
+  helmet?: { shell: string; mask: string };
+  /** Hombreras bajo el jersey (fútbol americano). */
+  pads?: boolean;
 }
 
 export interface Player {
@@ -62,6 +66,13 @@ export function createPlayer(kit: Kit): Player {
   const stripe = part(new THREE.BoxGeometry(0.39, 0.08, 0.35), kit.jerseyDark, torso, [0, 0.22, 0]);
   stripe.scale.set(1, 1, 1);
   part(capsule(0.055, 0.06), kit.skin, torso, [0, 0.6, 0]); // cuello
+  if (kit.pads) {
+    // Hombreras: un bloque ancho y redondeado sobre los hombros.
+    const pads = part(capsule(0.13, 0.36), kit.jersey, torso, [0, 0.5, 0]);
+    pads.rotation.z = Math.PI / 2;
+    pads.scale.set(1, 1, 1.35);
+    part(new THREE.BoxGeometry(0.5, 0.06, 0.36), kit.jerseyDark, torso, [0, 0.46, 0]);
+  }
 
   // Cabeza
   const head = new THREE.Group();
@@ -69,8 +80,18 @@ export function createPlayer(kit: Kit): Player {
   torso.add(head);
   part(new THREE.SphereGeometry(0.135, 14, 12), kit.skin, head, [0, 0.11, 0]);
   const hairGeo = new THREE.SphereGeometry(0.145, 14, 8, 0, Math.PI * 2, 0, Math.PI * 0.55);
+  if (kit.helmet) {
+    // Casco: casi una esfera completa, con franja central y máscara de barras.
+    const shellGeo = new THREE.SphereGeometry(0.175, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.78);
+    const shell = part(shellGeo, kit.helmet.shell, head, [0, 0.12, -0.01]);
+    shell.rotation.x = -0.35;
+    part(new THREE.BoxGeometry(0.035, 0.03, 0.34), kit.jerseyDark, head, [0, 0.29, -0.01]);
+    for (const y of [0.06, 0.12]) part(new THREE.BoxGeometry(0.22, 0.018, 0.018), kit.helmet.mask, head, [0, y, 0.17]);
+    for (const x of [-0.06, 0.06]) part(new THREE.BoxGeometry(0.018, 0.1, 0.018), kit.helmet.mask, head, [x, 0.09, 0.172]);
+  }
   const hair = part(hairGeo, kit.cap ?? kit.hair, head, [0, 0.13, -0.01]);
   hair.rotation.x = -0.25;
+  hair.visible = !kit.helmet;
   if (kit.cap) {
     // visera
     part(new THREE.BoxGeometry(0.2, 0.025, 0.14), kit.cap, head, [0, 0.17, 0.15]);
@@ -135,7 +156,7 @@ export function createPlayer(kit: Kit): Player {
   return { root, body, rightHand: R.hand, leftHand: L.hand, rightFoot: RL.foot, apply };
 }
 
-export const KITS: Record<'futbol' | 'beisbol' | 'basketball', Kit> = {
+export const KITS: Record<'futbol' | 'beisbol' | 'basketball' | 'nfl' | 'nflDefense', Kit> = {
   futbol: {
     jersey: '#e8394a',
     jerseyDark: '#a81d33',
@@ -163,5 +184,27 @@ export const KITS: Record<'futbol' | 'beisbol' | 'basketball', Kit> = {
     boots: '#f6f1e7',
     skin: '#8d5a3b',
     hair: '#141018',
+  },
+  nfl: {
+    jersey: '#1f3a8b',
+    jerseyDark: '#f5b82e',
+    shorts: '#f2efe6',
+    socks: '#1f3a8b',
+    boots: '#1b1b24',
+    skin: '#7a4a2e',
+    hair: '#141018',
+    helmet: { shell: '#1f3a8b', mask: '#d9d6e6' },
+    pads: true,
+  },
+  nflDefense: {
+    jersey: '#c8283a',
+    jerseyDark: '#f6f1e7',
+    shorts: '#f6f1e7',
+    socks: '#c8283a',
+    boots: '#1b1b24',
+    skin: '#d99a6c',
+    hair: '#2b1a12',
+    helmet: { shell: '#c8283a', mask: '#2a2238' },
+    pads: true,
   },
 };

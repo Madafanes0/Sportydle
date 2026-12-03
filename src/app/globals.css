@@ -39,6 +39,11 @@
   --sport: #f08a24;
   --sport-2: #a3480f;
 }
+[data-sport='nfl'] {
+  --legend: #ffcf3f;
+  --sport: #c8283a;
+  --sport-2: #6e1220;
+}
 
 html,
 body {

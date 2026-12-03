@@ -7,6 +7,7 @@ import type { SportId } from '@/game/types';
 import { BASES } from './scenes/beisbol';
 import { GOAL_X } from './scenes/futbol';
 import { RIM } from './scenes/basketball';
+import { END_LINE, FIELD_WIDTH, GOAL_LINE } from './scenes/nfl';
 import { canvasTexture, OUTLINE, rng, toon } from './toon';
 
 /* ---------- Piezas compartidas ---------- */
@@ -485,7 +486,146 @@ function BasketballWorld() {
   );
 }
 
+/* ---------- Fútbol americano ---------- */
+
+/** Campo de 120 x 53.3 yardas a 10 px por yarda: rayas cada 5, números cada 10, zonas de anotación. */
+function gridironTexture() {
+  const PX = 10;
+  const W = 120 * PX;
+  const H = Math.round(53.33 * PX);
+  return canvasTexture(W, H, (ctx) => {
+    const r = rng(11);
+    // Franjas de pasto cada 5 yardas
+    for (let i = 0; i < 24; i++) {
+      ctx.fillStyle = i % 2 ? '#3d9a4a' : '#45a853';
+      ctx.fillRect(i * 5 * PX, 0, 5 * PX + 1, H);
+    }
+    for (let i = 0; i < 12000; i++) {
+      ctx.fillStyle = r() < 0.5 ? 'rgba(20,70,30,0.16)' : 'rgba(170,230,140,0.1)';
+      ctx.fillRect(r() * W, r() * H, 3, 3);
+    }
+    // Zonas de anotación
+    for (const [x, color, text] of [
+      [0, '#1f3a8b', 'SPORTYDLE'],
+      [110 * PX, '#c8283a', 'TOUCHDOWN'],
+    ] as const) {
+      ctx.fillStyle = color;
+      ctx.fillRect(x, 0, 10 * PX, H);
+      ctx.save();
+      ctx.translate(x + 5 * PX, H / 2);
+      // Se lee de frente desde el campo, mirando hacia la línea de fondo.
+      ctx.rotate(x === 0 ? -Math.PI / 2 : Math.PI / 2);
+      ctx.fillStyle = 'rgba(255,255,255,0.9)';
+      ctx.font = `900 ${6 * PX}px sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, 0, 0);
+      ctx.restore();
+    }
+    ctx.fillStyle = '#f4f7ef';
+    // Líneas cada 5 yardas (incluye líneas de gol y de fondo)
+    for (let y = 0; y <= 120; y += 5) {
+      if (y === 5 || y === 115) continue;
+      ctx.fillRect(y * PX - 2, 0, 4, H);
+    }
+    // Hash marks cada yarda
+    for (let y = 11; y < 110; y++) {
+      for (const hy of [2, 0.4 * 53.33, 0.6 * 53.33, 53.33 - 2]) ctx.fillRect(y * PX - 1, hy * PX - 4, 2, 8);
+    }
+    // Bordes laterales
+    ctx.fillRect(0, 0, W, 4);
+    ctx.fillRect(0, H - 4, W, 4);
+    // Números: 10, 20, 30, 40, 50, 40...
+    ctx.font = `700 ${2.2 * PX}px sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (let y = 20; y <= 100; y += 10) {
+      const n = String(y <= 60 ? y - 10 : 110 - y);
+      const x = y * PX;
+      ctx.fillText(n, x, 9 * PX);
+      ctx.save();
+      ctx.translate(x, H - 9 * PX);
+      ctx.rotate(Math.PI);
+      ctx.fillText(n, 0, 0);
+      ctx.restore();
+    }
+  });
+}
+
+function Goalpost({ x, dir }: { x: number; dir: 1 | -1 }) {
+  const yellow = toon('#f5c518');
+  return (
+    <group position={[x, 0, 0]}>
+      {/* Poste con cuello hacia el campo */}
+      <mesh position={[dir * 1.8, 1.6, 0]} material={yellow} castShadow>
+        <cylinderGeometry args={[0.12, 0.12, 3.2, 10]} />
+      </mesh>
+      <mesh position={[dir * 0.9, 3.05, 0]} rotation={[0, 0, Math.PI / 2]} material={yellow}>
+        <cylinderGeometry args={[0.09, 0.09, 1.8, 8]} />
+      </mesh>
+      {/* Travesaño y postes verticales */}
+      <mesh position={[0, 3.05, 0]} rotation={[Math.PI / 2, 0, 0]} material={yellow}>
+        <cylinderGeometry args={[0.08, 0.08, 5.64, 8]} />
+      </mesh>
+      {[-2.82, 2.82].map((z) => (
+        <mesh key={z} position={[0, 3.05 + 4.6, z]} material={yellow} castShadow>
+          <cylinderGeometry args={[0.06, 0.06, 9.2, 8]} />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
+function NflWorld() {
+  const tex = useMemo(() => gridironTexture(), []);
+  return (
+    <group>
+      <Sky top="#20306e" bottom="#ff9e6b" />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+        <planeGeometry args={[END_LINE * 2, FIELD_WIDTH]} />
+        <meshToonMaterial map={tex} gradientMap={toon('#fff').gradientMap} />
+      </mesh>
+      {/* Borde fuera del campo */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]} receiveShadow>
+        <planeGeometry args={[150, 100]} />
+        <meshToonMaterial color="#2c7d3a" gradientMap={toon('#fff').gradientMap} />
+      </mesh>
+      <Goalpost x={END_LINE} dir={-1} />
+      <Goalpost x={-END_LINE} dir={1} />
+      {/* Pylons naranjas en las esquinas de las zonas de anotación */}
+      {[GOAL_LINE, END_LINE, -GOAL_LINE, -END_LINE].flatMap((x) =>
+        [FIELD_WIDTH / 2, -FIELD_WIDTH / 2].map((z) => (
+          <mesh key={`${x}${z}`} position={[x, 0.23, z]} material={toon('#ff7a1a')}>
+            <boxGeometry args={[0.1, 0.46, 0.1]} />
+          </mesh>
+        )),
+      )}
+      <Stand position={[0, 6, -38]} size={[130, 13, 16]} seed={21} />
+      <Stand position={[0, 6, 38]} size={[130, 13, 16]} rotation={Math.PI} seed={22} />
+      <Stand position={[74, 6, 0]} size={[80, 13, 16]} rotation={-Math.PI / 2} seed={23} />
+      <Stand position={[-74, 6, 0]} size={[80, 13, 16]} rotation={Math.PI / 2} seed={24} />
+      {/* Torres de luces */}
+      {[
+        [55, 34],
+        [-55, 34],
+        [55, -34],
+        [-55, -34],
+      ].map(([x, z]) => (
+        <group key={`${x}${z}`} position={[x, 0, z]}>
+          <mesh position={[0, 13, 0]} material={toon('#3a3150')}>
+            <boxGeometry args={[0.5, 26, 0.5]} />
+          </mesh>
+          <mesh position={[0, 26.5, 0]} material={toon('#fff6c8')}>
+            <boxGeometry args={[4, 2, 0.6]} />
+          </mesh>
+        </group>
+      ))}
+    </group>
+  );
+}
+
 export function World({ sport }: { sport: SportId }) {
+  if (sport === 'nfl') return <NflWorld />;
   if (sport === 'beisbol') return <BeisbolWorld />;
   if (sport === 'basketball') return <BasketballWorld />;
   return <FutbolWorld />;
@@ -496,4 +636,5 @@ export const FOG: Record<SportId, { color: string; near: number; far: number }> 
   futbol: { color: '#b7a8f0', near: 60, far: 190 },
   beisbol: { color: '#f0b08c', near: 90, far: 260 },
   basketball: { color: '#2a2040', near: 25, far: 70 },
+  nfl: { color: '#c48aa0', near: 60, far: 200 },
 };

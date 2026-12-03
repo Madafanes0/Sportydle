@@ -87,7 +87,7 @@ export default function App() {
               <span className="gradient-text">SPORTY</span>DLE
             </>
           ) : (
-            <span className="text-base text-muted">⚽ ⚾ 🏀</span>
+            <span className="text-base text-muted">⚽ ⚾ 🏀 🏈</span>
           )}
         </button>
         <div className="flex items-center gap-4">

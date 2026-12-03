@@ -132,6 +132,11 @@ describe('run', () => {
     expect(next.progress).toBe(cfg.restart);
   });
 
+  it('en fútbol americano anota al llegar a 100 yardas y sale de su 25', () => {
+    expect(advance('nfl', 25, 'comun')).toMatchObject({ to: 37, scored: false });
+    expect(advance('nfl', 40, 'legendaria')).toMatchObject({ to: 100, scored: true, after: 25 });
+  });
+
   it('en béisbol avanza bases según la rareza', () => {
     expect(advance('beisbol', 0, 'comun')).toMatchObject({ to: 1, scored: false });
     expect(advance('beisbol', 0, 'super_raro')).toMatchObject({ to: 3, scored: false });
@@ -217,6 +222,8 @@ describe('rareza', () => {
     expect(rarityLabel('especial', 'futbol')).toBe('Puskás');
     expect(rarityLabel('legendaria', 'beisbol')).toBe('Home Run');
     expect(rarityLabel('legendaria', 'basketball')).toBe('Gol de Campo');
+    expect(rarityLabel('legendaria', 'nfl')).toBe('Hall of Fame');
+    expect(rarityLabel('especial', 'nfl')).toBe('Pro Bowl');
     expect(rarityLabel('super_raro', 'futbol')).toBe('Super Raro');
   });
 

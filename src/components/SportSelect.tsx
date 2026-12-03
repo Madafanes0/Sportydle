@@ -20,7 +20,7 @@ export function SportSelect({
   onPick: (sport: SportId, mode: 'daily' | 'practice') => void;
 }) {
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 pb-16">
+    <div className="mx-auto w-full max-w-7xl px-4 pb-16">
       <section className="mb-10 text-center">
         <h1 className="hd-title text-5xl font-bold sm:text-7xl">
           <span className="gradient-text">SPORTY</span>DLE
@@ -30,7 +30,7 @@ export function SportSelect({
         </p>
       </section>
 
-      <div className="grid gap-8 md:grid-cols-3">
+      <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-4">
         {SPORT_IDS.map((id) => {
           const s = SPORTS[id];
           const st = stats[id];
@@ -47,7 +47,7 @@ export function SportSelect({
                 <div className="anim-glow">
                   <SportIcon sport={id} size={72} />
                 </div>
-                <h2 className="hd-title text-3xl font-bold">{s.name}</h2>
+                <h2 className="hd-title text-center text-3xl font-bold">{s.name}</h2>
               </div>
 
               <div className="flex flex-1 flex-col gap-4 p-5">
@@ -90,8 +90,9 @@ export function SportSelect({
         <ul className="list-inside list-disc space-y-1">
           <li>Cada pregunta es distinta. Das una sola respuesta.</li>
           <li>Entre más rara la respuesta, más avanza tu jugador. Al llegar a la meta anotas.</li>
-          <li>Las rarezas altas activan jugadas especiales: rabona, flick up de tacón, deslizada, clavada…</li>
-          <li>Tienes 3 vidas: cada respuesta incorrecta quita una.</li>
+          <li>Las rarezas altas activan jugadas especiales: rabona, flick up de tacón, home run, clavada, hurdle…</li>
+          <li>Si tu respuesta no está en la lista, sigue intentando: tienes 20 segundos por pregunta.</li>
+          <li>Tienes 3 vidas: se pierde una cada vez que se acaba el tiempo.</li>
         </ul>
       </section>
     </div>

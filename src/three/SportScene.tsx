@@ -10,6 +10,7 @@ import { basketballDirector } from './scenes/basketball';
 import { beisbolDirector } from './scenes/beisbol';
 import type { Clip, Frame, SceneEvent, SportDirector } from './scenes/common';
 import { futbolDirector } from './scenes/futbol';
+import { nflDirector } from './scenes/nfl';
 import { OUTLINE, canvasTexture, toon } from './toon';
 
 /**
@@ -23,6 +24,7 @@ const DIRECTORS: Record<SportId, SportDirector> = {
   futbol: futbolDirector,
   beisbol: beisbolDirector,
   basketball: basketballDirector,
+  nfl: nflDirector,
 };
 
 export type Banner = { text: string; tone: 'trick' | 'score' | 'bad' };
@@ -90,6 +92,16 @@ function ballTexture(sport: SportId) {
         ctx.fillRect(x, 10 + Math.sin(x / 10) * 5, 2, 2);
         ctx.fillRect(x, 20 - Math.sin(x / 10) * 5, 2, 2);
       }
+    } else if (sport === 'nfl') {
+      // Balón ovalado: el eje largo es el eje y de la esfera (se estira en y).
+      ctx.fillStyle = '#7a3e1c';
+      ctx.fillRect(0, 0, 64, 32);
+      ctx.fillStyle = '#5c2c12';
+      for (const x of [0, 16, 32, 48]) ctx.fillRect(x, 0, 1, 32);
+      // Agujetas en una sola costura
+      ctx.fillStyle = '#f6f1e7';
+      ctx.fillRect(15, 9, 2, 14);
+      for (let y = 10; y < 23; y += 2.4) ctx.fillRect(13, y, 6, 1.2);
     } else {
       ctx.fillStyle = '#e8702a';
       ctx.fillRect(0, 0, 64, 32);
@@ -101,7 +113,7 @@ function ballTexture(sport: SportId) {
   });
 }
 
-const BALL_RADIUS: Record<SportId, number> = { futbol: 0.11, beisbol: 0.075, basketball: 0.12 };
+const BALL_RADIUS: Record<SportId, number> = { futbol: 0.11, beisbol: 0.075, basketball: 0.12, nfl: 0.09 };
 
 function Actor({
   sport,
@@ -130,9 +142,23 @@ function Actor({
     mesh.castShadow = true;
     const outline = new THREE.Mesh(geo, OUTLINE);
     outline.scale.setScalar(1.15);
+    if (sport === 'nfl') {
+      // Ovalado: se estira en y y se acuesta para que el eje largo quede en z del grupo.
+      const spin = new THREE.Group();
+      mesh.scale.set(1, 1.7, 1);
+      outline.scale.set(1.15, 1.7 * 1.08, 1.15);
+      spin.add(mesh, outline);
+      spin.rotation.x = Math.PI / 2;
+      spin.name = 'spin';
+      g.add(spin);
+      return g;
+    }
     g.add(mesh, outline);
     return g;
   }, [sport]);
+
+  // Defensa rival (solo fútbol americano).
+  const rival = useMemo(() => (sport === 'nfl' ? createPlayer(KITS.nflDefense) : null), [sport]);
 
   // Bate (solo béisbol), en la mano derecha.
   const bat = useMemo(() => {
@@ -220,6 +246,16 @@ function Actor({
     player.body.rotation.x = frame.bodyPitch ?? 0;
     player.apply(frame.pose);
     bat.visible = !!frame.bat;
+    if (rival) {
+      rival.root.visible = !!frame.rival;
+      if (frame.rival) {
+        const o = frame.rival;
+        rival.root.position.set(o.pos[0], o.pos[1] + (o.lift ?? 0), o.pos[2]);
+        rival.root.rotation.y = o.facing;
+        rival.body.rotation.x = o.bodyPitch ?? 0;
+        rival.apply(o.pose);
+      }
+    }
 
     // Balón (rueda según lo que se mueve)
     if (frame.ball) {
@@ -227,7 +263,15 @@ function Actor({
       const r = BALL_RADIUS[sport];
       const next = new THREE.Vector3(...frame.ball);
       const d = next.distanceTo(s.lastBall);
-      if (d < 3) {
+      if (sport === 'nfl') {
+        // El ovalado apunta hacia donde va; en el aire gira en espiral.
+        if (d > 0.002 && d < 3) {
+          const dir = next.clone().sub(s.lastBall).normalize();
+          ball.lookAt(next.clone().add(dir));
+        } else if (d <= 0.002) ball.rotation.set(0, frame.facing, 0);
+        const spin = ball.getObjectByName('spin');
+        if (spin && next.y > 1.4) spin.rotation.y += dt * 18;
+      } else if (d < 3) {
         ball.rotation.x += (d / r) * 0.6;
         ball.rotation.z -= (d / r) * 0.3;
       }
@@ -275,6 +319,7 @@ function Actor({
         shadow-bias={-0.0008}
       />
       <primitive object={player.root} />
+      {rival && <primitive object={rival.root} />}
       <primitive object={ball} />
     </>
   );

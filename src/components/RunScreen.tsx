@@ -217,7 +217,7 @@ export function RunScreen({
             {cfg.track === 'bases' &&
               [1, 2, 3].map((b) => <div key={b} className="absolute inset-y-0 w-[3px] bg-black/60" style={{ left: `${(b / 4) * 100}%` }} />)}
           </div>
-          <span className="hd-title text-sm">{cfg.track === 'bases' ? 'HOME' : 'META'}</span>
+          <span className="hd-title text-sm">{cfg.track === 'bases' ? 'HOME' : sport === 'nfl' ? 'END ZONE' : 'META'}</span>
         </div>
 
         {banner && (
@@ -274,7 +274,7 @@ export function RunScreen({
                 aria-label="Tu respuesta"
               />
               <button className="hd-btn shrink-0" type="submit" disabled={!text.trim()}>
-                {cfg.track === 'bases' ? 'Batear' : sport === 'futbol' ? 'Patear' : 'Tirar'}
+                {cfg.track === 'bases' ? 'Batear' : sport === 'futbol' ? 'Patear' : sport === 'nfl' ? 'Correr' : 'Tirar'}
               </button>
             </form>
             {miss ? (

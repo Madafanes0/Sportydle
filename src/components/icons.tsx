@@ -47,6 +47,26 @@ export function SportIcon({ sport, size = 56 }: { sport: SportId; size?: number 
       </svg>
     );
   }
+  if (sport === 'nfl') {
+    return (
+      <svg {...common}>
+        <defs>
+          <radialGradient id={`g${id}`} cx="35%" cy="30%" r="75%">
+            <stop offset="0" stopColor="#c47a45" />
+            <stop offset="0.65" stopColor="#8a4520" />
+            <stop offset="1" stopColor="#4e2410" />
+          </radialGradient>
+        </defs>
+        <g transform="rotate(-35 16 16)">
+          <ellipse cx="16" cy="17" rx="14" ry="9" fill="#0b0814" />
+          <ellipse cx="16" cy="16" rx="13" ry="8" fill={`url(#g${id})`} />
+          <path d="M5 12 V20 M27 12 V20" stroke="#f6f1e7" strokeWidth="1.6" />
+          <path d="M11 16 H21" stroke="#f6f1e7" strokeWidth="1.4" />
+          <path d="M12 14 V18 M14 14 V18 M16 14 V18 M18 14 V18 M20 14 V18" stroke="#f6f1e7" strokeWidth="1" />
+        </g>
+      </svg>
+    );
+  }
   return (
     <svg {...common}>
       <defs>
