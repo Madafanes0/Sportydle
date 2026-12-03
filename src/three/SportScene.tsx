@@ -13,10 +13,11 @@ import { futbolDirector } from './scenes/futbol';
 import { OUTLINE, canvasTexture, toon } from './toon';
 
 /**
- * Resolución interna del canvas respecto al tamaño en pantalla. Con 0.5 cada
- * píxel del render ocupa 2x2 píxeles CSS: bordes pixeleados, sombreado suave.
+ * Resolución máxima del render (píxeles de render por píxel CSS). Con 1.5 y
+ * antialias la imagen se ve limpia sin cargar de más las pantallas retina.
+ * Bájalo (p. ej. 0.5) y usa `image-rendering: pixelated` para un look retro.
  */
-export const PIXEL_RATIO = 0.5;
+export const PIXEL_RATIO = 1.5;
 
 const DIRECTORS: Record<SportId, SportDirector> = {
   futbol: futbolDirector,
@@ -32,6 +33,7 @@ export function SportScene({
   event,
   onDone,
   onBanner,
+  onReady,
 }: {
   sport: SportId;
   /** Posición actual (se usa al montar y cuando no hay animación). */
@@ -39,16 +41,18 @@ export function SportScene({
   event: SceneEvent | null;
   onDone: (eventId: number) => void;
   onBanner: (banner: Banner) => void;
+  /** Se llama una vez, cuando la escena ya dibujó su primer cuadro. */
+  onReady?: () => void;
 }) {
   const fog = FOG[sport];
   return (
     <Canvas
       key={sport}
-      dpr={PIXEL_RATIO}
+      dpr={[1, PIXEL_RATIO]}
       shadows
-      gl={{ antialias: false, powerPreference: 'high-performance' }}
+      gl={{ antialias: true, powerPreference: 'high-performance' }}
       camera={{ fov: 42, near: 0.1, far: 800, position: [0, 5, -10] }}
-      style={{ imageRendering: 'pixelated', width: '100%', height: '100%' }}
+      style={{ width: '100%', height: '100%' }}
       onCreated={({ gl }) => {
         gl.toneMapping = THREE.ACESFilmicToneMapping;
         gl.toneMappingExposure = 1.05;
@@ -58,7 +62,7 @@ export function SportScene({
       <fog attach="fog" args={[fog.color, fog.near, fog.far]} />
       <hemisphereLight args={['#e6ecff', '#4a3a5a', sport === 'basketball' ? 1.1 : 0.9]} />
       <World sport={sport} />
-      <Actor sport={sport} progress={progress} event={event} onDone={onDone} onBanner={onBanner} />
+      <Actor sport={sport} progress={progress} event={event} onDone={onDone} onBanner={onBanner} onReady={onReady} />
     </Canvas>
   );
 }
@@ -105,12 +109,14 @@ function Actor({
   event,
   onDone,
   onBanner,
+  onReady,
 }: {
   sport: SportId;
   progress: number;
   event: SceneEvent | null;
   onDone: (id: number) => void;
   onBanner: (b: Banner) => void;
+  onReady?: () => void;
 }) {
   const director = DIRECTORS[sport];
   const player = useMemo(() => createPlayer(KITS[sport]), [sport]);
@@ -131,14 +137,17 @@ function Actor({
   // Bate (solo béisbol), en la mano derecha.
   const bat = useMemo(() => {
     const g = new THREE.Group();
-    const geo = new THREE.CylinderGeometry(0.035, 0.02, 0.85, 10);
-    geo.translate(0, 0.42, 0);
+    const geo = new THREE.CylinderGeometry(0.04, 0.019, 0.86, 12);
+    // El mango queda en la mano y el barril sale hacia +y.
+    geo.translate(0, 0.36, 0);
     const mesh = new THREE.Mesh(geo, toon('#c8915a'));
     mesh.castShadow = true;
     const outline = new THREE.Mesh(geo, OUTLINE);
     outline.scale.set(1.25, 1.02, 1.25);
     g.add(mesh, outline);
-    g.rotation.set(-0.4, 0, 0);
+    // En la mano, el antebrazo apunta a -y local: el bate sigue esa dirección,
+    // inclinado hacia atrás (sobre el hombro) en la postura de bateo.
+    g.rotation.set(Math.PI - 0.55, 0, 0);
     g.visible = false;
     return g;
   }, []);
@@ -163,8 +172,9 @@ function Actor({
     camReady: false,
     lastBall: new THREE.Vector3(),
   });
-  const callbacks = useRef({ onDone, onBanner });
-  callbacks.current = { onDone, onBanner };
+  const callbacks = useRef({ onDone, onBanner, onReady });
+  callbacks.current = { onDone, onBanner, onReady };
+  const ready = useRef(false);
 
   // Mientras no hay animación, la posición sigue a la del juego (p. ej. al cargar un run guardado).
   useEffect(() => {
@@ -184,6 +194,10 @@ function Actor({
   useFrame((three, dt) => {
     const s = state.current;
     const now = three.clock.elapsedTime;
+    if (!ready.current) {
+      ready.current = true;
+      callbacks.current.onReady?.();
+    }
 
     // Avanza la cola de clips.
     if (s.clip && now - s.clipStart >= s.clip.duration) s.clip = null;

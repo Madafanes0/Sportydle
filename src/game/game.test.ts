@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { QUESTIONS } from '@/data';
 import { dailyQuestionIds, dateKey, dayNumber, hashString, practiceQuestionIds, seededShuffle } from './dailySeed';
-import { DAILY_LENGTH, MAX_LIVES, advance, answer, currentQuestionId, endRun, newRun, rarestAnswers, shareText } from './run';
+import { DAILY_LENGTH, MAX_LIVES, QUESTION_SECONDS, advance, answer, currentQuestionId, endRun, newRun, rarestAnswers, secondsLeft, shareText, startClock, timeout } from './run';
 import { findAnswer, levenshtein, normalize } from './matching';
 import { RARITY_ORDER, rarityFromPercent, rarityLabel } from './rarity';
 import { SPORTS, SPORT_IDS } from './sports';
@@ -110,7 +110,7 @@ describe('run', () => {
     expect(currentQuestionId(run)).toBe('t-1');
     run = answer(run, at(run), 'messi').run;
     expect(currentQuestionId(run)).toBe('t-2');
-    run = answer(run, at(run), 'nadie').run;
+    run = timeout(run, at(run)).run;
     expect(currentQuestionId(run)).toBe('t-3');
   });
 
@@ -139,17 +139,42 @@ describe('run', () => {
     expect(advance('beisbol', 0, 'legendaria')).toMatchObject({ scored: true });
   });
 
-  it('un error quita vida y no avanza', () => {
+  it('una respuesta que no está no castiga y sigues en la misma pregunta', () => {
     const run = newRun('futbol', 'practice', ['t-1', 't-2']);
     const { run: next, event } = answer(run, sample, 'Neymar');
-    expect(event.kind).toBe('wrong');
+    expect(event).toMatchObject({ kind: 'wrong', repeated: false });
+    expect(next.lives).toBe(MAX_LIVES);
+    expect(next.progress).toBe(run.progress);
+    expect(currentQuestionId(next)).toBe('t-1');
+    expect(next.guesses).toEqual(['Neymar']);
+    expect(answer(next, sample, 'neymar ').event).toMatchObject({ kind: 'wrong', repeated: true });
+    // Al acertar, los intentos fallidos quedan en el turno.
+    const done = answer(next, sample, 'messi').run;
+    expect(done.turns[0].misses).toEqual(['Neymar']);
+    expect(done.guesses).toEqual([]);
+  });
+
+  it('el reloj corre 20 segundos por pregunta', () => {
+    const run = startClock(newRun('futbol', 'practice', ['t-1']), 1000);
+    expect(run.deadline).toBe(1000 + QUESTION_SECONDS * 1000);
+    expect(startClock(run, 5000)).toBe(run);
+    expect(secondsLeft(run, 11000)).toBe(QUESTION_SECONDS - 10);
+    expect(secondsLeft(run, 99999)).toBe(0);
+  });
+
+  it('si se acaba el tiempo pierdes una vida y pasas a la siguiente', () => {
+    const run = startClock(newRun('futbol', 'practice', ['t-1', 't-2']), 0);
+    const { run: next, event } = timeout(run, sample);
+    expect(event.kind).toBe('timeout');
     expect(next.lives).toBe(MAX_LIVES - 1);
     expect(next.progress).toBe(run.progress);
+    expect(currentQuestionId(next)).toBe('t-2');
+    expect(next.deadline).toBeNull();
   });
 
   it('sin vidas se termina el run', () => {
     let run = newRun('futbol', 'practice', ['t-1', 't-2', 't-3']);
-    for (let i = 0; i < MAX_LIVES; i++) run = answer(run, at(run), 'zzz' + i).run;
+    for (let i = 0; i < MAX_LIVES; i++) run = timeout(run, at(run)).run;
     expect(run.status).toBe('over');
     expect(answer(run, sample, 'messi').event.kind).toBe('finished');
   });
@@ -178,10 +203,10 @@ describe('run', () => {
   it('genera texto para compartir sin spoilers', () => {
     let run = newRun('futbol', 'daily', ['t-1', 't-2']);
     run = answer(run, at(run), 'messi').run;
-    run = answer(run, at(run), 'nope').run;
+    run = timeout(run, at(run)).run;
     const text = shareText(run, '2026-12-03');
     expect(text).toContain('2026-12-03');
-    expect(text).toContain('⬜❌');
+    expect(text).toContain('⬜⌛');
     expect(text).not.toContain('Messi');
   });
 });

@@ -11,30 +11,110 @@ import { canvasTexture, OUTLINE, rng, toon } from './toon';
 
 /* ---------- Piezas compartidas ---------- */
 
-function crowdTexture(seed: number, base: string) {
+const SKIN = ['#f1c9a5', '#e0ac85', '#c68a5e', '#9c6643', '#6e4429', '#f6dcc4'];
+const HAIR = ['#1c1410', '#3b2516', '#6b4423', '#c9a05a', '#8a8a8a', '#2b1a12'];
+const SHIRTS = ['#e8394a', '#f6f1e7', '#3d7bf0', '#f5b82e', '#24203a', '#6d4bd8', '#e07b39', '#1aa36b', '#e8394a', '#3d7bf0'];
+
+/**
+ * Afición dibujada persona por persona: filas de asientos con cabeza, pelo o gorra,
+ * playera y algunos con los brazos arriba o bufanda. Se dibuja de la fila de atrás
+ * hacia adelante para que las de enfrente tapen a las de atrás.
+ */
+function crowdTexture(seed: number) {
+  const W = 1024;
+  const H = 256;
+  const ROW = 21;
+  const SEAT = 14;
   return canvasTexture(
-    256,
-    64,
+    W,
+    H,
     (ctx) => {
       const r = rng(seed);
-      ctx.fillStyle = base;
-      ctx.fillRect(0, 0, 256, 64);
-      const colors = ['#e8394a', '#f6f1e7', '#3d7bf0', '#f5b82e', '#2a2238', '#6d4bd8', '#e07b39', '#1aa36b'];
-      for (let y = 2; y < 64; y += 6) {
-        for (let x = 1; x < 256; x += 4) {
-          if (r() < 0.82) {
-            ctx.fillStyle = colors[Math.floor(r() * colors.length)];
-            ctx.fillRect(x, y + (r() < 0.5 ? 0 : 1), 3, 4);
+      const pick = <T,>(a: T[]) => a[Math.floor(r() * a.length)];
+      ctx.fillStyle = '#1d1729';
+      ctx.fillRect(0, 0, W, H);
+      for (let y = 0; y < H; y += ROW) {
+        // Escalón y fila de asientos
+        ctx.fillStyle = '#2c2440';
+        ctx.fillRect(0, y + ROW - 5, W, 5);
+        ctx.fillStyle = '#151021';
+        ctx.fillRect(0, y + ROW - 1, W, 1);
+        const offset = (y / ROW) % 2 ? SEAT / 2 : 0;
+        for (let x = offset; x < W; x += SEAT) {
+          const cx = x + SEAT / 2 + (r() - 0.5) * 2;
+          const base = y + ROW - 4;
+          if (r() < 0.1) {
+            // Asiento vacío
+            ctx.fillStyle = '#3d7bf0';
+            ctx.fillRect(cx - 5, base - 7, 10, 7);
+            ctx.fillStyle = '#2a5bb8';
+            ctx.fillRect(cx - 5, base - 2, 10, 2);
+            continue;
+          }
+          const shirt = pick(SHIRTS);
+          const skin = pick(SKIN);
+          const standing = r() < 0.35 ? -3 : 0;
+          const top = base - 12 + standing;
+          // Brazos arriba
+          if (r() < 0.14) {
+            ctx.strokeStyle = shirt;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(cx - 4, top + 3);
+            ctx.lineTo(cx - 7, top - 8);
+            ctx.moveTo(cx + 4, top + 3);
+            ctx.lineTo(cx + 7, top - 8);
+            ctx.stroke();
+            ctx.fillStyle = skin;
+            ctx.beginPath();
+            ctx.arc(cx - 7, top - 9, 1.8, 0, Math.PI * 2);
+            ctx.arc(cx + 7, top - 9, 1.8, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          // Torso
+          ctx.fillStyle = shirt;
+          ctx.beginPath();
+          ctx.roundRect(cx - 5.5, top + 2, 11, base - top - 1, [4, 4, 1, 1]);
+          ctx.fill();
+          if (r() < 0.12) {
+            // Bufanda
+            ctx.fillStyle = pick(['#f5b82e', '#f6f1e7', '#e8394a']);
+            ctx.fillRect(cx - 5.5, top + 2, 11, 2);
+          }
+          // Cabeza
+          ctx.fillStyle = skin;
+          ctx.beginPath();
+          ctx.arc(cx, top - 1.5, 3.6, 0, Math.PI * 2);
+          ctx.fill();
+          // Pelo o gorra
+          if (r() < 0.22) {
+            ctx.fillStyle = pick(['#e8394a', '#1f3a8b', '#24203a', '#f6f1e7']);
+            ctx.beginPath();
+            ctx.arc(cx, top - 2.3, 3.9, Math.PI, 0);
+            ctx.fill();
+            ctx.fillRect(cx - 1, top - 2.6, 5.5, 1.4);
+          } else {
+            ctx.fillStyle = pick(HAIR);
+            ctx.beginPath();
+            ctx.arc(cx, top - 2.2, 3.8, Math.PI * 1.05, Math.PI * 1.95);
+            ctx.fill();
           }
         }
       }
+      // Sombra suave hacia arriba (las filas de atrás quedan bajo el techo)
+      const g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, 'rgba(10,6,20,0.45)');
+      g.addColorStop(0.5, 'rgba(10,6,20,0.08)');
+      g.addColorStop(1, 'rgba(10,6,20,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
     },
-    [6, 1],
+    [3, 1],
   );
 }
 
 function Stand({ position, size, rotation = 0, seed }: { position: [number, number, number]; size: [number, number, number]; rotation?: number; seed: number }) {
-  const tex = useMemo(() => crowdTexture(seed, '#251c35'), [seed]);
+  const tex = useMemo(() => crowdTexture(seed), [seed]);
   const mat = useMemo(() => new THREE.MeshToonMaterial({ map: tex, gradientMap: toon('#fff').gradientMap }), [tex]);
   return (
     <group position={position} rotation={[0, rotation, 0]}>

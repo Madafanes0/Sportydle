@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from 'next';
-import { Pixelify_Sans } from 'next/font/google';
+import { Rubik } from 'next/font/google';
 import './globals.css';
 
-const pixelify = Pixelify_Sans({ subsets: ['latin'], variable: '--font-pixelify', display: 'swap', weight: ['400', '500', '600', '700'] });
+const rubik = Rubik({ subsets: ['latin'], variable: '--font-main', display: 'swap', weight: ['400', '500', '600', '700', '800'] });
 
 export const metadata: Metadata = {
   title: 'Sportydle',
@@ -17,7 +17,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={pixelify.variable}>
+    <html lang="es" className={rubik.variable}>
       <body className="min-h-dvh">
         <div id="app-root">{children}</div>
       </body>

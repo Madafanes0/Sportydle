@@ -7,12 +7,14 @@ import type { Answer, Question, Rarity, SportId } from './types';
  * Un "run" es una secuencia de preguntas DISTINTAS del mismo deporte.
  * En cada pregunta das UNA respuesta: entre más rara, más avanza tu jugador.
  * Al llegar al final de la cancha anotas (gol, carrera, canasta) y vuelves a salir.
- * Una respuesta incorrecta quita una vida. El run termina sin vidas o, en el reto
- * diario, al acabar las preguntas.
+ * Una respuesta que no está no castiga: puedes seguir intentando hasta que se acabe
+ * el tiempo de la pregunta (QUESTION_SECONDS). Si se acaba, pierdes una vida y pasas
+ * a la siguiente. El run termina sin vidas o, en el reto diario, al acabar las preguntas.
  */
 
 export const MAX_LIVES = 3;
 export const DAILY_LENGTH = 8;
+export const QUESTION_SECONDS = 20;
 
 export type RunMode = 'daily' | 'practice';
 export type RunStatus = 'playing' | 'over';
@@ -20,8 +22,10 @@ export type RunStatus = 'playing' | 'over';
 export interface Turn {
   questionId: string;
   input: string;
-  /** Índice de la respuesta en la pregunta, o null si fue incorrecta. */
+  /** Índice de la respuesta en la pregunta, o null si se acabó el tiempo. */
   answerIndex: number | null;
+  /** Intentos que no estaban en la lista. */
+  misses: string[];
   rarity: Rarity | null;
   from: number;
   to: number;
@@ -40,6 +44,10 @@ export interface RunState {
   scores: number;
   points: number;
   turns: Turn[];
+  /** Intentos fallidos en la pregunta actual. */
+  guesses: string[];
+  /** Hora límite (ms epoch) de la pregunta actual; null si el reloj no ha empezado. */
+  deadline: number | null;
   status: RunStatus;
 }
 
@@ -55,7 +63,10 @@ export type AnswerEvent =
       after: number;
       gain: number;
     }
-  | { kind: 'wrong'; input: string }
+  /** No está en la lista: sigues en la misma pregunta. */
+  | { kind: 'wrong'; input: string; repeated: boolean }
+  /** Se acabó el tiempo: pierdes una vida y pasas a la siguiente pregunta. */
+  | { kind: 'timeout'; at: number }
   | { kind: 'empty' }
   | { kind: 'finished' };
 
@@ -70,6 +81,8 @@ export function newRun(sport: SportId, mode: RunMode, questionIds: string[]): Ru
     scores: 0,
     points: 0,
     turns: [],
+    guesses: [],
+    deadline: null,
     status: questionIds.length ? 'playing' : 'over',
   };
 }
@@ -99,17 +112,11 @@ export function answer(run: RunState, question: Question, input: string): { run:
   const outOfQuestions = nextIndex >= run.questionIds.length;
 
   if (idx === -1) {
-    const lives = run.lives - 1;
-    const turn: Turn = { questionId: question.id, input, answerIndex: null, rarity: null, from, to: from, scored: false };
+    const key = normalize(input);
+    const repeated = run.guesses.some((g) => normalize(g) === key);
     return {
-      run: {
-        ...run,
-        lives,
-        index: nextIndex,
-        turns: [...run.turns, turn],
-        status: lives <= 0 || (run.mode === 'daily' && outOfQuestions) ? 'over' : 'playing',
-      },
-      event: { kind: 'wrong', input },
+      run: repeated ? run : { ...run, guesses: [...run.guesses, input.trim()] },
+      event: { kind: 'wrong', input: input.trim(), repeated },
     };
   }
 
@@ -120,6 +127,7 @@ export function answer(run: RunState, question: Question, input: string): { run:
     input,
     answerIndex: idx,
     rarity: a.rarity,
+    misses: run.guesses,
     from,
     to: step.to,
     scored: step.scored,
@@ -127,6 +135,8 @@ export function answer(run: RunState, question: Question, input: string): { run:
   return {
     run: {
       ...run,
+      guesses: [],
+      deadline: null,
       index: nextIndex,
       progress: step.after,
       scores: run.scores + (step.scored ? 1 : 0),
@@ -135,6 +145,58 @@ export function answer(run: RunState, question: Question, input: string): { run:
       status: run.mode === 'daily' && outOfQuestions ? 'over' : 'playing',
     },
     event: { kind: 'correct', answer: a, rarity: a.rarity, from, to: step.to, scored: step.scored, after: step.after, gain: step.gain },
+  };
+}
+
+/** Arranca el reloj de la pregunta actual (si no estaba corriendo). */
+export function startClock(run: RunState, now: number): RunState {
+  if (run.status !== 'playing' || run.deadline !== null) return run;
+  return { ...run, deadline: now + QUESTION_SECONDS * 1000 };
+}
+
+/** Segundos que le quedan a la pregunta actual. */
+export function secondsLeft(run: RunState, now: number): number {
+  if (run.deadline === null) return QUESTION_SECONDS;
+  return Math.max(0, (run.deadline - now) / 1000);
+}
+
+/** Se acabó el tiempo de la pregunta: quita una vida y pasa a la siguiente. */
+export function timeout(run: RunState, question: Question): { run: RunState; event: AnswerEvent } {
+  if (run.status !== 'playing') return { run, event: { kind: 'finished' } };
+  if (question.id !== currentQuestionId(run)) throw new Error(`La pregunta ${question.id} no es la actual`);
+  const lives = run.lives - 1;
+  const outOfQuestions = run.index + 1 >= run.questionIds.length;
+  const turn: Turn = {
+    questionId: question.id,
+    input: '',
+    answerIndex: null,
+    rarity: null,
+    misses: run.guesses,
+    from: run.progress,
+    to: run.progress,
+    scored: false,
+  };
+  return {
+    run: {
+      ...run,
+      lives,
+      index: run.index + 1,
+      turns: [...run.turns, turn],
+      guesses: [],
+      deadline: null,
+      status: lives <= 0 || (run.mode === 'daily' && outOfQuestions) ? 'over' : 'playing',
+    },
+    event: { kind: 'timeout', at: run.progress },
+  };
+}
+
+/** Completa campos que no existían en runs guardados con versiones anteriores. */
+export function migrateRun(run: RunState): RunState {
+  return {
+    ...run,
+    guesses: run.guesses ?? [],
+    deadline: run.deadline ?? null,
+    turns: run.turns.map((t) => ({ ...t, misses: t.misses ?? [] })),
   };
 }
 
@@ -160,7 +222,7 @@ export function rarestAnswers(question: Question): Answer[] {
 export function shareText(run: RunState, dayKey: string | null): string {
   const sport = SPORTS[run.sport];
   const header = `Sportydle ${sport.emoji} ${sport.name}${dayKey ? ` · ${dayKey}` : ' · práctica'}`;
-  const line = run.turns.map((t) => (t.rarity ? RARITY_EMOJI[t.rarity] : '❌') + (t.scored ? sport.emoji : '')).join('');
+  const line = run.turns.map((t) => (t.rarity ? RARITY_EMOJI[t.rarity] : '⌛') + (t.scored ? sport.emoji : '')).join('');
   const noun = run.scores === 1 ? sport.scoreNoun.one : sport.scoreNoun.many;
   return [header, line || '—', `${run.scores} ${noun} · ${run.points} pts`].join('\n');
 }

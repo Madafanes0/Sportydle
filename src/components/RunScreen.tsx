@@ -4,7 +4,19 @@ import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { findQuestion } from '@/data';
 import { rarityLabel } from '@/game/rarity';
-import { MAX_LIVES, answer, currentQuestionId, endRun, rarestAnswers, type AnswerEvent, type RunState } from '@/game/run';
+import {
+  MAX_LIVES,
+  QUESTION_SECONDS,
+  answer,
+  currentQuestionId,
+  endRun,
+  rarestAnswers,
+  secondsLeft,
+  startClock,
+  timeout,
+  type AnswerEvent,
+  type RunState,
+} from '@/game/run';
 import { SPORTS } from '@/game/sports';
 import type { Question } from '@/game/types';
 import { playCorrect, playScore, playSoft, playWrong } from '@/lib/sound';
@@ -43,6 +55,10 @@ export function RunScreen({
   const [reveal, setReveal] = useState<Reveal | null>(null);
   const [banner, setBanner] = useState<(Banner & { key: number }) | null>(null);
   const [confirmEnd, setConfirmEnd] = useState(false);
+  const [miss, setMiss] = useState<{ text: string; repeated: boolean; key: number } | null>(null);
+  const [now, setNow] = useState(() => Date.now());
+  const [sceneReady, setSceneReady] = useState(false);
+  const onReady = useCallback(() => setSceneReady(true), []);
   const inputRef = useRef<HTMLInputElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const eventId = useRef(0);
@@ -58,14 +74,16 @@ export function RunScreen({
     if (initial.status === 'over') onFinished(initial);
   }, [initial, onFinished]);
 
-  const submit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!question || animating) return;
-    const { run: next, event } = answer(run, question, text);
-    if (event.kind === 'empty' || event.kind === 'finished') {
-      playSoft();
-      return;
-    }
+  const shake = () => {
+    const el = formRef.current;
+    if (!el) return;
+    el.classList.remove('anim-shake');
+    void el.offsetWidth;
+    el.classList.add('anim-shake');
+  };
+
+  /** Aplica un turno terminado (acierto o tiempo agotado): animación y siguiente pregunta. */
+  const commit = (q: Question, next: RunState, event: AnswerEvent) => {
     const id = ++eventId.current;
     if (event.kind === 'correct') {
       playCorrect(event.rarity);
@@ -73,18 +91,54 @@ export function RunScreen({
     } else {
       playWrong();
       setSceneEvent({ id, kind: 'wrong', at: run.progress });
-      const el = formRef.current;
-      if (el) {
-        el.classList.remove('anim-shake');
-        void el.offsetWidth;
-        el.classList.add('anim-shake');
-      }
     }
-    setReveal({ question, event });
+    setReveal({ question: q, event });
+    setMiss(null);
     setText('');
     setAnimating(true);
     setRun(next.status === 'playing' && next.mode === 'practice' ? onNeedMoreQuestions(next) : next);
   };
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!question || animating || run.status !== 'playing') return;
+    const { run: next, event } = answer(run, question, text);
+    if (event.kind === 'empty' || event.kind === 'finished') {
+      playSoft();
+      return;
+    }
+    if (event.kind === 'wrong') {
+      // No está en la lista: sigues en la misma pregunta mientras quede tiempo.
+      playWrong();
+      shake();
+      setMiss({ text: event.input, repeated: event.repeated, key: Date.now() });
+      setText('');
+      setRun(next);
+      return;
+    }
+    commit(question, next, event);
+  };
+
+  // Reloj de la pregunta: arranca cuando se muestra y al llegar a 0 cuenta como fallo.
+  const clockActive = sceneReady && !!question && !animating && run.status === 'playing';
+  useEffect(() => {
+    if (clockActive && run.deadline === null) setRun((r) => startClock(r, Date.now()));
+  }, [clockActive, run.deadline]);
+
+  useEffect(() => {
+    if (!clockActive) return;
+    const t = window.setInterval(() => setNow(Date.now()), 100);
+    return () => window.clearInterval(t);
+  }, [clockActive]);
+
+  const left = secondsLeft(run, now);
+  useEffect(() => {
+    if (clockActive && question && run.deadline !== null && left <= 0) {
+      const { run: next, event } = timeout(run, question);
+      commit(question, next, event);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [clockActive, left, run.deadline]);
 
   const onDone = useCallback(
     (id: number) => {
@@ -151,7 +205,7 @@ export function RunScreen({
 
       {/* Escena 3D */}
       <div className="hd-panel scene-frame relative aspect-[4/3] overflow-hidden sm:aspect-[16/9]">
-        <SportScene sport={sport} progress={run.progress} event={sceneEvent} onDone={onDone} onBanner={onBanner} />
+        <SportScene sport={sport} progress={run.progress} event={sceneEvent} onDone={onDone} onBanner={onBanner} onReady={onReady} />
 
         {/* Barra de avance */}
         <div className="pointer-events-none absolute inset-x-3 bottom-3 flex items-center gap-2 sm:inset-x-5 sm:bottom-4">
@@ -201,7 +255,10 @@ export function RunScreen({
       <div className="hd-panel mt-6 p-5">
         {showQuestion ? (
           <div className="anim-in" key={question.id}>
-            <p className="text-sm uppercase tracking-widest text-muted">Pregunta {run.index + 1}</p>
+            <div className="flex items-center justify-between gap-3">
+              <p className="text-sm uppercase tracking-widest text-muted">Pregunta {run.index + 1}</p>
+              <Timer left={run.deadline === null ? QUESTION_SECONDS : left} />
+            </div>
             <h2 className="hd-title mt-1 text-2xl leading-tight sm:text-3xl">{question.prompt}</h2>
             <form ref={formRef} onSubmit={submit} className="mt-4 flex gap-4">
               <input
@@ -220,6 +277,14 @@ export function RunScreen({
                 {cfg.track === 'bases' ? 'Batear' : sport === 'futbol' ? 'Patear' : 'Tirar'}
               </button>
             </form>
+            {miss ? (
+              <p key={miss.key} className="anim-in mt-3 font-semibold text-bad" role="status">
+                {miss.repeated ? `Ya intentaste “${miss.text}”.` : `“${miss.text}” no está en la lista.`} Sigue intentando.
+              </p>
+            ) : null}
+            {run.guesses.length > 0 && (
+              <p className="mt-1 text-sm text-dim">Intentos: {run.guesses.join(' · ')}</p>
+            )}
           </div>
         ) : reveal ? (
           <RevealCard reveal={reveal} sport={sport} />
@@ -238,6 +303,22 @@ export function RunScreen({
           )}
         </div>
       </div>
+    </div>
+  );
+}
+
+function Timer({ left }: { left: number }) {
+  const pct = (left / QUESTION_SECONDS) * 100;
+  const urgent = left <= 5;
+  return (
+    <div className="flex items-center gap-2" aria-label={`${Math.ceil(left)} segundos`}>
+      <div className="hd-inset relative h-2.5 w-28 overflow-hidden sm:w-40">
+        <div
+          className="absolute inset-y-0 left-0 transition-[width] duration-100 ease-linear"
+          style={{ width: `${pct}%`, background: urgent ? 'var(--color-bad)' : 'linear-gradient(90deg, var(--sport-2), var(--sport))' }}
+        />
+      </div>
+      <span className={`w-8 text-right font-bold tabular-nums ${urgent ? 'text-bad anim-blink' : 'text-ink'}`}>{Math.ceil(left)}s</span>
     </div>
   );
 }
@@ -266,7 +347,7 @@ function RevealCard({ reveal, sport }: { reveal: Reveal; sport: Question['sport'
           <RarityBadge rarity={event.rarity} sport={sport} size="md" />
         </div>
       ) : (
-        <div className="hd-title mt-2 text-3xl text-bad">✗ “{event.kind === 'wrong' ? event.input : ''}” no está</div>
+        <div className="hd-title mt-2 text-3xl text-bad">⌛ Se acabó el tiempo</div>
       )}
       <p className="mt-3 text-muted">
         La más rara:{' '}
@@ -282,7 +363,7 @@ function PrevLine({ reveal, sport }: { reveal: Reveal; sport: Question['sport'] 
   const e = reveal.event;
   return (
     <p className="mt-3 text-sm text-dim">
-      Anterior: {e.kind === 'correct' ? <span style={{ color: RARITY_COLOR[e.rarity] }}>{e.answer.name}</span> : <span className="text-bad">fallaste</span>}
+      Anterior: {e.kind === 'correct' ? <span style={{ color: RARITY_COLOR[e.rarity] }}>{e.answer.name}</span> : <span className="text-bad">se acabó el tiempo</span>}
       {' · '}
       {e.kind === 'correct' && e.rarity === best.rarity ? (
         <>¡era de las más raras! ({rarityLabel(best.rarity, sport)})</>
@@ -311,9 +392,9 @@ function TurnStrip({ run }: { run: RunState }) {
               boxShadow: '0 -2px 0 0 #0b0814, 0 2px 0 0 #0b0814, -2px 0 0 0 #0b0814, 2px 0 0 0 #0b0814',
               color: '#140f22',
             }}
-            title={t ? (t.rarity ?? 'fallo') : 'pendiente'}
+            title={t ? (t.rarity ?? 'tiempo agotado') : 'pendiente'}
           >
-            {t?.scored ? '★' : t && !t.rarity ? '✗' : ''}
+            {t?.scored ? '★' : t && !t.rarity ? '⌛' : ''}
           </span>
         );
       })}

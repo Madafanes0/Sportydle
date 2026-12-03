@@ -1,9 +1,8 @@
 import * as THREE from 'three';
 
 /*
- * Estilo "pixel HD": la escena se dibuja en 3D con sombreado por bandas (toon) y
- * contorno oscuro, y el canvas se renderiza a menor resolución y se escala con
- * `image-rendering: pixelated`. Resultado: volumen y luz suaves, bordes pixeleados.
+ * Estilo de la escena: 3D con sombreado por bandas (toon) y contorno oscuro.
+ * La resolución del render se controla con PIXEL_RATIO en SportScene.tsx.
  */
 
 let gradient: THREE.DataTexture | null = null;
@@ -40,8 +39,9 @@ export function canvasTexture(w: number, h: number, draw: (ctx: CanvasRenderingC
   const ctx = canvas.getContext('2d')!;
   draw(ctx);
   const tex = new THREE.CanvasTexture(canvas);
-  tex.magFilter = THREE.NearestFilter;
-  tex.minFilter = THREE.NearestMipmapLinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.anisotropy = 8;
   tex.colorSpace = THREE.SRGBColorSpace;
   if (repeat) {
     tex.wrapS = tex.wrapT = THREE.RepeatWrapping;

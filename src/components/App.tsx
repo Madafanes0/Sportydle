@@ -3,7 +3,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { QUESTIONS } from '@/data';
 import { dailyQuestionIds, dateKey, practiceQuestionIds } from '@/game/dailySeed';
-import { DAILY_LENGTH, extendQuestions, newRun, type RunMode, type RunState } from '@/game/run';
+import { DAILY_LENGTH, extendQuestions, migrateRun, newRun, type RunMode, type RunState } from '@/game/run';
 import { SPORT_IDS } from '@/game/sports';
 import type { SportId } from '@/game/types';
 import { isMuted, setMuted } from '@/lib/sound';
@@ -19,7 +19,7 @@ type Screen = { kind: 'select' } | { kind: 'run'; run: RunState; nonce: number }
 function loadDaily(sport: SportId, today: string): RunState {
   const ids = dailyQuestionIds(QUESTIONS[sport], sport, today, DAILY_LENGTH);
   const saved = load<RunState | null>(keys.daily(sport, today), null);
-  if (saved && saved.mode === 'daily' && saved.questionIds?.join() === ids.join()) return saved;
+  if (saved && saved.mode === 'daily' && saved.questionIds?.join() === ids.join()) return migrateRun(saved);
   return newRun(sport, 'daily', ids);
 }
 

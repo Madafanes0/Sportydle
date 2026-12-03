@@ -1,6 +1,6 @@
 # Sportydle ⚽⚾🏀
 
-Trivia deportiva con estética "pixel HD": escenas 3D con sombreado suave y bordes pixeleados.
+Trivia deportiva con escenas 3D estilo toon (sombreado por bandas y contorno).
 Eliges un deporte y juegas un **run**: una serie de preguntas distintas (por ejemplo "Nombra un
 ganador del Balón de Oro", luego "Nombra un campeón de la Premier"...). Cada pregunta se contesta
 con **una** respuesta. Entre más rara la respuesta, más avanza tu jugador en la escena 3D hasta
@@ -22,12 +22,16 @@ Requiere Node 18.18 o superior.
 - **Reto diario**: 8 preguntas por deporte al día, las mismas para todos (orden sembrado por fecha).
   Se guarda en el navegador: al recargar continúas donde ibas.
 - **Práctica**: preguntas al azar sin fin, hasta que se acaben las vidas.
-- **3 vidas**. Una respuesta incorrecta quita una vida, no avanzas y pasas a la siguiente pregunta.
+- **20 segundos por pregunta**. Si escribes algo que no está en la lista, te avisa y sigues
+  intentando sin castigo. Si se acaba el tiempo pierdes una de tus **3 vidas** y pasas a la
+  siguiente pregunta. El reloj arranca cuando la escena 3D ya cargó.
 - Al anotar, el jugador vuelve a la posición de reinicio y sigue sumando anotaciones.
 - La validación ignora mayúsculas, acentos y puntuación, acepta alias ("CR7", "Big Papi"),
   acepta el apellido solo si no lo comparten dos respuestas y tolera errores de dedo
   (0 en palabras de hasta 4 letras, 1 hasta 7, 2 en más largas).
-- Al terminar puedes **compartir** el resultado en emojis, sin revelar respuestas.
+- Al terminar ves, por cada pregunta, tu respuesta, tus intentos fallidos y **todas las
+  respuestas posibles agrupadas por rareza**. Puedes **compartir** el resultado en emojis
+  (⌛ = tiempo agotado), sin revelar respuestas.
 
 ## Rarezas y avance
 
@@ -50,9 +54,11 @@ Las rarezas máximas tienen jugada propia en 3D:
 - `three` + `@react-three/fiber`. Todo es procedural: el muñeco es una jerarquía de cápsulas con
   poses por keyframes (`src/three/pose.ts`, `rig.ts`) y los estadios se arman con geometría y
   texturas dibujadas en canvas.
-- El look "pixel HD" sale de renderizar a media resolución (`PIXEL_RATIO = 0.5` en
-  `SportScene.tsx`) con `image-rendering: pixelated`, materiales toon de 4 tonos y contornos
-  negros (inverted hull). Sube `PIXEL_RATIO` para menos pixelado.
+- Materiales toon de 4 tonos y contornos negros (inverted hull), render con antialias hasta
+  `PIXEL_RATIO = 1.5` (`SportScene.tsx`). Para un look retro pixelado bájalo a 0.5 y usa
+  `image-rendering: pixelated` en el canvas.
+- La afición se dibuja persona por persona en una textura de canvas (cabeza, pelo o gorra,
+  playera, brazos arriba, bufandas).
 - Cada deporte tiene un "director" (`src/three/scenes/*.ts`) que traduce un evento del juego
   (acierto con rareza, fallo) a una cola de clips: posición, pose, balón y cámara por fotograma.
 

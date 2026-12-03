@@ -2,8 +2,9 @@
 
 import { useState } from 'react';
 import { findQuestion } from '@/data';
-import { rarityLabel } from '@/game/rarity';
-import { rarestAnswers, shareText, type RunState } from '@/game/run';
+import { RARITY_ORDER, rarityLabel } from '@/game/rarity';
+import { shareText, type RunState } from '@/game/run';
+import type { Question, SportId } from '@/game/types';
 import { SPORTS } from '@/game/sports';
 import type { SportStats } from '@/lib/stats';
 import { SportIcon } from './icons';
@@ -71,12 +72,11 @@ export function ResultScreen({
           </button>
         </div>
 
-        <h3 className="mt-8 text-sm uppercase tracking-widest text-muted">Tus respuestas</h3>
+        <h3 className="mt-8 text-sm uppercase tracking-widest text-muted">Tus respuestas y todas las posibles</h3>
         <ol className="mt-3 space-y-3">
           {run.turns.map((t, i) => {
             const q = findQuestion(t.questionId);
             if (!q) return null;
-            const best = rarestAnswers(q);
             const given = t.answerIndex !== null ? q.answers[t.answerIndex] : null;
             return (
               <li key={i} className="hd-inset p-3">
@@ -86,20 +86,18 @@ export function ResultScreen({
                 <div className="mt-1 flex flex-wrap items-center gap-2">
                   {given ? (
                     <>
-                      <span className="text-xl" style={{ color: RARITY_COLOR[given.rarity] }}>
+                      <span className="text-xl font-semibold" style={{ color: RARITY_COLOR[given.rarity] }}>
                         {given.name}
                       </span>
                       <RarityBadge rarity={given.rarity} sport={run.sport} />
                       {t.scored && <span className="gradient-text font-bold">★ {cfg.scoreLabel}</span>}
                     </>
                   ) : (
-                    <span className="text-xl text-bad">✗ {t.input}</span>
+                    <span className="text-xl font-semibold text-bad">⌛ Se acabó el tiempo</span>
                   )}
                 </div>
-                <p className="mt-1 text-sm text-dim">
-                  La más rara: <span style={{ color: RARITY_COLOR[best[0].rarity] }}>{best.map((a) => a.name).join(', ')}</span> (
-                  {rarityLabel(best[0].rarity, run.sport)})
-                </p>
+                {t.misses.length > 0 && <p className="mt-1 text-sm text-dim">Intentos que no estaban: {t.misses.join(' · ')}</p>}
+                <AllAnswers question={q} sport={run.sport} given={t.answerIndex} />
               </li>
             );
           })}
@@ -115,5 +113,44 @@ function Big({ value, label, gold }: { value: number; label: string; gold?: bool
       <div className={`hd-title text-4xl font-bold ${gold ? 'gradient-text' : ''}`}>{value}</div>
       <div className="text-xs uppercase tracking-wider text-muted">{label}</div>
     </div>
+  );
+}
+
+/** Todas las respuestas válidas de la pregunta, de la más rara a la más común. */
+function AllAnswers({ question, sport, given }: { question: Question; sport: SportId; given: number | null }) {
+  const groups = [...RARITY_ORDER]
+    .reverse()
+    .map((rarity) => ({ rarity, answers: question.answers.map((a, i) => ({ a, i })).filter(({ a }) => a.rarity === rarity) }))
+    .filter((g) => g.answers.length);
+  return (
+    <details className="group mt-2" open>
+      <summary className="cursor-pointer select-none text-sm font-semibold text-muted hover:text-ink">
+        Todas las respuestas ({question.answers.length})
+      </summary>
+      <div className="mt-2 space-y-2">
+        {groups.map(({ rarity, answers }) => (
+          <div key={rarity} className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+            <span className="w-28 shrink-0 text-xs font-bold uppercase tracking-wide" style={{ color: RARITY_COLOR[rarity] }}>
+              {rarityLabel(rarity, sport)}
+            </span>
+            <span className="flex flex-1 flex-wrap gap-1.5">
+              {answers.map(({ a, i }) => (
+                <span
+                  key={a.name}
+                  className="rounded-sm px-1.5 py-0.5 text-sm"
+                  style={
+                    i === given
+                      ? { background: RARITY_COLOR[rarity], color: '#140f22', fontWeight: 700 }
+                      : { background: 'rgba(255,255,255,0.06)', color: 'var(--color-ink)' }
+                  }
+                >
+                  {a.name}
+                </span>
+              ))}
+            </span>
+          </div>
+        ))}
+      </div>
+    </details>
   );
 }
