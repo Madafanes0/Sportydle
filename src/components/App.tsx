@@ -2,138 +2,125 @@
 
 import { useCallback, useMemo, useState } from 'react';
 import { QUESTIONS } from '@/data';
-import { dailyQuestion, dateKey, randomQuestion } from '@/game/dailySeed';
-import { isOver, newGame, score, type GameState } from '@/game/engine';
+import { dailyQuestionIds, dateKey, practiceQuestionIds } from '@/game/dailySeed';
+import { DAILY_LENGTH, extendQuestions, newRun, type RunMode, type RunState } from '@/game/run';
 import { SPORT_IDS } from '@/game/sports';
-import type { Question, SportId } from '@/game/types';
+import type { SportId } from '@/game/types';
 import { isMuted, setMuted } from '@/lib/sound';
-import { getStats, recordDaily, type SportStats } from '@/lib/stats';
+import { getStats, recordBest, recordDaily, type SportStats } from '@/lib/stats';
 import { keys, load, save } from '@/lib/storage';
-import { GameScreen } from './GameScreen';
 import { ResultScreen } from './ResultScreen';
+import { RunScreen } from './RunScreen';
 import { SportSelect } from './SportSelect';
 
-type Screen =
-  | { kind: 'select' }
-  | { kind: 'game'; mode: 'daily' | 'practice'; question: Question; initial: GameState; nonce: number };
+type Screen = { kind: 'select' } | { kind: 'run'; run: RunState; nonce: number };
 
-function loadDaily(question: Question, today: string): GameState {
-  const saved = load<GameState | null>(keys.daily(question.sport, today), null);
-  return saved && saved.questionId === question.id ? saved : newGame(question);
+/** El reto de hoy: lo guardado si coincide con las preguntas de hoy, o uno nuevo. */
+function loadDaily(sport: SportId, today: string): RunState {
+  const ids = dailyQuestionIds(QUESTIONS[sport], sport, today, DAILY_LENGTH);
+  const saved = load<RunState | null>(keys.daily(sport, today), null);
+  if (saved && saved.mode === 'daily' && saved.questionIds?.join() === ids.join()) return saved;
+  return newRun(sport, 'daily', ids);
 }
 
 export default function App() {
   const today = useMemo(() => dateKey(), []);
   const [screen, setScreen] = useState<Screen>({ kind: 'select' });
-  const [current, setCurrent] = useState<GameState | null>(null);
-  const [showResults, setShowResults] = useState(false);
+  const [finished, setFinished] = useState<RunState | null>(null);
   const [muted, setMutedState] = useState(isMuted());
-  const [stats, setStats] = useState(() =>
-    Object.fromEntries(SPORT_IDS.map((s) => [s, getStats(s)])) as Record<SportId, SportStats>,
-  );
+  const [stats, setStats] = useState(() => Object.fromEntries(SPORT_IDS.map((s) => [s, getStats(s)])) as Record<SportId, SportStats>);
 
   const dailyDone = useMemo(
-    () =>
-      Object.fromEntries(
-        SPORT_IDS.map((s) => [s, isOver(loadDaily(dailyQuestion(QUESTIONS[s], s, today), today))]),
-      ) as Record<SportId, boolean>,
+    () => Object.fromEntries(SPORT_IDS.map((s) => [s, loadDaily(s, today).status === 'over'])) as Record<SportId, boolean>,
     // Se recalcula al volver al menú.
     [today, screen.kind],
   );
 
-  const start = (sport: SportId, mode: 'daily' | 'practice', excludeId?: string) => {
-    const question = mode === 'daily' ? dailyQuestion(QUESTIONS[sport], sport, today) : randomQuestion(QUESTIONS[sport], excludeId);
-    const initial = mode === 'daily' ? loadDaily(question, today) : newGame(question);
-    setCurrent(initial);
-    setShowResults(false);
-    setScreen({ kind: 'game', mode, question, initial, nonce: Date.now() });
+  const start = (sport: SportId, mode: RunMode) => {
+    const run = mode === 'daily' ? loadDaily(sport, today) : newRun(sport, 'practice', practiceQuestionIds(QUESTIONS[sport]));
+    setFinished(null);
+    setScreen({ kind: 'run', run, nonce: Date.now() });
   };
 
-  const game = screen.kind === 'game' ? screen : null;
+  const current = screen.kind === 'run' ? screen.run : null;
 
   const onChange = useCallback(
-    (state: GameState) => {
-      setCurrent(state);
-      if (game?.mode === 'daily') save(keys.daily(game.question.sport, today), state);
+    (run: RunState) => {
+      if (run.mode === 'daily') save(keys.daily(run.sport, today), run);
     },
-    [game, today],
+    [today],
   );
+
+  const onNeedMoreQuestions = useCallback((run: RunState) => {
+    if (run.questionIds.length - run.index > 2) return run;
+    const last = run.questionIds[run.questionIds.length - 1];
+    return extendQuestions(run, practiceQuestionIds(QUESTIONS[run.sport], last));
+  }, []);
 
   const onFinished = useCallback(
-    (state: GameState) => {
-      if (!game || game.mode !== 'daily') return;
-      const q = game.question;
-      const legends = state.found.filter((i) => q.answers[i].rarity === 'legendaria').length;
-      const next = recordDaily(q.sport, today, score(state, q), legends);
-      setStats((s) => ({ ...s, [q.sport]: next }));
+    (run: RunState) => {
+      const legends = run.turns.filter((t) => t.rarity === 'legendaria').length;
+      let next = recordBest(run.sport, run.scores, run.points, legends);
+      if (run.mode === 'daily') next = recordDaily(run.sport, today);
+      setStats((s) => ({ ...s, [run.sport]: next }));
+      setFinished(run);
     },
-    [game, today],
+    [today],
   );
-
-  const openResults = useCallback(() => setShowResults(true), []);
 
   const toggleMute = () => {
     setMuted(!muted);
     setMutedState(!muted);
   };
 
+  const home = () => {
+    setFinished(null);
+    setScreen({ kind: 'select' });
+  };
+
   return (
-    <div data-sport={game?.question.sport} className="min-h-dvh">
-      <header className="mx-auto flex w-full max-w-3xl items-center justify-between gap-3 px-4 py-5">
-        <button
-          onClick={() => setScreen({ kind: 'select' })}
-          className="font-pixel text-lg tracking-tight sm:text-2xl"
-          style={{ textShadow: '3px 3px 0 #000' }}
-          aria-label="Sportydle, volver al menú"
-        >
-          <span style={{ color: 'var(--color-especial)' }}>SPORTY</span>
-          <span style={{ color: 'var(--legend)' }}>DLE</span>
+    <div className="min-h-dvh">
+      <header className="mx-auto flex w-full max-w-5xl items-center justify-between gap-3 px-4 py-4">
+        <button onClick={home} className="hd-title text-2xl font-bold" aria-label="Sportydle, volver al menú">
+          {screen.kind === 'run' ? (
+            <>
+              <span className="gradient-text">SPORTY</span>DLE
+            </>
+          ) : (
+            <span className="text-base text-muted">⚽ ⚾ 🏀</span>
+          )}
         </button>
-        <div className="flex items-center gap-3">
-          {game && (
-            <button className="px-btn secondary whitespace-nowrap !px-3 !py-2 !text-[10px]" onClick={() => setScreen({ kind: 'select' })}>
+        <div className="flex items-center gap-4">
+          {screen.kind === 'run' && (
+            <button className="hd-btn ghost small" onClick={home}>
               ← Menú
             </button>
           )}
-          <button
-            className="px-btn secondary whitespace-nowrap !px-3 !py-2 !text-[10px]"
-            onClick={toggleMute}
-            aria-pressed={!muted}
-            aria-label={muted ? 'Activar sonido' : 'Silenciar'}
-          >
-            {muted ? '♪ OFF' : '♪ ON'}
+          <button className="hd-btn ghost small" onClick={toggleMute} aria-pressed={!muted} aria-label={muted ? 'Activar sonido' : 'Silenciar'}>
+            {muted ? '♪ Off' : '♪ On'}
           </button>
         </div>
       </header>
 
-      {screen.kind === 'select' && (
-        <SportSelect stats={stats} today={today} dailyDone={dailyDone} onPick={(s, m) => start(s, m)} />
-      )}
+      {screen.kind === 'select' && <SportSelect stats={stats} today={today} dailyDone={dailyDone} onPick={start} />}
 
-      {game && (
-        <GameScreen
-          key={`${game.question.id}-${game.nonce}`}
-          question={game.question}
-          mode={game.mode}
-          initialState={game.initial}
+      {screen.kind === 'run' && (
+        <RunScreen
+          key={screen.nonce}
+          initial={screen.run}
           onChange={onChange}
+          onNeedMoreQuestions={onNeedMoreQuestions}
           onFinished={onFinished}
-          onShowResults={openResults}
         />
       )}
 
-      {game && current && showResults && (
+      {current && finished && (
         <ResultScreen
-          state={current}
-          question={game.question}
-          day={game.mode === 'daily' ? today : null}
-          stats={game.mode === 'daily' ? stats[game.question.sport] : null}
-          onPractice={() => start(game.question.sport, 'practice', game.question.id)}
-          onHome={() => {
-            setShowResults(false);
-            setScreen({ kind: 'select' });
-          }}
-          onClose={() => setShowResults(false)}
+          run={finished}
+          day={finished.mode === 'daily' ? today : null}
+          stats={stats[finished.sport]}
+          onAgain={() => start(finished.sport, 'practice')}
+          onHome={home}
         />
       )}
     </div>

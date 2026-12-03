@@ -8,7 +8,7 @@ const App = dynamic(() => import('@/components/App'), {
   ssr: false,
   loading: () => (
     <main className="grid min-h-dvh place-items-center">
-      <p className="font-pixel text-xs anim-blink">CARGANDO...</p>
+      <p className="text-lg text-muted anim-blink">CARGANDO...</p>
     </main>
   ),
 });

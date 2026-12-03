@@ -1,129 +1,119 @@
 'use client';
 
 import { useState } from 'react';
-import { maxScore, score, shareText, type GameState } from '@/game/engine';
-import { RARITY_EMOJI, RARITY_ORDER, rarityLabel } from '@/game/rarity';
-import type { Question } from '@/game/types';
+import { findQuestion } from '@/data';
+import { rarityLabel } from '@/game/rarity';
+import { rarestAnswers, shareText, type RunState } from '@/game/run';
+import { SPORTS } from '@/game/sports';
 import type { SportStats } from '@/lib/stats';
+import { SportIcon } from './icons';
 import { RARITY_COLOR, RarityBadge } from './RarityBadge';
 
-const TITLES = { won: '¡PERFECTO!', lost: 'SIN VIDAS', gave_up: 'FIN DEL JUEGO', playing: '' };
-
 export function ResultScreen({
-  state,
-  question,
+  run,
   day,
   stats,
-  onPractice,
+  onAgain,
   onHome,
-  onClose,
 }: {
-  state: GameState;
-  question: Question;
+  run: RunState;
   day: string | null;
-  stats: SportStats | null;
-  onPractice: () => void;
+  stats: SportStats;
+  onAgain: () => void;
   onHome: () => void;
-  onClose: () => void;
 }) {
+  const cfg = SPORTS[run.sport];
   const [copied, setCopied] = useState(false);
-  const found = new Set(state.found);
-  const pts = score(state, question);
-
   const share = async () => {
-    const text = shareText(state, question, day);
+    const text = shareText(run, day);
     try {
-      if (navigator.share && /Mobi|Android/i.test(navigator.userAgent)) {
-        await navigator.share({ text });
-      } else {
+      if (navigator.share && /Mobi|Android/i.test(navigator.userAgent)) await navigator.share({ text });
+      else {
         await navigator.clipboard.writeText(text);
         setCopied(true);
         setTimeout(() => setCopied(false), 2000);
       }
     } catch {
-      // El usuario canceló o el navegador no permite copiar.
+      // Cancelado o sin permiso para copiar.
     }
   };
 
-  const byRarity = [...RARITY_ORDER].reverse().map((r) => ({
-    rarity: r,
-    answers: question.answers.map((a, i) => ({ a, i })).filter(({ a }) => a.rarity === r),
-  }));
+  const noun = run.scores === 1 ? cfg.scoreNoun.one : cfg.scoreNoun.many;
 
   return (
-    <div className="fixed inset-0 z-40 overflow-y-auto bg-black/75 px-4 py-6" role="dialog" aria-modal aria-labelledby="result-title">
-      <div className="px-box mx-auto max-w-xl p-5">
-        <div className="flex items-start justify-between gap-4">
-          <h2 id="result-title" className="font-pixel text-lg" style={{ color: state.status === 'won' ? 'var(--color-especial)' : undefined }}>
-            {TITLES[state.status]}
-          </h2>
-          <button className="font-pixel text-xs text-muted hover:text-ink" onClick={onClose} aria-label="Cerrar">
-            ✕
-          </button>
+    <div data-sport={run.sport} className="fixed inset-0 z-40 overflow-y-auto bg-[#0b0814]/80 px-4 py-8 backdrop-blur-sm" role="dialog" aria-modal aria-labelledby="res-title">
+      <div className="hd-panel anim-in mx-auto max-w-2xl p-6">
+        <div className="flex items-center gap-4">
+          <SportIcon sport={run.sport} size={48} />
+          <div>
+            <p className="text-sm uppercase tracking-widest text-muted">{day ? `Reto diario · ${day}` : 'Práctica'}</p>
+            <h2 id="res-title" className="hd-title text-3xl">
+              {run.lives <= 0 ? 'Sin vidas' : 'Fin del run'}
+            </h2>
+          </div>
         </div>
 
-        <div className="mt-4 grid grid-cols-3 gap-3 text-center">
-          <Stat label="Puntos" value={`${pts}`} sub={`de ${maxScore(question)}`} />
-          <Stat label="Respuestas" value={`${state.found.length}`} sub={`de ${question.answers.length}`} />
-          <Stat label="Racha" value={stats ? `${stats.currentStreak}` : '—'} sub={stats ? `máx ${stats.maxStreak}` : 'práctica'} />
+        <div className="mt-6 grid grid-cols-3 gap-4 text-center">
+          <Big value={run.scores} label={noun} gold />
+          <Big value={run.points} label="puntos" />
+          <Big value={day ? stats.currentStreak : stats.bestScores} label={day ? 'racha' : `récord ${cfg.scoreNoun.many}`} />
         </div>
 
-        <div className="mt-4 flex flex-wrap justify-center gap-1 text-2xl" aria-label="Tus respuestas por rareza">
-          {state.found.map((i) => (
-            <span key={i}>{RARITY_EMOJI[question.answers[i].rarity]}</span>
-          ))}
-        </div>
-
-        <div className="mt-4 flex flex-wrap gap-3">
-          <button className="px-btn flex-1" onClick={share}>
+        <div className="mt-6 flex flex-wrap gap-4">
+          <button className="hd-btn flex-1" onClick={share}>
             {copied ? '¡Copiado!' : 'Compartir'}
           </button>
-          <button className="px-btn secondary flex-1" onClick={onPractice}>
-            Práctica
+          <button className="hd-btn ghost flex-1" onClick={onAgain}>
+            {day ? 'Práctica' : 'Otra vez'}
           </button>
-          <button className="px-btn secondary flex-1" onClick={onHome}>
+          <button className="hd-btn ghost flex-1" onClick={onHome}>
             Deportes
           </button>
         </div>
 
-        <h3 className="mt-6 font-pixel text-[10px] text-muted">Todas las respuestas</h3>
-        <div className="mt-3 space-y-4">
-          {byRarity.map(({ rarity, answers }) =>
-            answers.length ? (
-              <div key={rarity}>
-                <div className="mb-1 flex items-center gap-2">
-                  <RarityBadge rarity={rarity} sport={question.sport} />
-                  <span className="text-lg text-muted">
-                    {answers.filter(({ i }) => found.has(i)).length}/{answers.length}
-                  </span>
+        <h3 className="mt-8 text-sm uppercase tracking-widest text-muted">Tus respuestas</h3>
+        <ol className="mt-3 space-y-3">
+          {run.turns.map((t, i) => {
+            const q = findQuestion(t.questionId);
+            if (!q) return null;
+            const best = rarestAnswers(q);
+            const given = t.answerIndex !== null ? q.answers[t.answerIndex] : null;
+            return (
+              <li key={i} className="hd-inset p-3">
+                <p className="text-sm text-muted">
+                  {i + 1}. {q.prompt}
+                </p>
+                <div className="mt-1 flex flex-wrap items-center gap-2">
+                  {given ? (
+                    <>
+                      <span className="text-xl" style={{ color: RARITY_COLOR[given.rarity] }}>
+                        {given.name}
+                      </span>
+                      <RarityBadge rarity={given.rarity} sport={run.sport} />
+                      {t.scored && <span className="gradient-text font-bold">★ {cfg.scoreLabel}</span>}
+                    </>
+                  ) : (
+                    <span className="text-xl text-bad">✗ {t.input}</span>
+                  )}
                 </div>
-                <ul className="flex flex-wrap gap-x-3 gap-y-1 text-xl">
-                  {answers.map(({ a, i }) => (
-                    <li
-                      key={a.name}
-                      style={found.has(i) ? { color: RARITY_COLOR[rarity] } : undefined}
-                      className={found.has(i) ? '' : 'text-[#5d5880] line-through decoration-1'}
-                      title={found.has(i) ? `Encontrada · ${rarityLabel(rarity, question.sport)}` : 'No encontrada'}
-                    >
-                      {a.name}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null,
-          )}
-        </div>
+                <p className="mt-1 text-sm text-dim">
+                  La más rara: <span style={{ color: RARITY_COLOR[best[0].rarity] }}>{best.map((a) => a.name).join(', ')}</span> (
+                  {rarityLabel(best[0].rarity, run.sport)})
+                </p>
+              </li>
+            );
+          })}
+        </ol>
       </div>
     </div>
   );
 }
 
-function Stat({ label, value, sub }: { label: string; value: string; sub: string }) {
+function Big({ value, label, gold }: { value: number; label: string; gold?: boolean }) {
   return (
-    <div className="border-4 border-black bg-panel-2 p-2">
-      <div className="font-pixel text-lg">{value}</div>
-      <div className="text-lg text-muted">{sub}</div>
-      <div className="font-pixel text-[8px] uppercase text-muted">{label}</div>
+    <div className="hd-inset px-2 py-3">
+      <div className={`hd-title text-4xl font-bold ${gold ? 'gradient-text' : ''}`}>{value}</div>
+      <div className="text-xs uppercase tracking-wider text-muted">{label}</div>
     </div>
   );
 }

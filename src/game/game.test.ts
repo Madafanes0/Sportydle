@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { QUESTIONS } from '@/data';
-import { dailyQuestion, dateKey, dayNumber, hashString, seededShuffle } from './dailySeed';
-import { fieldProgress, guess, giveUp, maxScore, newGame, rarestFound, score, shareText } from './engine';
+import { dailyQuestionIds, dateKey, dayNumber, hashString, practiceQuestionIds, seededShuffle } from './dailySeed';
+import { DAILY_LENGTH, MAX_LIVES, advance, answer, currentQuestionId, endRun, newRun, rarestAnswers, shareText } from './run';
 import { findAnswer, levenshtein, normalize } from './matching';
 import { RARITY_ORDER, rarityFromPercent, rarityLabel } from './rarity';
-import { SPORT_IDS } from './sports';
+import { SPORTS, SPORT_IDS } from './sports';
 import type { Question } from './types';
 
 const sample: Question = {
@@ -79,95 +79,119 @@ describe('semilla diaria', () => {
     expect(hashString('abc')).toBe(hashString('abc'));
     expect(seededShuffle([1, 2, 3, 4, 5], 42)).toEqual(seededShuffle([1, 2, 3, 4, 5], 42));
     const qs = QUESTIONS.futbol;
-    expect(dailyQuestion(qs, 'futbol', '2026-12-03').id).toBe(dailyQuestion(qs, 'futbol', '2026-12-03').id);
+    expect(dailyQuestionIds(qs, 'futbol', '2026-12-03', 8)).toEqual(dailyQuestionIds(qs, 'futbol', '2026-12-03', 8));
   });
 
-  it('no repite pregunta hasta agotar el ciclo', () => {
+  it('el reto diario trae preguntas distintas y cambia de un día a otro', () => {
     for (const sport of SPORT_IDS) {
-      const qs = QUESTIONS[sport];
-      const ids = new Set<string>();
-      for (let d = 0; d < qs.length; d++) {
-        const date = new Date(Date.UTC(2026, 0, 1 + d));
-        ids.add(dailyQuestion(qs, sport, date.toISOString().slice(0, 10)).id);
-      }
-      expect(ids.size).toBe(qs.length);
+      const today = dailyQuestionIds(QUESTIONS[sport], sport, '2026-12-03', DAILY_LENGTH);
+      expect(today).toHaveLength(DAILY_LENGTH);
+      expect(new Set(today).size).toBe(DAILY_LENGTH);
+      const tomorrow = dailyQuestionIds(QUESTIONS[sport], sport, '2026-12-04', DAILY_LENGTH);
+      expect(tomorrow).not.toEqual(today);
     }
   });
 
-  it('funciona con fechas anteriores a la época', () => {
-    expect(() => dailyQuestion(QUESTIONS.beisbol, 'beisbol', '2020-05-05')).not.toThrow();
+  it('la práctica usa todas las preguntas sin repetir', () => {
+    const ids = practiceQuestionIds(QUESTIONS.beisbol, 'bei-001');
+    expect(new Set(ids).size).toBe(QUESTIONS.beisbol.length);
+    expect(ids[0]).not.toBe('bei-001');
   });
 });
 
-describe('motor', () => {
-  it('suma respuestas correctas y no castiga repetidas', () => {
-    let s = newGame(sample);
-    let r = guess(s, sample, 'messi');
-    expect(r.result.kind).toBe('correct');
-    s = r.state;
-    r = guess(s, sample, 'Lionel Messi');
-    expect(r.result.kind).toBe('duplicate');
-    expect(r.state.lives).toBe(3);
+describe('run', () => {
+  const q2: Question = { ...sample, id: 't-2' };
+  const q3: Question = { ...sample, id: 't-3' };
+  const bank = new Map([sample, q2, q3].map((q) => [q.id, q]));
+  const at = (run: ReturnType<typeof newRun>) => bank.get(currentQuestionId(run)!)!;
+
+  it('cada turno pasa a una pregunta distinta', () => {
+    let run = newRun('futbol', 'daily', ['t-1', 't-2', 't-3']);
+    expect(currentQuestionId(run)).toBe('t-1');
+    run = answer(run, at(run), 'messi').run;
+    expect(currentQuestionId(run)).toBe('t-2');
+    run = answer(run, at(run), 'nadie').run;
+    expect(currentQuestionId(run)).toBe('t-3');
   });
 
-  it('quita vidas por error, una sola vez por intento igual', () => {
-    let s = newGame(sample);
-    s = guess(s, sample, 'Neymar').state;
-    expect(s.lives).toBe(2);
-    const again = guess(s, sample, 'neymar');
-    expect(again.result.kind).toBe('repeated_wrong');
-    expect(again.state.lives).toBe(2);
+  it('las respuestas raras avanzan más', () => {
+    const run = newRun('futbol', 'daily', ['t-1']);
+    const common = answer(run, sample, 'messi').event;
+    const rare = answer(run, sample, 'r9').event;
+    expect(common.kind === 'correct' && rare.kind === 'correct').toBe(true);
+    if (common.kind === 'correct' && rare.kind === 'correct') expect(rare.to).toBeGreaterThan(common.to);
   });
 
-  it('termina al perder las 3 vidas', () => {
-    let s = newGame(sample);
-    for (const w of ['a1', 'b2', 'c3']) s = guess(s, sample, w).state;
-    expect(s.status).toBe('lost');
-    expect(guess(s, sample, 'messi').result.kind).toBe('finished');
+  it('anota al llegar al final y vuelve a la salida', () => {
+    const cfg = SPORTS.futbol;
+    let run = newRun('futbol', 'practice', ['t-1', 't-2', 't-3']);
+    run = { ...run, progress: cfg.length - 5 };
+    const { run: next, event } = answer(run, sample, 'messi');
+    expect(event.kind === 'correct' && event.scored).toBe(true);
+    expect(next.scores).toBe(1);
+    expect(next.progress).toBe(cfg.restart);
   });
 
-  it('gana al encontrar todas', () => {
-    let s = newGame(sample);
-    for (const a of sample.answers) s = guess(s, sample, a.name).state;
-    expect(s.status).toBe('won');
-    expect(score(s, sample)).toBe(maxScore(sample));
+  it('en béisbol avanza bases según la rareza', () => {
+    expect(advance('beisbol', 0, 'comun')).toMatchObject({ to: 1, scored: false });
+    expect(advance('beisbol', 0, 'super_raro')).toMatchObject({ to: 3, scored: false });
+    expect(advance('beisbol', 2, 'raro')).toMatchObject({ to: 4, scored: true, after: 0 });
+    expect(advance('beisbol', 0, 'legendaria')).toMatchObject({ scored: true });
   });
 
-  it('calcula puntaje y rareza máxima', () => {
-    let s = newGame(sample);
-    s = guess(s, sample, 'messi').state; // 1
-    s = guess(s, sample, 'r9').state; // 8
-    expect(score(s, sample)).toBe(9);
-    expect(rarestFound(s, sample)).toBe('especial');
-    expect(maxScore(sample)).toBe(1 + 2 + 8 + 4 + 16);
+  it('un error quita vida y no avanza', () => {
+    const run = newRun('futbol', 'practice', ['t-1', 't-2']);
+    const { run: next, event } = answer(run, sample, 'Neymar');
+    expect(event.kind).toBe('wrong');
+    expect(next.lives).toBe(MAX_LIVES - 1);
+    expect(next.progress).toBe(run.progress);
   });
 
-  it('permite rendirse', () => {
-    expect(giveUp(newGame(sample)).status).toBe('gave_up');
+  it('sin vidas se termina el run', () => {
+    let run = newRun('futbol', 'practice', ['t-1', 't-2', 't-3']);
+    for (let i = 0; i < MAX_LIVES; i++) run = answer(run, at(run), 'zzz' + i).run;
+    expect(run.status).toBe('over');
+    expect(answer(run, sample, 'messi').event.kind).toBe('finished');
   });
 
-  it('calcula el avance en la cancha', () => {
-    expect(fieldProgress(0, 4)).toEqual({ step: 0, scores: 0, justScored: false });
-    expect(fieldProgress(3, 4)).toEqual({ step: 3, scores: 0, justScored: false });
-    expect(fieldProgress(4, 4)).toEqual({ step: 0, scores: 1, justScored: true });
+  it('el reto diario termina al acabar las preguntas', () => {
+    let run = newRun('futbol', 'daily', ['t-1', 't-2']);
+    run = answer(run, at(run), 'messi').run;
+    run = answer(run, at(run), 'cr7').run;
+    expect(run.status).toBe('over');
+    expect(run.points).toBe(1 + 2);
+  });
+
+  it('ignora respuestas vacías', () => {
+    const run = newRun('futbol', 'daily', ['t-1']);
+    expect(answer(run, sample, '   ').event.kind).toBe('empty');
+  });
+
+  it('se puede terminar antes', () => {
+    expect(endRun(newRun('futbol', 'practice', ['t-1'])).status).toBe('over');
+  });
+
+  it('identifica las respuestas más raras', () => {
+    expect(rarestAnswers(sample).map((a) => a.name)).toEqual(['Randy Johnson']);
   });
 
   it('genera texto para compartir sin spoilers', () => {
-    let s = newGame(sample);
-    s = guess(s, sample, 'messi').state;
-    s = guess(s, sample, 'nope').state;
-    const text = shareText(s, sample, '2026-12-03');
+    let run = newRun('futbol', 'daily', ['t-1', 't-2']);
+    run = answer(run, at(run), 'messi').run;
+    run = answer(run, at(run), 'nope').run;
+    const text = shareText(run, '2026-12-03');
     expect(text).toContain('2026-12-03');
-    expect(text).toContain('⬜');
+    expect(text).toContain('⬜❌');
     expect(text).not.toContain('Messi');
   });
 });
 
 describe('rareza', () => {
   it('usa el nombre del deporte para la legendaria', () => {
-    expect(rarityLabel('legendaria', 'futbol')).toBe('CHILENA');
-    expect(rarityLabel('legendaria', 'beisbol')).toBe('HOME RUN');
-    expect(rarityLabel('legendaria', 'basketball')).toBe('GOL DE CAMPO');
+    expect(rarityLabel('legendaria', 'futbol')).toBe('Balón de Oro');
+    expect(rarityLabel('especial', 'futbol')).toBe('Puskás');
+    expect(rarityLabel('legendaria', 'beisbol')).toBe('Home Run');
+    expect(rarityLabel('legendaria', 'basketball')).toBe('Gol de Campo');
     expect(rarityLabel('super_raro', 'futbol')).toBe('Super Raro');
   });
 
@@ -185,8 +209,8 @@ describe('integridad de los datos', () => {
     for (const sport of SPORT_IDS) for (const q of QUESTIONS[sport]) expect(q.sport).toBe(sport);
   });
 
-  it('cada deporte tiene al menos 10 preguntas', () => {
-    for (const sport of SPORT_IDS) expect(QUESTIONS[sport].length).toBeGreaterThanOrEqual(10);
+  it('cada deporte tiene al menos el doble de preguntas que un reto diario', () => {
+    for (const sport of SPORT_IDS) expect(QUESTIONS[sport].length).toBeGreaterThanOrEqual(DAILY_LENGTH * 2);
   });
 
   for (const q of all) {

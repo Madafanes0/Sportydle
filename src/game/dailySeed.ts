@@ -53,20 +53,18 @@ export function seededShuffle<T>(items: readonly T[], seed: number): T[] {
 }
 
 /**
- * Pregunta del día para un deporte. Todas las personas reciben la misma.
- * Las preguntas se barajan una vez por deporte y se recorren en orden, así que
- * ninguna se repite hasta que se han usado todas.
+ * Preguntas del reto diario: `count` preguntas distintas, iguales para todas las
+ * personas ese día. Cada día se baraja con otra semilla.
  */
-export function dailyQuestion(questions: readonly Question[], sport: SportId, key: string = dateKey()): Question {
+export function dailyQuestionIds(questions: readonly Question[], sport: SportId, key: string = dateKey(), count: number): string[] {
   if (!questions.length) throw new Error(`No hay preguntas para ${sport}`);
-  const order = seededShuffle(questions, hashString(`sportydle:${sport}`));
-  const n = order.length;
-  const index = ((dayNumber(key) % n) + n) % n;
-  return order[index];
+  const order = seededShuffle(questions, hashString(`sportydle:${sport}:${key}`));
+  return order.slice(0, Math.min(count, order.length)).map((q) => q.id);
 }
 
-/** Pregunta aleatoria para el modo práctica, evitando repetir la anterior. */
-export function randomQuestion(questions: readonly Question[], excludeId?: string): Question {
-  const pool = questions.length > 1 ? questions.filter((q) => q.id !== excludeId) : questions;
-  return pool[Math.floor(Math.random() * pool.length)];
+/** Orden aleatorio para el modo práctica, sin repetir la última pregunta vista. */
+export function practiceQuestionIds(questions: readonly Question[], avoidFirst?: string): string[] {
+  const ids = seededShuffle(questions, Math.floor(Math.random() * 2 ** 32)).map((q) => q.id);
+  if (avoidFirst && ids.length > 1 && ids[0] === avoidFirst) [ids[0], ids[1]] = [ids[1], ids[0]];
+  return ids;
 }

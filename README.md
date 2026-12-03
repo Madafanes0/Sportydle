@@ -1,9 +1,10 @@
 # Sportydle ⚽⚾🏀
 
-Trivia deportiva diaria con estética pixel art. Eliges un deporte, recibes una pregunta abierta
-(por ejemplo "Nombra un ganador del Balón de Oro") y escribes todas las respuestas que puedas.
-Cada respuesta tiene una rareza: entre más difícil, más puntos. Cada acierto, sin importar su
-rareza, hace avanzar a tu jugador por la cancha hasta anotar.
+Trivia deportiva con estética "pixel HD": escenas 3D con sombreado suave y bordes pixeleados.
+Eliges un deporte y juegas un **run**: una serie de preguntas distintas (por ejemplo "Nombra un
+ganador del Balón de Oro", luego "Nombra un campeón de la Premier"...). Cada pregunta se contesta
+con **una** respuesta. Entre más rara la respuesta, más avanza tu jugador en la escena 3D hasta
+anotar.
 
 ## Cómo correrlo
 
@@ -11,47 +12,49 @@ rareza, hace avanzar a tu jugador por la cancha hasta anotar.
 npm install
 npm run dev        # http://localhost:3000
 npm test           # tests con Vitest
-npm run build      # build de producción
+npm run build      # build de producción (no lo corras con `npm run dev` abierto: comparten .next)
 ```
 
 Requiere Node 18.18 o superior.
 
 ## Reglas
 
-- **Reto diario**: una pregunta por deporte al día, la misma para todos. Se guarda en el navegador,
-  así que al recargar continúas donde ibas y no se puede repetir.
-- **Práctica**: preguntas al azar, sin límite.
-- **3 vidas**. Cada respuesta incorrecta quita una. Repetir un error o una respuesta ya encontrada
-  no castiga.
+- **Reto diario**: 8 preguntas por deporte al día, las mismas para todos (orden sembrado por fecha).
+  Se guarda en el navegador: al recargar continúas donde ibas.
+- **Práctica**: preguntas al azar sin fin, hasta que se acaben las vidas.
+- **3 vidas**. Una respuesta incorrecta quita una vida, no avanzas y pasas a la siguiente pregunta.
+- Al anotar, el jugador vuelve a la posición de reinicio y sigue sumando anotaciones.
 - La validación ignora mayúsculas, acentos y puntuación, acepta alias ("CR7", "Big Papi"),
   acepta el apellido solo si no lo comparten dos respuestas y tolera errores de dedo
-  (1 letra en palabras de 5–7 letras, 2 en más largas).
+  (0 en palabras de hasta 4 letras, 1 hasta 7, 2 en más largas).
 - Al terminar puedes **compartir** el resultado en emojis, sin revelar respuestas.
 
-## Rarezas
+## Rarezas y avance
 
-| Rareza       | Puntos | Color   |
-| ------------ | ------ | ------- |
-| Común        | 1      | gris    |
-| Raro         | 2      | azul    |
-| Super Raro   | 4      | morado  |
-| Especial     | 8      | dorado  |
-| Legendaria   | 16     | según deporte |
+| Rareza     | Puntos | Fútbol (de 100 m) | Béisbol (bases) | Basketball (de 100) |
+| ---------- | ------ | ----------------- | --------------- | ------------------- |
+| Común      | 1      | 14                | 1 (sencillo)    | 20                  |
+| Raro       | 2      | 22                | 2 (doble)       | 30                  |
+| Super Raro | 4      | 32                | 3 (triple)      | 40                  |
+| Especial   | 8      | 45 · **Puskás**   | 4 · deslizada   | 55 · spin move      |
+| Legendaria | 16     | 65 · **Balón de Oro** | 4 · **Home Run** | 75 · **Gol de Campo** |
 
-La rareza máxima tiene nombre propio por deporte: **CHILENA** (fútbol, verde),
-**HOME RUN** (béisbol, rojo) y **GOL DE CAMPO** (basketball, naranja). Al encontrarla aparece una
-animación a pantalla completa.
+Las rarezas máximas tienen jugada propia en 3D:
 
-## Animación de avance
+- **Fútbol**: Puskás → ¡RABONA!, Balón de Oro → ¡FLICK UP DE TACÓN!. Al llegar a la portería: ¡GOOOL!
+- **Béisbol**: el batazo depende de la rareza; la legendaria sale del parque. ¡CARRERA! al pisar home.
+- **Basketball**: especial → spin move; legendaria que anota → ¡CLAVADA!. Si no, tiro en suspensión.
 
-| Deporte    | Aciertos por anotación | Recorrido |
-| ---------- | ---------------------- | --------- |
-| Fútbol     | 5 | El jugador conduce el balón hacia la portería y dispara: ¡GOOOL! |
-| Béisbol    | 4 | El corredor pasa por 1ª, 2ª, 3ª y llega a home: ¡CARRERA! |
-| Basketball | 3 | El jugador avanza botando y tira al aro: ¡CANASTA! |
+## Escena 3D
 
-Las rarezas Especial y Legendaria además sacuden la pantalla, y todas lanzan partículas del color
-de su rareza (excepto Común).
+- `three` + `@react-three/fiber`. Todo es procedural: el muñeco es una jerarquía de cápsulas con
+  poses por keyframes (`src/three/pose.ts`, `rig.ts`) y los estadios se arman con geometría y
+  texturas dibujadas en canvas.
+- El look "pixel HD" sale de renderizar a media resolución (`PIXEL_RATIO = 0.5` en
+  `SportScene.tsx`) con `image-rendering: pixelated`, materiales toon de 4 tonos y contornos
+  negros (inverted hull). Sube `PIXEL_RATIO` para menos pixelado.
+- Cada deporte tiene un "director" (`src/three/scenes/*.ts`) que traduce un evento del juego
+  (acierto con rareza, fallo) a una cola de clips: posición, pose, balón y cámara por fotograma.
 
 ## Cómo agregar preguntas
 
@@ -59,7 +62,7 @@ Las preguntas viven en `src/data/{futbol,beisbol,basketball}.json`:
 
 ```json
 {
-  "id": "fut-011",
+  "id": "fut-019",
   "sport": "futbol",
   "prompt": "Nombra un ...",
   "answers": [
@@ -70,32 +73,21 @@ Las preguntas viven en `src/data/{futbol,beisbol,basketball}.json`:
 ```
 
 - `rarity`: `comun`, `raro`, `super_raro`, `especial` o `legendaria`.
-- El `id` debe ser único. Usa preguntas con una lista **cerrada y verificable** (ganadores de un
-  premio, miembros de un club), para que ninguna respuesta válida cuente como error.
-- Pon un rango de fechas en el enunciado ("hasta 2025") para que la lista no quede vieja.
-- Corre `npm test`: valida que no haya alias repetidos entre respuestas, que cada nombre y alias
-  encuentre su propia respuesta y que cada pregunta tenga al menos una legendaria.
+- El `id` debe ser único. Usa listas **cerradas y verificables** y pon un rango de fechas en el
+  enunciado ("hasta 2025").
+- Corre `npm test`: valida ids únicos, al menos 16 preguntas por deporte, alias sin choques, que
+  cada nombre y alias encuentre su propia respuesta y que cada pregunta tenga una legendaria.
 
-Agregar o quitar preguntas cambia el orden de los retos diarios de ese deporte.
-
-## Cómo funciona la rareza
-
-Por ahora es fija y está escrita a mano en los JSON. `src/game/rarity.ts` ya incluye
-`rarityFromPercent`, que la calcularía a partir del porcentaje de partidas que encontraron cada
-respuesta (≥40 % común, ≥20 % raro, ≥8 % super raro, ≥2 % especial, el resto legendaria). Para
-usarla hace falta un backend que registre esas estadísticas (por ejemplo Supabase).
+Agregar o quitar preguntas cambia los retos diarios de ese deporte.
 
 ## Estructura
 
 ```
 src/
-  app/          layout, página y estilos globales (Tailwind v4, keyframes)
-  components/   App, SportSelect, GameScreen, FieldScene, Sprite, RarityPop,
-                LegendaryOverlay, ResultScreen, RarityBadge, Hearts
-  game/         lógica pura y testeada: engine, matching, dailySeed, rarity, sports
+  app/          layout, página y estilos globales (Tailwind v4, paneles pixel HD)
+  components/   App, SportSelect, RunScreen, ResultScreen, RarityBadge, icons
+  game/         lógica pura y testeada: run, matching, dailySeed, rarity, sports
+  three/        escena 3D: SportScene, environments, rig, pose, toon, scenes/{futbol,beisbol,basketball}
   data/         banco de preguntas
   lib/          localStorage, estadísticas/racha y sonidos chiptune (Web Audio)
 ```
-
-Todo el arte son sprites dibujados en código (SVG con píxeles), sin imágenes externas. Los
-sonidos se generan en el navegador; se pueden silenciar con el botón ♪.

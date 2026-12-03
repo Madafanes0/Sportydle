@@ -20,16 +20,9 @@ export const RARITY_EMOJI: Record<Rarity, string> = {
   legendaria: '🟥',
 };
 
-const BASE_LABELS: Record<Exclude<Rarity, 'legendaria'>, string> = {
-  comun: 'Común',
-  raro: 'Raro',
-  super_raro: 'Super Raro',
-  especial: 'Especial',
-};
-
-/** La rareza Legendaria toma el nombre del deporte (CHILENA, HOME RUN, GOL DE CAMPO). */
+/** Nombre de la rareza en el deporte (en fútbol: Puskás y Balón de Oro). */
 export function rarityLabel(rarity: Rarity, sport: SportId): string {
-  return rarity === 'legendaria' ? SPORTS[sport].legendaryLabel : BASE_LABELS[rarity];
+  return SPORTS[sport].rarityLabels[rarity];
 }
 
 export function compareRarity(a: Rarity, b: Rarity): number {
@@ -40,18 +33,11 @@ export function compareRarity(a: Rarity, b: Rarity): number {
  * Por ahora la rareza viene fija en los datos (src/data/*.json).
  *
  * Para recalcularla con jugadores reales hace falta un backend que guarde, por
- * pregunta, cuántas partidas encontraron cada respuesta. Con eso:
+ * pregunta, cuántas veces se dio cada respuesta. Con eso:
  *
- *   pct = partidasQueLaEncontraron / partidasJugadas
+ *   pct = vecesQueSeDioEsaRespuesta / respuestasCorrectasALaPregunta
  *
- * y se asigna, por ejemplo:
- *   pct >= 40%  → comun
- *   pct >= 20%  → raro
- *   pct >= 8%   → super_raro
- *   pct >= 2%   → especial
- *   pct <  2%   → legendaria
- *
- * `rarityFromPercent` implementa esa tabla para cuando exista el dato.
+ * y `rarityFromPercent` asigna la rareza.
  */
 export function rarityFromPercent(pct: number): Rarity {
   if (pct >= 0.4) return 'comun';
